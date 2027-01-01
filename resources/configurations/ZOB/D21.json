@@ -362,23 +362,37 @@
     },
     "significant_points": {
       "BGHRT": {},
+      "BONZZ": {},
       "BROKK": {},
       "CLVIN": {},
+      "CRAKN": {},
       "DUNKS": {},
       "ESSBE": {},
+      "FOREY": {},
+      "GIGGY": {},
       "GNZOE": {},
+      "GRAYT": {},
       "GRIVY": {},
+      "HANBL": {},
+      "HAYLL": {},
       "KAYLN": {},
+      "LLOUU": {},
       "LNCON": {},
       "MONEE": {},
       "MRDOC": {},
+      "OKLND": {},
+      "PETTE": {},
+      "RKCTY": {},
+      "RRALF": {},
       "SINKR": {},
       "SLLAP": {},
       "SMUUV": {},
       "SNDRS": {},
       "STAZE": {},
       "TORRR": {},
+      "TPGUN": {},
       "WINNZ": {},
+      "WNGNT": {},
       "ZEGBI": {},
       "ZETTR": {}
     },
@@ -546,6 +560,135 @@
           "DTW-609 (WF SAT DELEGATIONS)",
           "DTW-610 (WF ARR FEEDER DELEGATIONS)"
         ]
+      }
+    },
+    "airports": {
+      "DET": {},
+      "DTW": {},
+      "PTK": {},
+      "YIP": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "22X": "22X",
+        "43X": "43X",
+        "43Z": "43Z",
+        "NOR": "NOR",
+        "SO1": "SO1",
+        "SOU": "SOU",
+        "WE1": "WE1",
+        "WES": "WES"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BON", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["CRA", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["GIG", "DET"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["GRA", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["HAN", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1V"
+            }
+          },
+          {
+            "fix_pair": ["HAY", "DTW"],
+            "tcp": {
+              "SO1,WE1": "1A",
+              "*": "1V"
+            }
+          },
+          {
+            "fix_pair": ["RKC", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["*", "DTW"],
+            "tcp": {
+              "NOR,SO1,WE1": "1A",
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["RRA", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["OKL", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["PET", "*"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["FOR", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["DET", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["DTW", "*"],
+            "tcp": {
+              "22X": "1W",
+              "43X,43Z,SOU,WES": "1E"
+            }
+          },
+          {
+            "fix_pair": ["PTK", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["YIP", "*"],
+            "tcp": {
+              "*": "1Y"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

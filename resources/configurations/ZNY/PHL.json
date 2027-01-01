@@ -382,10 +382,23 @@
       "ARD": {},
       "BAYYS": {},
       "BDR": {},
+      "BOJID": {
+        "short_name": "ROJ"
+      },
+      "BRAND": {},
+      "BUNTS": {},
       "COATE": {},
       "DITCH": {},
       "DIXIE": {},
       "DQO": {},
+      "EMI": {},
+      "EN1": {
+        "location": "38.99185,-75.51772"
+      },
+      "EN2": {
+        "location": "38.99185,-75.51772"
+      },
+      "ENO": {},
       "FJC": {},
       "GAYEL": {},
       "GREKI": {},
@@ -393,15 +406,37 @@
         "short_name": "HAY"
       },
       "HAPIE": {},
+      "HAR": {},
+      "JAIKE": {},
+      "JIIMS": {
+        "short_name": "JIM"
+      },
+      "LRP": {},
+      "MAZIE": {},
       "MERIT": {},
       "MXE": {},
       "NEION": {},
       "OOD": {},
+      "PAATS": {
+        "short_name": "PAT"
+      },
+      "PHLBO": {
+        "short_name": "PH1"
+      },
+      "PROUD": {},
       "PTW": {},
       "RBV": {},
       "RUUTH": {},
+      "SBJ": {},
+      "SLATT": {
+        "short_name": "RLT"
+      },
+      "SPUDS": {
+        "short_name": "RPU"
+      },
       "STOEN": {},
-      "WHITE": {}
+      "WHITE": {},
+      "WILEN": {}
     },
     "video_map_file": "videomaps/ZNY-PHL.mappack",
     "coordination_fixes": {
@@ -511,6 +546,146 @@
           "",
           "",
           ""
+        ]
+      }
+    },
+    "airports": {
+      "19N": {},
+      "APG": {},
+      "DYL": {},
+      "ESN": {},
+      "EWR": {},
+      "ILG": {},
+      "LGA": {},
+      "LNS": {},
+      "LOM": {},
+      "MIV": {},
+      "MQS": {},
+      "OQN": {},
+      "PHL": {},
+      "PTW": {},
+      "RDG": {},
+      "TEB": {},
+      "TTN": {},
+      "WRI": {},
+      "XLL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "21X": "21X",
+        "27L": "27L"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BRA", "EWR"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HAR", "WRI"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["JIM", "PHL"],
+            "tcp": {
+              "21X": "1F",
+              "27L": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PAT", "PHL"],
+            "tcp": {
+              "21X": "1F",
+              "27L": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "PHL"],
+            "tcp": {
+              "21X": "1F",
+              "27L": "1N"
+            }
+          },
+          {
+            "fix_pair": ["SBJ", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["DQO", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["BUN", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["PAT", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JIM", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["LOM", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["MQS", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["PHL", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["ARD", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["EN1", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["EN2", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["WIL", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
         ]
       }
     }

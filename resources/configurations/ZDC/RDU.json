@@ -95,19 +95,27 @@
       "SHPRD": "SHP"
     },
     "significant_points": {
+      "ALDAN": {
+        "short_name": "ADN"
+      },
       "BEXGO": {},
+      "BLOGS": {},
       "BOUSY": {},
       "CARML": {},
       "DANCO": {},
       "DAWTS": {},
       "DBRAH": {},
+      "DMSTR": {
+        "short_name": "DMP"
+      },
       "FEBEL": {},
       "HOOKZ": {},
       "HURIC": {},
       "LWOOD": {},
       "OXFRD": {},
       "ROZBO": {},
-      "SHPRD": {}
+      "SHPRD": {},
+      "TAQLE": {}
     },
     "video_map_file": "videomaps/ZDC-stars.mappack",
     "airspace_awareness": [
@@ -157,6 +165,45 @@
     "areas": {
       "1": {
         "video_maps": ["RDU NE RVM", "RDU SW RVM", "RDU MVA"]
+      }
+    },
+    "airports": {
+      "RDU": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["ADN", "RDU"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DMP", "RDU"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "RDU"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["RDU", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

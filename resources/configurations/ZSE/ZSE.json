@@ -579,6 +579,120 @@
             ]
           }
         ]
+      },
+      "EEE": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "EUG SAGIN CURTI",
+            "default_fix": "SAGIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "FEPOTSPWN FEPOTHO SAMIE",
+            "default_fix": "FEPOTSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "FJS FJSHO BAYTS",
+            "default_fix": "FJS"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRTFLOEDSPWN GRTFLOEDHO OED",
+            "default_fix": "GRTFLOEDSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRTFLSAMSPWN GRTFLSAMHO SAMIE",
+            "default_fix": "GRTFLSAMSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "LOKEYSPWN LOKEYHO SAMIE",
+            "default_fix": "LOKEYSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "MOURN CURTI SAGIN",
+            "default_fix": "MOURN"
+          },
+          {
+            "type": "waypoints",
+            "id": "NTELLSPWN NTELLHO OED",
+            "default_fix": "NTELLSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "NTELLSPWN NTELLHO SAMIE",
+            "default_fix": "NTELLSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "OED DRAIN EUG",
+            "default_fix": "DRAIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "PDXSPWN PDXHO OED",
+            "default_fix": "PDXSPWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "UBG BREAF ADLOW",
+            "default_fix": "UBG"
+          },
+          {
+            "type": "waypoints",
+            "id": "UBG OTH CEC",
+            "default_fix": "UBG"
+          },
+          {
+            "type": "waypoints",
+            "id": "BTG EUG",
+            "default_fix": "BTG"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSD EUG",
+            "default_fix": "DSD"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSD JAIME",
+            "default_fix": "DSD"
+          },
+          {
+            "type": "waypoints",
+            "id": "OED BTG",
+            "default_fix": "OED"
+          },
+          {
+            "type": "waypoints",
+            "id": "OTH BTG",
+            "default_fix": "BTG"
+          },
+          {
+            "type": "waypoints",
+            "id": "RBG CVO",
+            "default_fix": "RBG"
+          },
+          {
+            "type": "waypoints",
+            "id": "CVO",
+            "default_fix": "CV1"
+          },
+          {
+            "type": "waypoints",
+            "id": "EUG",
+            "default_fix": "EU1"
+          },
+          {
+            "type": "waypoints",
+            "id": "OTH",
+            "default_fix": "OT1"
+          }
+        ]
       }
     },
     "configurations": {}

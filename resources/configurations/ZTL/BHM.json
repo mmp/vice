@@ -41,9 +41,7 @@
         {
           "id": "TCL",
           "name": "TUSCALOOSA",
-          "airports": [
-            "KTCL"
-          ]
+          "airports": ["KTCL"]
         }
       ]
     },
@@ -110,12 +108,7 @@
           "20A": "1E"
         },
         "default_consolidation": {
-          "1S": [
-            "1F",
-            "1N",
-            "1W",
-            "1E"
-          ]
+          "1S": ["1F", "1N", "1W", "1E"]
         },
         "go_around_assignments": {
           "KEKY": "1S",
@@ -148,12 +141,7 @@
           "type": "polygon",
           "floor": 0,
           "ceiling": 3500,
-          "vertices": [
-            "33.532504,-86.897208",
-            "33.677967,-86.641151",
-            "33.611529,-86.584176",
-            "33.462847,-86.839472"
-          ]
+          "vertices": ["33.532504,-86.897208", "33.677967,-86.641151", "33.611529,-86.584176", "33.462847,-86.839472"]
         },
         {
           "id": "B NOCA2",
@@ -161,12 +149,7 @@
           "type": "polygon",
           "floor": 0,
           "ceiling": 3500,
-          "vertices": [
-            "33.672883,-86.695616",
-            "33.453065,-86.695274",
-            "33.453311,-86.79461",
-            "33.672271,-86.794879"
-          ]
+          "vertices": ["33.672883,-86.695616", "33.453065,-86.695274", "33.453311,-86.79461", "33.672271,-86.794879"]
         }
       ]
     },
@@ -205,23 +188,87 @@
       "ATL": {
         "location": "KATL"
       },
+      "BESOM": {},
       "BNA": {},
       "CHEHA": {},
+      "CIVMA": {},
       "DAYVS": {},
+      "EXIST": {},
+      "FAYEZ": {},
       "GAD": {},
       "GQO": {},
       "GUMMP": {},
       "IGB": {},
+      "IXUSE": {},
       "JOEYE": {},
+      "KANB": {},
+      "KASN": {},
+      "KBFZ": {},
+      "KBHM": {},
+      "KEET": {},
+      "KEKY": {},
       "KELCC": {},
+      "KGAD": {},
+      "KJFX": {},
+      "KOCEY": {},
+      "KPLR": {},
+      "KSCD": {},
+      "KTCL": {},
+      "LBY": {},
       "LGC": {},
       "MEI": {},
       "MEM": {},
       "MGM": {},
       "MRICA": {},
       "OKW": {},
+      "QECKE": {},
       "RHETT": {},
-      "VUZ": {}
+      "VUZ": {},
+      "ZN1": {
+        "location": "34.39694,-85.72978"
+      },
+      "ZN2": {
+        "location": "34.45546,-85.93629"
+      },
+      "ZN3": {
+        "location": "34.32111,-85.88686"
+      },
+      "ZN4": {
+        "location": "34.16458,-85.64806"
+      },
+      "ZN5": {
+        "location": "33.86381,-85.54539"
+      },
+      "ZN6": {
+        "location": "32.92772,-87.39078"
+      },
+      "ZN7": {
+        "location": "32.84346,-87.25027"
+      },
+      "ZN8": {
+        "location": "34.55007,-86.17008"
+      },
+      "ZN9": {
+        "location": "34.12808,-85.48747"
+      },
+      "ZNA": {
+        "location": "33.41572,-87.73729"
+      },
+      "ZNB": {
+        "location": "33.55129,-85.48910"
+      },
+      "ZND": {
+        "location": "34.54388,-86.45576"
+      },
+      "ZNE": {
+        "location": "33.75146,-85.57643"
+      },
+      "ZNF": {
+        "location": "32.69796,-88.03896"
+      },
+      "ZNG": {
+        "location": "34.33432,-85.71016"
+      }
     },
     "video_map_file": "videomaps/BHM-2613.mappack",
     "coordination_fixes": {
@@ -414,27 +461,202 @@
     },
     "airspace_awareness": [
       {
-        "fixes": [
-          "CHEHA",
-          "DAYVS",
-          "GQO",
-          "GUMMP",
-          "IGB",
-          "JOEYE",
-          "KELCC",
-          "LGC",
-          "MEI",
-          "MGM",
-          "MRICA",
-          "RHETT"
-        ],
-        "altitude_range": [
-          0,
-          0
-        ],
+        "fixes": ["CHEHA", "DAYVS", "GQO", "GUMMP", "IGB", "JOEYE", "KELCC", "LGC", "MEI", "MGM", "MRICA", "RHETT"],
+        "altitude_range": [0, 0],
         "receiving_controller": "C12"
       }
-    ]
+    ],
+    "airports": {
+      "02A": {},
+      "20A": {},
+      "4A6": {},
+      "ANB": {},
+      "ASN": {},
+      "BFZ": {},
+      "BHM": {},
+      "CMD": {},
+      "EET": {},
+      "EKY": {},
+      "GAD": {},
+      "JFX": {},
+      "PLR": {},
+      "SCD": {},
+      "TCL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["FAY", "BHM"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["IXU", "BHM"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["KOC", "BHM"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ZN2", "20A"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN3", "ANB"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN4", "ASN"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN5", "BFZ"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN6", "EET"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ZN7", "EKY"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ZNA", "JFX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZNE", "SCD"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "TCL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "PLR"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "GAD"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "BHM"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["20A", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ANB", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ASN", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["BFZ", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["BHM", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["EET", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["EKY", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["GAD", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["JFX", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["PLR", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["SCD", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["TCL", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    }
   },
   "handoff_ids": [
     {

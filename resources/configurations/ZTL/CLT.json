@@ -223,25 +223,56 @@
     },
     "significant_points": {
       "AUDII": {},
+      "BANKR": {},
+      "BENBY": {},
       "BNA": {},
+      "BOBZY": {},
+      "BTSEY": {},
+      "CHSLY": {
+        "short_name": "CSY"
+      },
       "CLAWD": {},
       "CUBIM": {},
+      "DEBIE": {},
       "DOOGE": {},
+      "ESTRR": {},
       "FILDS": {},
       "GANDT": {},
+      "GANTS": {
+        "short_name": "GA1"
+      },
       "IPTAY": {},
       "JENDO": {},
+      "JONZE": {},
+      "JOOLS": {
+        "short_name": "JLS"
+      },
+      "LIINN": {},
       "LILLS": {},
+      "MAJIC": {
+        "short_name": "MA1"
+      },
+      "MLLET": {},
+      "NEANO": {},
       "NOOKS": {
         "short_name": "NKS"
       },
       "NOOMN": {},
+      "NOONN": {
+        "short_name": "NO1"
+      },
       "NUTZE": {},
+      "PARQR": {},
       "PITRW": {},
+      "RASLN": {},
       "RDU": {},
+      "REWET": {},
       "SMIAM": {},
+      "SPA": {},
+      "STOCR": {},
       "TNSLY": {},
-      "TYI": {}
+      "TYI": {},
+      "UNJAM": {}
     },
     "video_map_file": "videomaps/ZTL-stars.mappack",
     "airspace_awareness": [
@@ -366,6 +397,92 @@
       "clock_phase": {
         "sequence": [1, 2, 1, 3],
         "intervals": [1, 2, 1, 2]
+      }
+    },
+    "airports": {
+      "14A": {},
+      "35A": {},
+      "8A7": {},
+      "AKH": {},
+      "CDN": {},
+      "CLT": {},
+      "DCM": {},
+      "EHO": {},
+      "EOE": {},
+      "EQY": {},
+      "EXX": {},
+      "FDW": {},
+      "HBI": {},
+      "HFF": {},
+      "HKY": {},
+      "IPJ": {},
+      "JQF": {},
+      "N52": {},
+      "RUQ": {},
+      "SVH": {},
+      "UKF": {},
+      "UZA": {},
+      "VUJ": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "18": "18",
+        "36": "36",
+        "KC1": "KC1",
+        "KC2": "KC2",
+        "KCN": "KCN",
+        "KCS": "KCS"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BAN", "CLT"],
+            "tcp": {
+              "KC1": "1F",
+              "KCN,KCS": "1D"
+            }
+          },
+          {
+            "fix_pair": ["FIL", "CLT"],
+            "tcp": {
+              "KC2": "1F",
+              "KCN,KCS": "1U"
+            }
+          },
+          {
+            "fix_pair": ["JON", "CLT"],
+            "tcp": {
+              "KC1,KC2": "1F",
+              "KCN,KCS": "1D"
+            }
+          },
+          {
+            "fix_pair": ["PAR", "CLT"],
+            "tcp": {
+              "KC1,KC2": "1F",
+              "KCN,KCS": "1U"
+            }
+          },
+          {
+            "fix_pair": ["*", "CLT"],
+            "tcp": {
+              "18,36": "1A",
+              "KC1,KC2": "1F",
+              "KCN,KCS": "1H"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CLT", "*"],
+            "tcp": {
+              "36": "1A",
+              "KC1": "1F",
+              "KCN,KCS": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

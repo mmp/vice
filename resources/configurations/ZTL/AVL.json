@@ -58,9 +58,13 @@
       "JJENY": "JEN"
     },
     "significant_points": {
+      "AFTEN": {},
+      "BLAYQ": {},
       "BZM": {},
+      "CLT": {},
       "IRQ": {},
       "JJENY": {},
+      "KOKRE": {},
       "MHONY": {},
       "SOT": {},
       "SPA": {},
@@ -125,6 +129,45 @@
           "AVL EMERGENCY OBSTRUCTION VIDEO MAP",
           "AVL Cab"
         ]
+      }
+    },
+    "airports": {
+      "AVL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["AFT", "AVL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BLA", "AVL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "AVL"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AVL", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

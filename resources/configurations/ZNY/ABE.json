@@ -79,11 +79,20 @@
     },
     "significant_points": {
       "ARD": {},
+      "BOYER": {},
+      "BWZ": {},
+      "DUMMR": {},
       "ETX": {},
       "FJC": {},
+      "HUO": {},
+      "KRDG": {},
+      "MARRC": {},
       "PTW": {},
       "RBV": {},
-      "SAX": {}
+      "SAX": {},
+      "SBJ": {},
+      "SNOWY": {},
+      "WHITT": {}
     },
     "video_map_file": "videomaps/ZNY-ABE.mappack",
     "coordination_fixes": {
@@ -175,6 +184,48 @@
           "",
           ""
         ]
+      }
+    },
+    "airports": {
+      "1N7": {},
+      "22N": {},
+      "39N": {},
+      "ABE": {},
+      "CDW": {},
+      "CKZ": {},
+      "CXY": {},
+      "HZL": {},
+      "LNS": {},
+      "MPO": {},
+      "N40": {},
+      "N43": {},
+      "RDG": {},
+      "TTN": {},
+      "XLL": {},
+      "ZER": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "ABE"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ABE", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

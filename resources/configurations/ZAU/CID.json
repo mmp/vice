@@ -93,10 +93,19 @@
       "ALO": {},
       "BDF": {},
       "BENNR": {},
+      "CI5": {
+        "location": "41.90424,-90.69686"
+      },
+      "CI6": {
+        "location": "41.32722,-91.03823"
+      },
       "CID": {},
       "DBQ": {},
       "DSM": {},
       "GBG": {},
+      "IO1": {
+        "location": "41.54866,-92.34563"
+      },
       "IOW": {},
       "KOOOP": {},
       "MAPPS": {},
@@ -111,6 +120,58 @@
     "areas": {
       "1": {
         "video_maps": ["CID RVM", "CID MVA", "CID VFR"]
+      }
+    },
+    "airports": {
+      "C17": {},
+      "CID": {},
+      "IOW": {},
+      "MXO": {},
+      "TZT": {},
+      "VTI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "27X": "27X",
+        "9XX": "9XX"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CI5", "CID"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["CI6", "CID"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["IO1", "IOW"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CID", "*"],
+            "tcp": {
+              "27X": "1D",
+              "9XX": "1A"
+            }
+          },
+          {
+            "fix_pair": ["IOW", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

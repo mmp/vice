@@ -118,12 +118,18 @@
     },
     "significant_points": {
       "BAF": {},
+      "BDR": {},
       "CCC": {},
       "CTR": {},
+      "EEGOR": {},
       "GDM": {},
+      "GOETS": {},
       "GON": {},
       "HFD": {},
+      "KEYNN": {},
       "MAD": {},
+      "MOBBS": {},
+      "ORW": {},
       "PVD": {},
       "THUMB": {},
       "VEERS": {}
@@ -202,6 +208,82 @@
           "BDL_TWR 24/33",
           "Y90 RWY 24/33"
         ]
+      }
+    },
+    "airports": {
+      "BAF": {},
+      "BDL": {},
+      "CEF": {},
+      "HFD": {},
+      "ORH": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "CNW": "CNW",
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["EEG", "BDL"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["KEY", "BDL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BDR", "*"],
+            "tcp": {
+              "CNW": "1H",
+              "STD": "1B"
+            }
+          },
+          {
+            "fix_pair": ["CTR", "*"],
+            "tcp": {
+              "CNW": "1W",
+              "STD": "1Z"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BAF", "*"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["BDL", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["CEF", "*"],
+            "tcp": {
+              "*": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["HFD", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["ORH", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

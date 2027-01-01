@@ -412,24 +412,55 @@
       "KENLL": null
     },
     "significant_points": {
+      "ALCRN": {
+        "short_name": "FLK"
+      },
       "ALLMA": {},
+      "ALVIN": {},
       "AYS": {},
       "BAXLY": {},
+      "BAYPO": {},
+      "BITTE": {},
+      "BULLI": {},
       "CAPPS": {},
+      "CR2": {
+        "location": "31.27838,-82.40911"
+      },
+      "CR3": {
+        "location": "31.20947,-81.18686"
+      },
       "EXBOX": {},
       "FOXAM": {},
       "GNV": {},
       "HABLE": {},
+      "HOTAR": {},
       "JAYJA": {},
+      "KCRG": {},
+      "KELER": {},
       "KENLL": {},
+      "KEVB": {},
+      "KTPA": {},
+      "KVLD": {},
+      "LGC": {},
+      "LUNNI": {},
+      "MAMBO": {},
+      "MARQO": {},
       "MMKAY": {},
       "OCF": {},
+      "OHDEA": {},
       "OMN": {},
+      "QUBEN": {},
+      "ROYES": {},
       "SAWGY": {},
       "SSI": {},
       "TAY": {},
+      "TEBOW": {},
       "VIYAP": {},
-      "WISPR": {}
+      "VIZTA": {},
+      "WISPR": {},
+      "ZN1": {
+        "location": "29.72297,-82.29674"
+      }
     },
     "video_map_file": "videomaps/ZJX-stars.mappack",
     "airspace_awareness": [
@@ -578,6 +609,245 @@
     },
     "datablocks": {
       "force_ql_self": true
+    },
+    "airports": {
+      "01J": {},
+      "BKV": {},
+      "BQK": {},
+      "COF": {},
+      "CRG": {},
+      "CTY": {},
+      "DED": {},
+      "EVB": {},
+      "FHB": {},
+      "FPY": {},
+      "GIF": {},
+      "GNV": {},
+      "HEG": {},
+      "HXD": {},
+      "JAX": {},
+      "JES": {},
+      "LAL": {},
+      "LCQ": {},
+      "LEE": {},
+      "MLB": {},
+      "NIP": {},
+      "NRB": {},
+      "OCF": {},
+      "ORL": {},
+      "PIE": {},
+      "SGJ": {},
+      "SPG": {},
+      "SSI": {},
+      "SVN": {},
+      "TIX": {},
+      "TTS": {},
+      "VLD": {},
+      "VQQ": {},
+      "X60": {},
+      "XMR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "KJ2": "KJ2",
+        "KJ3": "KJ3",
+        "KJ5": "KJ5",
+        "KJA": "KJA"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["LUN", "JAX"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["QUB", "JAX"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["TEB", "JAX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["VIZ", "*"],
+            "tcp": {
+              "KJ2,KJ5": "1D",
+              "KJ3,KJA": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "JAX"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["KEV", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ROY", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["CR3", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["CR2", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CRG", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["FHB", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["GNV", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["HEG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["JAX", "EXB"],
+            "tcp": {
+              "KJ2,KJA": "1N",
+              "KJ3,KJ5": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JAX", "OMN"],
+            "tcp": {
+              "KJ2,KJA": "1N",
+              "KJ3,KJ5": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JAX", "SAW"],
+            "tcp": {
+              "KJ2,KJA": "1N",
+              "KJ3,KJ5": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JAX", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["NIP", "*"],
+            "tcp": {
+              "KJ2,KJA": "1S",
+              "KJ3,KJ5": "1W"
+            }
+          },
+          {
+            "fix_pair": ["NRB", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["OCF", "*"],
+            "tcp": {
+              "*": "1V"
+            }
+          },
+          {
+            "fix_pair": ["SGJ", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["VQQ", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["ALV", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["BAY", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["BIT", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["BUL", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FOX", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["KEL", "*"],
+            "tcp": {
+              "KJ2,KJA": "1N",
+              "KJ3,KJ5": "1R"
+            }
+          },
+          {
+            "fix_pair": ["KVL", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["MAM", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

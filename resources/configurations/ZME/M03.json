@@ -212,6 +212,136 @@
         "silence_angle": 30,
         "slope_angle": 0.175
       }
+    },
+    "airports": {
+      "2M8": {},
+      "7M4": {},
+      "AWM": {},
+      "FYE": {},
+      "M01": {},
+      "M04": {},
+      "M41": {},
+      "MEM": {},
+      "NQA": {},
+      "OLV": {},
+      "UTA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "N09": "N09",
+        "N27": "N27",
+        "S27": "S27"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CON", "MEM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DAW", "MEM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FNC", "MEM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["TAM", "MEM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["UJM", "MEM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN1", "OLV"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN2", "OLV"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "MEM"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["MEM", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["OLV", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ANSWA": {},
+      "AZONE": {},
+      "BBKNG": {},
+      "CHLDR": {},
+      "CONDR": {},
+      "CRSON": {},
+      "DAWGG": {},
+      "DIYAB": {},
+      "DUCKZ": {},
+      "FNCHR": {},
+      "FOXOM": {},
+      "GOETZ": {},
+      "GOINS": {},
+      "HELAR": {},
+      "HUMMS": {},
+      "HYTHR": {
+        "short_name": "NT3"
+      },
+      "IBUFY": {},
+      "JTEEE": {},
+      "KERMI": {},
+      "LTOWN": {},
+      "MASHH": {},
+      "MONAA": {},
+      "MUPIE": {},
+      "ODATE": {},
+      "OHULO": {},
+      "PIEPE": {},
+      "PITEW": {},
+      "RQZ": {},
+      "SELPH": {},
+      "TAMMY": {},
+      "UJM": {},
+      "WLDER": {},
+      "ZN1": {
+        "location": "34.72813,-89.20072"
+      },
+      "ZN2": {
+        "location": "34.60961,-90.73095"
+      },
+      "ZUMIT": {}
     }
   },
   "handoff_ids": [

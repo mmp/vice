@@ -144,6 +144,159 @@
           }
         ]
       }
+    },
+    "airports": {
+      "5M5": {},
+      "7M5": {},
+      "ASG": {},
+      "FSM": {},
+      "FYV": {},
+      "JSV": {},
+      "RKR": {},
+      "ROG": {},
+      "SLG": {},
+      "VBT": {},
+      "XNA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "ALL": "ALL"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["JEN", "ROG"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ROV", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["IRW", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["HRO", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["EOS", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["DAN", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["5M5", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["7M5", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ASG", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["FSM", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["FYV", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JSV", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["RKR", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ROG", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SLG", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["VBT", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["XNA", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BVO": {},
+      "DANIL": {},
+      "DGD": {},
+      "EOS": {},
+      "HOT": {},
+      "HRO": {},
+      "IRW": {},
+      "JENKY": {},
+      "KASG": {},
+      "KOMMA": {},
+      "KROG": {},
+      "KSLG": {},
+      "KXNA": {},
+      "LIT": {},
+      "MAGGA": {},
+      "MEM": {},
+      "MUSLE": {},
+      "OKM": {},
+      "PINNE": {},
+      "PLIED": {},
+      "ROVER": {},
+      "RZC": {},
+      "SGF": {},
+      "TUL": {}
     }
   }
 }

@@ -73,9 +73,23 @@
     },
     "significant_points": {
       "BAWDS": {},
+      "BOTTM": {},
       "CARWN": {},
       "CHSLY": {},
-      "SBV": {}
+      "CLINE": {},
+      "CVE": {},
+      "HENBY": {
+        "short_name": "XA6"
+      },
+      "LYH": {},
+      "POB": {},
+      "RDU": {},
+      "RENZI": {},
+      "ROA": {},
+      "SBV": {},
+      "TAARZ": {},
+      "TRAKS": {},
+      "YADKI": {}
     },
     "video_map_file": "videomaps/ZTL-stars.mappack",
     "coordination_fixes": {
@@ -150,6 +164,58 @@
           "TRIAD DEPARTURE",
           "TRAKS ARRIVAL"
         ]
+      }
+    },
+    "airports": {
+      "GSO": {},
+      "INT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["REN", "GSO"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["XA6", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["TRA", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["POB", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["GSO", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["INT", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

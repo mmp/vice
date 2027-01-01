@@ -65,31 +65,51 @@
       "TED": "TED"
     },
     "significant_points": {
-      "BGQ": {},
-      "MATTA": {
-        "short_name": "MAT"
+      "AN1": {
+        "location": "61.17409,-149.99814"
       },
+      "AN2": {
+        "location": "61.17409,-149.99814"
+      },
+      "AN3": {
+        "location": "61.17409,-149.99814"
+      },
+      "BGQ": {},
       "ELLAM": {
         "short_name": "ELM"
       },
-      "YESKA": {
-        "short_name": "YSK"
-      },
-      "SEWAR": {
-        "short_name": "SEW"
-      },
-      "NAPTO": {
-        "short_name": "NAP"
-      },
       "ENA": {},
+      "FFITZ": {},
       "GASTO": {
         "short_name": "GST"
       },
       "IVANN": {
         "short_name": "IVN"
       },
+      "KROTO": {},
+      "MATTA": {
+        "short_name": "MAT"
+      },
+      "NAPTO": {
+        "short_name": "NAP"
+      },
+      "NEELL": {},
+      "NOEND": {},
+      "PTERS": {
+        "short_name": "RWT"
+      },
+      "RW1": {
+        "location": "60.48095,-146.59933"
+      },
+      "SEWAR": {
+        "short_name": "SEW"
+      },
       "TAGER": {
         "short_name": "TAG"
+      },
+      "TED": {},
+      "YESKA": {
+        "short_name": "YSK"
       }
     },
     "video_map_file": "videomaps/ZAN-stars.mappack",
@@ -117,6 +137,100 @@
           "A11 GEO",
           "A11 ARSP"
         ]
+      }
+    },
+    "airports": {
+      "ANC": {},
+      "BCV": {},
+      "BGQ": {},
+      "BLG": {},
+      "MRI": {},
+      "PAQ": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_reassignment": [
+        {
+          "fp_fix_pair": ["ANC", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "25R",
+          "derived_fix_pair": ["AN1", "*"]
+        },
+        {
+          "fp_fix_pair": ["ANC", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "15",
+          "derived_fix_pair": ["AN2", "*"]
+        },
+        {
+          "fp_fix_pair": ["ANC", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "7L",
+          "derived_fix_pair": ["AN3", "*"]
+        }
+      ],
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["NEE", "ANC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["RWT", "ANC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "ANC"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AN1", "FFI"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["AN1", "TED"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["AN2", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["AN3", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ANC", "FFI"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ANC", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

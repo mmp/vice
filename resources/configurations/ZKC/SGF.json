@@ -68,6 +68,70 @@
       "2": {
         "video_maps": ["SGF Primary Map", "SGF 3NM MVA MAP", "SGF 5NM MVA MAP", "SGF Geography"]
       }
+    },
+    "airports": {
+      "LBO": {},
+      "SGF": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["SG7", "SGF"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["WIK", "LBO"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "SGF"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["LBO", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["SGF", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "CATIL": {},
+      "CNU": {},
+      "EOS": {},
+      "FSM": {},
+      "MEMFS": {},
+      "SG6": {
+        "location": "37.82618,-94.66755"
+      },
+      "SG7": {
+        "location": "37.90122,-92.29622"
+      },
+      "WHOLL": {},
+      "WIKGI": {},
+      "YATGU": {},
+      "ZALDA": {},
+      "ZAVEL": {}
     }
   },
   "handoff_ids": [

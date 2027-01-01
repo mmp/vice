@@ -106,6 +106,98 @@
       "1": {
         "video_maps": ["A001 East Flow", "A002 West Flow", "A011 ABQ MVA", "A041 Class C"]
       }
+    },
+    "airports": {
+      "0E0": {},
+      "ABQ": {},
+      "AEG": {},
+      "BRG": {},
+      "CEZ": {},
+      "CVN": {},
+      "DRO": {},
+      "E89": {},
+      "FMN": {},
+      "FSU": {},
+      "GNT": {},
+      "GUP": {},
+      "LAM": {},
+      "LVS": {},
+      "ONM": {},
+      "PRZ": {},
+      "PSO": {},
+      "ROW": {},
+      "RQE": {},
+      "SAF": {},
+      "SJN": {},
+      "SKX": {},
+      "SRR": {},
+      "SVC": {},
+      "SXU": {},
+      "TCC": {},
+      "TCS": {},
+      "XNI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["RLO", "ABQ"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["RSN", "ABQ"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["*", "ABQ"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ABQ", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ATOMK": {},
+      "BRRTO": {
+        "short_name": "RBR"
+      },
+      "CME": {},
+      "COLTR": {
+        "short_name": "RCO"
+      },
+      "FLAVA": {},
+      "FTI": {},
+      "JEMEZ": {},
+      "JLPNO": {},
+      "LOWBO": {
+        "short_name": "RLO"
+      },
+      "LZZRD": {
+        "short_name": "RLZ"
+      },
+      "POPRR": {},
+      "SNDIA": {
+        "short_name": "RSN"
+      },
+      "TXO": {},
+      "ZUN": {}
     }
   },
   "handoff_ids": [

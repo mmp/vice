@@ -163,12 +163,74 @@
       "JUMPR": "7TN"
     },
     "significant_points": {
-      "PUT": {},
+      "GON": {},
+      "JORDN": {
+        "short_name": "7WH"
+      },
       "JUMPR": {
         "short_name": "7TN"
       },
+      "LIBBE": {},
+      "NELIE": {},
+      "ORW": {},
       "PEAKE": {
         "short_name": "DNE"
+      },
+      "PUT": {},
+      "SEY": {},
+      "ZN1": {
+        "location": "42.12569,-71.82417"
+      },
+      "ZN2": {
+        "location": "42.02482,-72.15955"
+      },
+      "ZN3": {
+        "location": "41.73392,-72.27821"
+      },
+      "ZN4": {
+        "location": "41.48157,-72.04089"
+      },
+      "ZN5": {
+        "location": "41.26632,-71.56178"
+      },
+      "ZN6": {
+        "location": "41.29966,-71.30730"
+      },
+      "ZN7": {
+        "location": "41.68236,-71.04195"
+      },
+      "ZN8": {
+        "location": "41.55302,-71.04024"
+      },
+      "ZN9": {
+        "location": "42.12569,-71.82417"
+      },
+      "ZNA": {
+        "location": "42.02482,-72.15955"
+      },
+      "ZNB": {
+        "location": "41.73392,-72.27821"
+      },
+      "ZND": {
+        "location": "41.48157,-72.04089"
+      },
+      "ZNE": {
+        "location": "41.26632,-71.56178"
+      },
+      "ZNF": {
+        "location": "41.29966,-71.30730"
+      },
+      "ZNG": {
+        "location": "41.77594,-70.62406"
+      },
+      "ZNH": {
+        "location": "41.48185,-70.70608"
+      },
+      "ZNI": {
+        "location": "42.09294,-71.25034"
+      },
+      "ZNJ": {
+        "location": "41.35405,-71.84967"
       }
     },
     "video_map_file": "videomaps/ZBW-PVD.mappack",
@@ -274,7 +336,95 @@
         "output": "",
         "description": "Modify track to X tag"
       }
-    ]
+    ],
+    "airports": {
+      "EWB": {},
+      "OQU": {},
+      "PVD": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "05X": "05X",
+        "21X": "21X",
+        "23X": "23X",
+        "51X": "51X",
+        "53X": "53X",
+        "PVD": "PVD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "PVD"],
+            "tcp": {
+              "05X,53X,PVD": "1A",
+              "21X,23X,51X": "1D"
+            }
+          },
+          {
+            "fix_pair": ["*", "OQU"],
+            "tcp": {
+              "05X,53X": "1A",
+              "21X,23X,51X,PVD": "1D"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["EWB", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["OQU", "*"],
+            "tcp": {
+              "21X,PVD": "1D",
+              "23X,51X,53X": "1A"
+            }
+          },
+          {
+            "fix_pair": ["PVD", "*"],
+            "tcp": {
+              "05X,23X": "1A",
+              "21X,51X,53X,PVD": "1D"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["GON", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["LIB", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["NEL", "*"],
+            "tcp": {
+              "05X": "1A",
+              "23X": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ORW", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["SEY", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

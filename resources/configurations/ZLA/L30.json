@@ -276,21 +276,47 @@
       "TNP": "MCG"
     },
     "significant_points": {
+      "BAVPE": {},
+      "BLAQQ": {},
+      "BLD": {},
       "BLH": {},
+      "BOEGY": {
+        "short_name": "BOG"
+      },
       "BOJAC": {},
+      "CHOWW": {},
+      "COKTL": {
+        "short_name": "CTL"
+      },
+      "DRK": {},
+      "DVC": {},
+      "FLCHR": {
+        "short_name": "L0S"
+      },
       "FRNCK": {},
+      "GAMES": {},
       "GIDGT": {},
       "HEC": {},
       "HOCEE": {},
       "JAYSN": {},
       "JOHKR": {},
       "KENNO": {},
+      "KONNG": {},
+      "LIDAT": {},
       "LOHLA": {},
       "LVELL": {},
+      "MLF": {},
       "NIITZ": {},
+      "PGA": {},
       "RADYR": {},
       "RASLR": {},
+      "RKSTR": {},
+      "RNDRZ": {
+        "short_name": "RDZ"
+      },
+      "SLVRR": {},
       "SSKEE": {},
+      "TNP": {},
       "TUKRR": {},
       "VERKN": {},
       "ZAYNE": {}
@@ -456,6 +482,169 @@
       "clock_phase": {
         "sequence": [1, 2, 1, 3],
         "intervals": [2, 1, 1, 1]
+      }
+    },
+    "airports": {
+      "0L7": {},
+      "0L9": {},
+      "BVU": {},
+      "HND": {},
+      "IFP": {},
+      "LAS": {},
+      "VGT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "1XX": "1XX",
+        "2XX": "2XX",
+        "3XX": "3XX",
+        "4XX": "4XX"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CHO", "LAS"],
+            "tcp": {
+              "1XX,2XX,4XX": "1L",
+              "3XX": "1K"
+            }
+          },
+          {
+            "fix_pair": ["GAM", "HND"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["JAY", "LAS"],
+            "tcp": {
+              "1XX,4XX": "1T",
+              "2XX,3XX": "1G"
+            }
+          },
+          {
+            "fix_pair": ["RKS", "LAS"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["BOG", "*"],
+            "tcp": {
+              "1XX,3XX,4XX": "1L",
+              "2XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["KON", "*"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["*", "LAS"],
+            "tcp": {
+              "*": "1G"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["HND", "*"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "BAV"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "DRK"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "DVC"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "FRN"],
+            "tcp": {
+              "1XX,2XX,3XX": "1M",
+              "4XX": "1D"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "HOC"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "JAY"],
+            "tcp": {
+              "1XX": "1M",
+              "2XX,3XX,4XX": "1D"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "MLF"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "SSK"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "TUK"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "VER"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "ZAY"],
+            "tcp": {
+              "1XX": "1D",
+              "2XX,3XX,4XX": "1M"
+            }
+          },
+          {
+            "fix_pair": ["LAS", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["VGT", "*"],
+            "tcp": {
+              "1XX,2XX": "1M",
+              "3XX,4XX": "1D"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

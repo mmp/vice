@@ -93,30 +93,39 @@
       "VTU": "VTU"
     },
     "significant_points": {
-      "MQO": {},
-      "GVO": {},
+      "BOILE": {},
       "CMA": {},
-      "GLJ": {},
-      "VTU": {},
-      "SXC": {},
-      "RZS": {},
+      "CNDOR": {},
+      "CREPE": {},
       "FIM": {},
-      "KWANG": {
-        "short_name": "KWG"
+      "FLW": {},
+      "FRAMS": {},
+      "GAUCH": {
+        "short_name": "GAU"
+      },
+      "GLJ": {},
+      "GVO": {},
+      "HABUT": {
+        "short_name": "HAB"
       },
       "KPTIN": {
         "short_name": "KPT"
       },
+      "KWANG": {
+        "short_name": "KWG"
+      },
       "MISHN": {
         "short_name": "MIS"
       },
-      "GAUCH": {
-        "short_name": "GAU"
-      },
-      "HABUT": {
-        "short_name": "HAB"
-      },
-      "PRB": {}
+      "MQO": {},
+      "NNAVY": {},
+      "PITBL": {},
+      "PRB": {},
+      "RZS": {},
+      "SPLNT": {},
+      "SXC": {},
+      "VTU": {},
+      "WINCH": {}
     },
     "video_map_file": "videomaps/ZLA-SBA.mappack",
     "coordination_fixes": {
@@ -168,6 +177,85 @@
           "107S VBG ILS APCHS SBA",
           "166S SBP RNAV M RWY 11 SBA"
         ]
+      }
+    },
+    "airports": {
+      "CMA": {},
+      "DLO": {},
+      "IZA": {},
+      "LPC": {},
+      "MIT": {},
+      "OXR": {},
+      "PRB": {},
+      "SBA": {},
+      "SBP": {},
+      "SMX": {},
+      "SZP": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CND", "SBP"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["CRE", "SBP"],
+            "tcp": {
+              "*": "1I"
+            }
+          },
+          {
+            "fix_pair": ["GVO", "SBA"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["PIT", "SBA"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["RZS", "SMX"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["MQO", "*"],
+            "tcp": {
+              "*": "1I"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["SBA", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["SBP", "*"],
+            "tcp": {
+              "*": "1I"
+            }
+          },
+          {
+            "fix_pair": ["SMX", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

@@ -119,7 +119,9 @@
       "ACKEE": {},
       "BURME": {},
       "CHADM": {},
+      "CHSNE": {},
       "DANLS": {},
+      "DENST": {},
       "DRURY": {},
       "EVVAN": {},
       "FAPER": {},
@@ -127,18 +129,26 @@
       "GDOGG": {},
       "GENDE": {},
       "HAGIE": {},
+      "HAIGE": {
+        "location": "36.12447,-86.67818"
+      },
       "HGGRD": {},
       "HODJS": {},
       "JALAR": {},
       "KRSTA": {},
+      "MUNNY": {},
       "NAKIY": {},
       "OLSIE": {},
       "PARDN": {},
+      "PASLY": {},
+      "RYYMN": {},
       "SPKER": {},
       "SWAPP": {},
+      "SWFFT": {},
       "TAZMO": {},
       "TINGS": {},
-      "TIPPN": {}
+      "TIPPN": {},
+      "TPEEE": {}
     },
     "video_map_file": "videomaps/ZME-BNA.mappack",
     "airspace_awareness": [
@@ -210,6 +220,105 @@
           "BNA_SOUTH DP WP LABELS",
           "BNA_SOUTH DP TRACKS"
         ]
+      }
+    },
+    "airports": {
+      "BNA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CHS", "BNA"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["RYY", "BNA"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "BNA"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BNA", "BUR"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "CHA"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "DEN"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "FLA"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "GEN"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "KRS"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "MUN"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "OLS"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "TAZ"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "TIP"],
+            "tcp": {
+              "*": "1Y"
+            }
+          },
+          {
+            "fix_pair": ["BNA", "*"],
+            "tcp": {
+              "*": "1X"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

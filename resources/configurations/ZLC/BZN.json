@@ -39,13 +39,20 @@
       "HIA": "HIA"
     },
     "significant_points": {
-      "GTF": {},
-      "DBS": {},
+      "BGMAN": {},
       "BIL": {},
-      "CREKK": {},
       "BOY": {},
-      "TOOLS": {},
-      "HIA": {}
+      "CONNS": {},
+      "CREKK": {},
+      "DBS": {},
+      "EATZZ": {},
+      "GTF": {},
+      "HIA": {},
+      "LOSST": {},
+      "LVM": {},
+      "POWDA": {},
+      "SUBKY": {},
+      "TOOLS": {}
     },
     "video_map_file": "videomaps/ZLC-BZN.mappack",
     "configurations": {
@@ -123,6 +130,34 @@
           "STARS-BZN_FL__Bozeman Final",
           "STARS-BZN_SID__Bozeman SID"
         ]
+      }
+    },
+    "airports": {
+      "BZN": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "12": "12",
+        "30": "30"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "BZN"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BZN", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   }

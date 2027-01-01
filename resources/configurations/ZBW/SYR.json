@@ -232,6 +232,248 @@
           "airports": ["KRME"]
         }
       ]
+    },
+    "airports": {
+      "0G7": {},
+      "ART": {},
+      "FZY": {},
+      "ITH": {},
+      "IUA": {},
+      "K09": {},
+      "N03": {},
+      "N66": {},
+      "NY0": {},
+      "OIC": {},
+      "RME": {},
+      "SDC": {},
+      "SYR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["AL1", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["ALB", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["CAM", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["GAL", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["ROC", "RME"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SLK", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["SMA", "SYR"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["*", "RME"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["*", "SYR"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["RME", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["SYR", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["AL2", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["AL3", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["BEC", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["CFB", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["FLO", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["GAL", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["GTO", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["KIP", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["KRU", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["LAM", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SMA", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["XUC", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ]
+      }
+    },
+    "significant_points": {
+      "AL1": {
+        "location": "42.74728,-73.80318"
+      },
+      "AL2": {
+        "location": "42.74728,-73.80318"
+      },
+      "AL3": {
+        "location": "42.74728,-73.80318"
+      },
+      "AL4": {
+        "location": "42.74728,-73.80318"
+      },
+      "ALB297030": {
+        "location": "42.79174,-74.06818"
+      },
+      "BECKS": {},
+      "BRUIN": {},
+      "BTV250040": {
+        "location": "44.06908,-73.80749"
+      },
+      "BUF092060": {
+        "location": "43.02911,-77.58355"
+      },
+      "CAM290030": {
+        "location": "43.02548,-73.90898"
+      },
+      "CFB": {},
+      "CFB015015": {
+        "location": "42.29837,-76.12009",
+        "short_name": "CF1"
+      },
+      "CODDI": {},
+      "CON287040": {
+        "location": "43.22682,-73.69486"
+      },
+      "CTR311040": {
+        "location": "42.65680,-73.90553"
+      },
+      "DINES": {},
+      "DKK083090": {
+        "location": "42.89214,-77.42690"
+      },
+      "ELZ056035": {
+        "location": "42.61119,-77.31475"
+      },
+      "FLOOR": {},
+      "GALWA": {},
+      "GGT": {},
+      "GTOWN": {},
+      "HNK008020": {
+        "location": "42.27139,-75.33291"
+      },
+      "KIPT": {},
+      "KRUT": {},
+      "LAMMS": {},
+      "NORSE": {},
+      "POMPY": {},
+      "PSB049100": {
+        "location": "42.44411,-76.28736"
+      },
+      "PTAKI": {},
+      "RKA": {},
+      "ROC096020": {
+        "location": "43.13341,-77.34095"
+      },
+      "ROOMS": {},
+      "SLK244050": {
+        "location": "44.03037,-74.78159"
+      },
+      "SMAIR": {},
+      "SY1": {
+        "location": "42.90265,-77.41060"
+      },
+      "XUCCO": {}
     }
   },
   "handoff_ids": [

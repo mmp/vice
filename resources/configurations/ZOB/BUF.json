@@ -110,23 +110,50 @@
     },
     "significant_points": {
       "AIRCO": {},
+      "AIRCO_HO": {
+        "location": "43.07453,-77.94257",
+        "short_name": "AI1"
+      },
+      "BENEE_HO": {
+        "location": "42.32380,-77.95487"
+      },
       "BUF": {},
+      "BUF_HO": {
+        "location": "42.22422,-78.29800",
+        "short_name": "BU1"
+      },
       "CXR": {},
       "DAVVK": {},
       "DJB": {},
       "DKK": {},
+      "DKK_SE_HO": {
+        "location": "42.25470,-79.59315",
+        "short_name": "DK1"
+      },
+      "DKK_W_HO": {
+        "location": "42.53102,-79.72293",
+        "short_name": "DK2"
+      },
       "DONEO": {},
       "EHMAN": {},
       "EWC": {},
       "FKL": {},
       "GEE": {},
       "JHW": {},
+      "JHW_HO": {
+        "location": "41.94047,-79.16235",
+        "short_name": "JH1"
+      },
       "ROC": {},
       "SFK": {},
       "SLT": {},
       "SYR": {},
       "VAIRS": {},
       "WOZEE": {},
+      "WOZEE_HO": {
+        "location": "43.48534,-78.99935",
+        "short_name": "WO1"
+      },
       "YNG": {},
       "YXU": {}
     },
@@ -216,6 +243,58 @@
     "datablocks": {
       "allow_long_scratchpad": true,
       "force_ql_self": true
+    },
+    "airports": {
+      "BUF": {},
+      "IAG": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DK2", "BUF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["WO1", "BUF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "IAG"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "BUF"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BUF", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IAG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   },
   "handoff_ids": [

@@ -110,28 +110,35 @@
       "GLANC": "GLA"
     },
     "significant_points": {
-      "OXI": {},
-      "HYK": {},
+      "APE": {},
+      "BDF": {},
+      "DAYVS": {},
+      "DVV": {},
+      "GIJ": {},
+      "GLANC": {},
+      "GOTNE": {},
       "GSH": {},
       "HOSSA": {},
-      "STL": {},
+      "HYK": {},
       "IIU": {},
-      "PMM": {},
-      "VHP": {},
-      "PRADY": {},
-      "NEWEL": {},
-      "GIJ": {},
       "KAMMA": {},
-      "BDF": {},
-      "GOTNE": {},
-      "REVSS": {},
-      "PIA": {},
-      "DVV": {},
-      "OTENS": {},
-      "APE": {},
-      "DAYVS": {},
+      "KORD": {},
       "MLP": {},
-      "GLANC": {}
+      "NEWEL": {},
+      "OTENS": {},
+      "OXI": {},
+      "PIA": {},
+      "PMM": {},
+      "PRADY": {},
+      "REVSS": {},
+      "STL": {},
+      "VHP": {},
+      "ZN1": {
+        "location": "40.57968,-85.04657"
+      },
+      "ZN2": {
+        "location": "40.14547,-87.58974"
+      }
     },
     "video_map_file": "videomaps/ZAU-stars.mappack",
     "airspace_awareness": [
@@ -151,6 +158,65 @@
           "C90 ZAU LOW SECTORS",
           "C90 VFR"
         ]
+      }
+    },
+    "airports": {
+      "BEH": {},
+      "BIV": {},
+      "C03": {},
+      "C20": {},
+      "C62": {},
+      "C65": {},
+      "C91": {},
+      "EKM": {},
+      "FPK": {},
+      "GSH": {},
+      "IRS": {},
+      "MGC": {},
+      "OEB": {},
+      "PPO": {},
+      "RCR": {},
+      "RWN": {},
+      "RZL": {},
+      "SBN": {},
+      "VPZ": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "SB1": "SB1",
+        "SBN": "SBN"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["ZN1", "SBN"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ZN2", "SBN"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "SBN"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["SBN", "*"],
+            "tcp": {
+              "SB1": "1S",
+              "SBN": "1N"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

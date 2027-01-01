@@ -200,6 +200,161 @@
           "1E": []
         }
       }
+    },
+    "airports": {
+      "3S8": {},
+      "77S": {},
+      "7S5": {},
+      "CVO": {},
+      "EUG": {},
+      "MFR": {},
+      "ONP": {},
+      "OTH": {},
+      "S12": {},
+      "S30": {},
+      "SLE": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "RE": "RE",
+        "RM": "RM"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["UBG", "77S"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "CVO"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "MFR"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["*", "EUG"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["3S8", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["CVO", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["EUG", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MFR", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["BTG", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FJS", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["OED", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["UBG", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ]
+      }
+    },
+    "significant_points": {
+      "BALDY": {},
+      "BTG": {},
+      "CHEEZ": {},
+      "CITYY": {},
+      "CUTTR": {},
+      "CV1": {
+        "location": "45.45218,-123.26546"
+      },
+      "DRAIN": {},
+      "DSD": {},
+      "EU1": {
+        "location": "43.99369,-121.63468"
+      },
+      "FEPOTSPWN": {
+        "location": "43.76687,-123.06578"
+      },
+      "FJS": {},
+      "FMG": {},
+      "GRTFLOEDSPWN": {
+        "location": "40.77351,-122.63027"
+      },
+      "GRTFLSAMSPWN": {
+        "location": "40.78886,-122.67844",
+        "short_name": "GR1"
+      },
+      "HOCUM": {},
+      "LMT": {},
+      "LOKEY": {
+        "short_name": "LO1"
+      },
+      "LOKEYSPWN": {
+        "location": "41.93961,-121.59349"
+      },
+      "MLBEC": {},
+      "MOURN": {},
+      "MOXEE": {},
+      "NTELLSPWN": {
+        "location": "40.83223,-122.02009"
+      },
+      "OED": {},
+      "OT1": {
+        "location": "43.38535,-124.20547"
+      },
+      "PDXSPWN": {
+        "location": "43.72803,-122.78612"
+      },
+      "RBG": {},
+      "RBL": {},
+      "SAGIN": {},
+      "SHEDD": {},
+      "SNOKY": {},
+      "UBG": {},
+      "YERIN": {},
+      "ZEMAM": {}
     }
   }
 }

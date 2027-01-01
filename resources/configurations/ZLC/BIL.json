@@ -113,6 +113,61 @@
           "STARS-BIL_MTR__Military Training Route IR-473"
         ]
       }
+    },
+    "airports": {
+      "BIL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "BIL"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BIL", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ANJLA": {},
+      "ARMTY": {},
+      "BGHRN": {},
+      "BOY": {},
+      "BZN": {},
+      "COD": {},
+      "CRAZI": {},
+      "CZI": {},
+      "DBS": {},
+      "DNW": {},
+      "DPR": {},
+      "GAITZ": {},
+      "GGW": {},
+      "GTF": {},
+      "HIA": {},
+      "HLN": {},
+      "HSTIN": {},
+      "KUSTR": {},
+      "LAYLY": {},
+      "LVM": {},
+      "LWT": {},
+      "MLS": {},
+      "NELKS": {},
+      "RAP": {},
+      "SHR": {},
+      "YLSTN": {}
     }
   },
   "handoff_ids": [

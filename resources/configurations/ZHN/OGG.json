@@ -209,11 +209,22 @@
       "APACK": {
         "short_name": "APA"
       },
+      "BARBY": {},
+      "CAMPS": {},
+      "CARRP": {
+        "short_name": "CAR"
+      },
+      "CHOKO": {
+        "short_name": "CHO"
+      },
       "CLUTS": {
         "short_name": "CLU"
       },
       "CODDY": {
         "short_name": "COD"
+      },
+      "DOVRR": {
+        "short_name": "DOV"
       },
       "EBBER": {
         "short_name": "EBB"
@@ -221,55 +232,52 @@
       "FITES": {
         "short_name": "FIT"
       },
-      "KOLEA": {
-        "short_name": "KOL"
+      "GECKO": {
+        "short_name": "GEC"
       },
-      "MKK": {},
-      "PULPS": {
-        "short_name": "PUL"
-      },
-      "ZIGIE": {
-        "short_name": "ZIG"
+      "HARPO": {},
+      "KATHS": {
+        "short_name": "KAT"
       },
       "KEAHI": {
         "short_name": "KEA"
       },
-      "UPP": {},
-      "LNY": {},
-      "KATHS": {
-        "short_name": "KAT"
+      "KEOLA": {
+        "short_name": "KEO"
+      },
+      "KOLEA": {
+        "short_name": "KOL"
+      },
+      "KUCHI": {
+        "short_name": "KUC"
       },
       "LIH": {},
       "LILIA": {
         "short_name": "LIL"
       },
+      "LNDHY": {},
+      "LNY": {},
+      "MKK": {},
       "NONNI": {
         "short_name": "NON"
+      },
+      "ONOHI": {},
+      "PALAY": {
+        "short_name": "PAL"
+      },
+      "PULPS": {
+        "short_name": "PUL"
       },
       "PUPPI": {
         "short_name": "PUP"
       },
+      "SCOON": {},
       "SOK": {},
-      "CARRP": {
-        "short_name": "CAR"
-      },
-      "CHOKO": {
-        "short_name": "CHO"
-      },
-      "DOVRR": {
-        "short_name": "DOV"
-      },
-      "KEOLA": {
-        "short_name": "KEO"
-      },
-      "KUCHI": {
-        "short_name": "KUC"
-      },
-      "GECKO": {
-        "short_name": "GEC"
-      },
-      "PALAY": {
-        "short_name": "PAL"
+      "SWEEP": {},
+      "UPP": {},
+      "WEPTU": {},
+      "ZIGIE": {
+        "short_name": "ZIG"
       }
     },
     "video_map_file": "videomaps/ZHN-stars.mappack",
@@ -341,6 +349,50 @@
           "OGG_FIX_20",
           "OGG_FIX_23"
         ]
+      }
+    },
+    "airports": {
+      "HNM": {},
+      "JHM": {},
+      "JRF": {},
+      "KOA": {},
+      "LNY": {},
+      "LUP": {},
+      "MKK": {},
+      "MUE": {},
+      "OGG": {},
+      "UPP": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "CF1": "CF1",
+        "CF2": "CF2"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CAM", "OGG"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "OGG"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["OGG", "*"],
+            "tcp": {
+              "CF1": "1N",
+              "CF2": "1S"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

@@ -53,6 +53,47 @@
           "BOI_004S - BOI TOWER AIRSPACE RWY 28"
         ]
       }
+    },
+    "airports": {
+      "BOI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "BOI"],
+            "tcp": {
+              "*": "1G"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BOI", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BARNR": {},
+      "BEWTE": {},
+      "FETHR": {},
+      "HYVAL": {},
+      "KOURT": {},
+      "KYAAN": {},
+      "OLAAH": {},
+      "ROARR": {},
+      "SADYL": {},
+      "SAILL": {},
+      "SPUUD": {},
+      "VALYY": {}
     }
   },
   "handoff_ids": [

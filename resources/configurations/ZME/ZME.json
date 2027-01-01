@@ -519,7 +519,348 @@
     "center": "N034.33.44.903,W089.05.31.622",
     "range": 600,
     "max_distance": 350,
-    "video_map_file": "videomaps/ZME.mappack"
+    "video_map_file": "videomaps/ZME.mappack",
+    "arts_coordination": {
+      "BBB": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "CHSNE3",
+            "default_fix": "CHSNE"
+          },
+          {
+            "type": "star",
+            "id": "PASLY5",
+            "default_fix": "PASLY"
+          },
+          {
+            "type": "star",
+            "id": "RYYMN4",
+            "default_fix": "RYYMN"
+          },
+          {
+            "type": "star",
+            "id": "SWFFT3",
+            "default_fix": "SWFFT"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAMMA SWFFT HIMAT",
+            "default_fix": "SWFFT"
+          },
+          {
+            "type": "waypoints",
+            "id": "DIERK BNTLE KNEEY",
+            "default_fix": "CHSNE"
+          },
+          {
+            "type": "waypoints",
+            "id": "GROAT PASLY CARAP",
+            "default_fix": "PASLY"
+          },
+          {
+            "type": "waypoints",
+            "id": "LENSE SWFFT HIMAT",
+            "default_fix": "SWFFT"
+          },
+          {
+            "type": "waypoints",
+            "id": "LOPPY HUGHE KNEEY",
+            "default_fix": "CHSNE"
+          },
+          {
+            "type": "waypoints",
+            "id": "RROCC RYYMN PEKIE",
+            "default_fix": "RYYMN"
+          },
+          {
+            "type": "waypoints",
+            "id": "TPOPS WITOS KNEEY",
+            "default_fix": "CHSNE"
+          },
+          {
+            "type": "waypoints",
+            "id": "RYYMN PEKIE",
+            "default_fix": "RYYMN"
+          }
+        ]
+      },
+      "MMM": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BLUZZ5",
+            "default_fix": "LTOWN"
+          },
+          {
+            "type": "star",
+            "id": "BRBBQ3",
+            "default_fix": "FNCHR"
+          },
+          {
+            "type": "star",
+            "id": "CONDR4",
+            "default_fix": "CONDR"
+          },
+          {
+            "type": "star",
+            "id": "DAWGG2",
+            "default_fix": "DAWGG"
+          },
+          {
+            "type": "star",
+            "id": "HOBRK4",
+            "default_fix": "TAMMY"
+          },
+          {
+            "type": "star",
+            "id": "HYTHR3",
+            "default_fix": "HYTHR"
+          },
+          {
+            "type": "star",
+            "id": "MONAA4",
+            "default_fix": "MONAA"
+          },
+          {
+            "type": "star",
+            "id": "VANZE3",
+            "default_fix": "MASHH"
+          },
+          {
+            "type": "star",
+            "id": "WLDER1",
+            "default_fix": "WLDER"
+          },
+          {
+            "type": "waypoints",
+            "id": "BRBBQ FNCHR RDEEE",
+            "default_fix": "FNCHR"
+          },
+          {
+            "type": "waypoints",
+            "id": "DAWGG FNCHR GQE",
+            "default_fix": "DAWGG"
+          },
+          {
+            "type": "waypoints",
+            "id": "EVLYN CONDR JFRED",
+            "default_fix": "CONDR"
+          },
+          {
+            "type": "waypoints",
+            "id": "HOBRK TAMMY TWIKL",
+            "default_fix": "TAMMY"
+          },
+          {
+            "type": "waypoints",
+            "id": "LOHNI MONAA ZAMET",
+            "default_fix": "MONAA"
+          },
+          {
+            "type": "waypoints",
+            "id": "SPKER BLUZZ COPEN",
+            "default_fix": "LTOWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "SPKER BLUZZ LTOWN",
+            "default_fix": "LTOWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "UJM TAMMY MADDN",
+            "default_fix": "TAMMY"
+          },
+          {
+            "type": "waypoints",
+            "id": "VANZE MASHH HLI",
+            "default_fix": "MASHH"
+          },
+          {
+            "type": "waypoints",
+            "id": "WLDER LTOWN DAPLE",
+            "default_fix": "WLDER"
+          },
+          {
+            "type": "waypoints",
+            "id": "BRBBQ JAMLA",
+            "default_fix": "FNCHR"
+          },
+          {
+            "type": "waypoints",
+            "id": "DAWGG FNCHR",
+            "default_fix": "DAWGG"
+          },
+          {
+            "type": "waypoints",
+            "id": "HOBRK ROCAB",
+            "default_fix": "TAMMY"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROBYE ASSUR",
+            "default_fix": "HYTHR"
+          },
+          {
+            "type": "waypoints",
+            "id": "UJM TAMMY",
+            "default_fix": "UJM"
+          },
+          {
+            "type": "waypoints",
+            "id": "VANZE CHLMR",
+            "default_fix": "MASHH"
+          },
+          {
+            "type": "waypoints",
+            "id": "WLDER LTOWN",
+            "default_fix": "WLDER"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "MMM",
+            "center": "35.04963,-89.98158",
+            "arrival": [
+              {
+                "bearings": "356,175",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "176,355",
+                "default_fix": "ZN2"
+              }
+            ]
+          }
+        ]
+      },
+      "SSS": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "IRW OKM RZC",
+            "default_fix": "IRW"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROVER DANIL SCRAN",
+            "default_fix": "ROVER"
+          },
+          {
+            "type": "waypoints",
+            "id": "DANIL MAGGA",
+            "default_fix": "DANIL"
+          },
+          {
+            "type": "waypoints",
+            "id": "HRO GREEM",
+            "default_fix": "HRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "IRW OKM",
+            "default_fix": "IRW"
+          },
+          {
+            "type": "waypoints",
+            "id": "JENKY SUEEY",
+            "default_fix": "JENKY"
+          },
+          {
+            "type": "waypoints",
+            "id": "EOS",
+            "default_fix": "EOS"
+          }
+        ]
+      },
+      "VVV": {
+        "zone_based": [
+          {
+            "area_id": "VVV",
+            "center": "34.63720,-86.77506",
+            "arrival": [
+              {
+                "bearings": "000,179",
+                "fixes": [
+                  {
+                    "fix": "ZN1",
+                    "dest_airport": ["5M0"]
+                  },
+                  {
+                    "fix": "ZN3",
+                    "dest_airport": ["8A1"]
+                  },
+                  {
+                    "fix": "ZN5",
+                    "dest_airport": ["9A4"]
+                  },
+                  {
+                    "fix": "ZN7",
+                    "dest_airport": ["KCMD"]
+                  },
+                  {
+                    "fix": "ZN9",
+                    "dest_airport": ["KDCU"]
+                  },
+                  {
+                    "fix": "ZNB",
+                    "dest_airport": ["KFYM"]
+                  },
+                  {
+                    "fix": "ZNE",
+                    "dest_airport": ["KHSV"]
+                  },
+                  {
+                    "fix": "ZNG",
+                    "dest_airport": ["KMDQ"]
+                  }
+                ],
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "180,359",
+                "fixes": [
+                  {
+                    "fix": "ZN2",
+                    "dest_airport": ["5M0"]
+                  },
+                  {
+                    "fix": "ZN4",
+                    "dest_airport": ["8A1"]
+                  },
+                  {
+                    "fix": "ZN6",
+                    "dest_airport": ["9A4"]
+                  },
+                  {
+                    "fix": "ZN8",
+                    "dest_airport": ["KCMD"]
+                  },
+                  {
+                    "fix": "ZNA",
+                    "dest_airport": ["KDCU"]
+                  },
+                  {
+                    "fix": "ZND",
+                    "dest_airport": ["KFYM"]
+                  },
+                  {
+                    "fix": "ZNF",
+                    "dest_airport": ["KHSV"]
+                  },
+                  {
+                    "fix": "ZNH",
+                    "dest_airport": ["KMDQ"]
+                  }
+                ],
+                "default_fix": "ZN2"
+              }
+            ]
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

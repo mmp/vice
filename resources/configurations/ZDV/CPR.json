@@ -41,7 +41,9 @@
       "LHO": "LHO"
     },
     "significant_points": {
+      "CHOMP": {},
       "CUSGA": {},
+      "DDY": {},
       "HIPEE": {},
       "KURSE": {},
       "LHO": {}
@@ -62,6 +64,33 @@
           "CPR LCL",
           "CPR VOR 21"
         ]
+      }
+    },
+    "airports": {
+      "CPR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "CPR"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CPR", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

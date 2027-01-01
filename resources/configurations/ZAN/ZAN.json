@@ -103,6 +103,62 @@
     }
   ],
   "facility_adaptations": {
-    "configurations": {}
+    "configurations": {},
+    "arts_coordination": {
+      "AAA": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "JOH DENSN PTERS",
+            "default_fix": "RW1"
+          },
+          {
+            "type": "star",
+            "id": "KROTO5",
+            "default_fix": "KROTO"
+          },
+          {
+            "type": "star",
+            "id": "NEELL7",
+            "default_fix": "NEELL"
+          },
+          {
+            "type": "star",
+            "id": "PTERS3",
+            "default_fix": "PTERS"
+          },
+          {
+            "type": "star",
+            "id": "WITTI5",
+            "default_fix": "PTERS"
+          },
+          {
+            "type": "waypoints",
+            "id": "BTWEN CKING SNAAG",
+            "default_fix": "NEELL"
+          },
+          {
+            "type": "waypoints",
+            "id": "JOH DENSN PTERS",
+            "default_fix": "RW1"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROHHN KROTO",
+            "default_fix": "KROTO"
+          },
+          {
+            "type": "waypoints",
+            "id": "TKA KROTO",
+            "default_fix": "KROTO"
+          },
+          {
+            "type": "waypoints",
+            "id": "WITTI",
+            "default_fix": "PTERS"
+          }
+        ]
+      }
+    }
   }
 }

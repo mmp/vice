@@ -95,9 +95,26 @@
       "SMALZ": "SMA"
     },
     "significant_points": {
+      "BAGGY": {},
+      "CHS": {},
+      "EHEJO": {},
+      "EZETY": {},
       "GIPPL": {},
       "JROSS": {},
-      "SMALZ": {}
+      "KLICK": {},
+      "LCAPE": {},
+      "LUCNE": {},
+      "MAYAR": {},
+      "MEECH": {},
+      "MILEN": {},
+      "RIYSA": {},
+      "SIROC": {},
+      "SMALZ": {},
+      "TERLY": {},
+      "TILLS": {},
+      "TYBEE": {},
+      "WRGNZ": {},
+      "YUHVY": {}
     },
     "video_map_file": "videomaps/ZJX-stars.mappack",
     "coordination_fixes": {
@@ -143,6 +160,70 @@
           "RNAV-19",
           "RNAV - 01"
         ]
+      }
+    },
+    "airports": {
+      "CWV": {},
+      "HXD": {},
+      "LHW": {},
+      "SAV": {},
+      "SVN": {},
+      "TBR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "10X": "10X",
+        "28X": "28X"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["SIR", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["MEE", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["LUC", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["EHE", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["HXD", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["SAV", "*"],
+            "tcp": {
+              "10X": "1N",
+              "28X": "1W"
+            }
+          },
+          {
+            "fix_pair": ["TBR", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

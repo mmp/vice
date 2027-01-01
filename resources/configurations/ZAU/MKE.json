@@ -288,6 +288,185 @@
           "airports": ["KENW"]
         }
       ]
+    },
+    "airports": {
+      "ENW": {},
+      "MKE": {},
+      "MWC": {},
+      "ORD": {},
+      "OSH": {},
+      "UES": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "19R": "19R",
+        "1LX": "1LX",
+        "MI1": "MI1",
+        "MI2": "MI2",
+        "MIL": "MIL"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BAE", "MKE"],
+            "tcp": {
+              "19R,1LX": "1F",
+              "MI1,MI2,MIL": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LEE", "MKE"],
+            "tcp": {
+              "19R,1LX": "1F",
+              "MI1,MI2,MIL": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SUD", "MKE"],
+            "tcp": {
+              "19R": "1F",
+              "MI1,MI2,MIL": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN1", "MKE"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["ZN2", "MKE"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["ZN3", "MKE"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["SUD", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["LEE", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["RAY", "*"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["BRA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ENW", "*"],
+            "tcp": {
+              "MI1": "1B",
+              "MI2,MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MKE", "BRA"],
+            "tcp": {
+              "MI1,MI2": "1B",
+              "MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MKE", "GRE"],
+            "tcp": {
+              "MI1,MI2": "1B",
+              "MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MKE", "HAW"],
+            "tcp": {
+              "MI1,MI2": "1B",
+              "MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MKE", "LYN"],
+            "tcp": {
+              "MI1,MI2": "1B",
+              "MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MKE", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MWC", "*"],
+            "tcp": {
+              "MI1": "1B",
+              "MI2,MIL": "1M"
+            }
+          },
+          {
+            "fix_pair": ["OSH", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["UES", "*"],
+            "tcp": {
+              "MI1": "1B",
+              "MI2,MIL": "1M"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["OVE", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          }
+        ]
+      }
+    },
+    "significant_points": {
+      "ACCRA": {},
+      "BAE": {},
+      "BRAVE": {},
+      "DELHI": {},
+      "GREAS": {},
+      "HAWKN": {},
+      "LEEDR": {},
+      "LYNNI": {},
+      "OVETE": {},
+      "RAYNR": {},
+      "SAMPL": {},
+      "SQUIB": {},
+      "SUDDS": {},
+      "ZN1": {
+        "location": "42.76352,-87.75604"
+      },
+      "ZN2": {
+        "location": "42.72431,-87.52013"
+      },
+      "ZN3": {
+        "location": "43.09609,-87.63406"
+      }
     }
   },
   "handoff_ids": [

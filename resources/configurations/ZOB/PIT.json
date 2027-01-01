@@ -110,10 +110,17 @@
       "AIR": {},
       "BSV": {},
       "CKB": {},
+      "DEMME": {},
       "DILNE": {},
+      "EKN": {},
+      "ETG": {},
       "EWC": {},
+      "FEWGA": {},
       "HAR": {},
+      "HAYNZ": {},
+      "JESEY": {},
       "JST": {},
+      "LEJOY": {},
       "MGW": {},
       "PARKE": {},
       "PSB": {},
@@ -179,6 +186,64 @@
     "datablocks": {
       "allow_long_scratchpad": true,
       "force_ql_self": true
+    },
+    "airports": {
+      "AGC": {},
+      "PIT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DEM", "PIT"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ETG", "AGC"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["FEW", "PIT"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["*", "PIT"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["*", "AGC"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AGC", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["PIT", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   },
   "handoff_ids": [

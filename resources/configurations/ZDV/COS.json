@@ -110,6 +110,65 @@
     },
     "lists": {
       "ssa": { "system_altimeter": "KCOS" }
+    },
+    "airports": {
+      "COS": {},
+      "FLY": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["LUF", "FLY"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["*", "COS"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["COS", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["FLY", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ADANE": {},
+      "ALS": {},
+      "BRESH": {},
+      "BRK": {},
+      "BYEBI": {},
+      "DRAKE": {},
+      "DVV": {},
+      "FQF": {},
+      "HBU": {},
+      "JEWLS": {},
+      "LAA": {},
+      "LUFSE": {},
+      "OPSHN": {
+        "short_name": "68R"
+      },
+      "OZZZY": {},
+      "PUB": {}
     }
   },
   "handoff_ids": [

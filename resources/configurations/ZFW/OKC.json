@@ -118,36 +118,105 @@
       }
     },
     "significant_points": {
-      "ATOKA": { "abbreviation": "B" },
-      "BELMN": { "abbreviation": "P" },
-      "BFFFY": { "abbreviation": "S" },
-      "COORT": { "abbreviation": "T" },
-      "DRLER": { "abbreviation": "T" },
-      "FLECH": { "abbreviation": "G" },
-      "FUNNL": { "abbreviation": "F" },
-      "GGOLD": { "abbreviation": "G" },
-      "GRUVN": { "abbreviation": "Y" },
-      "GTYER": { "abbreviation": "T" },
-      "HNGER": { "abbreviation": "P" },
-      "HOLLE": { "abbreviation": "H" },
-      "KAYOS": { "abbreviation": "V" },
-      "KRMSN": { "abbreviation": "K" },
-      "LARKO": { "abbreviation": "P" },
-      "MOOSE": { "abbreviation": "M" },
-      "MUDDE": { "abbreviation": "M" },
-      "OLFRD": { "abbreviation": "M" },
-      "OLGUY": { "abbreviation": "Y" },
-      "PHARA": { "abbreviation": "F" },
-      "RDHWK": { "abbreviation": "H" },
-      "SSYKO": { "abbreviation": "V" },
-      "STPHN": { "abbreviation": "S" },
-      "TEBRD": { "abbreviation": "B" },
-      "THRPE": { "abbreviation": "G" },
-      "TRUPR": { "abbreviation": "T" },
-      "WENDY": { "abbreviation": "P" },
-      "WICKS": { "abbreviation": "K" },
-      "YOUSE": { "abbreviation": "Y" },
-      "ZEEWE": { "abbreviation": "S" }
+      "ATOKA": {
+        "abbreviation": "B"
+      },
+      "BELMN": {
+        "abbreviation": "P"
+      },
+      "BFFFY": {
+        "abbreviation": "S"
+      },
+      "BOZCO": {},
+      "CAMET": {
+        "short_name": "CMT"
+      },
+      "COORT": {
+        "abbreviation": "T"
+      },
+      "DRLER": {
+        "abbreviation": "T"
+      },
+      "FLECH": {
+        "abbreviation": "G"
+      },
+      "FUNNL": {
+        "abbreviation": "F"
+      },
+      "GGOLD": {
+        "abbreviation": "G"
+      },
+      "GHOST": {},
+      "GRUVN": {
+        "abbreviation": "Y"
+      },
+      "GTYER": {
+        "abbreviation": "T"
+      },
+      "HNGER": {
+        "abbreviation": "P"
+      },
+      "HOLLE": {
+        "abbreviation": "H"
+      },
+      "KAYOS": {
+        "abbreviation": "V"
+      },
+      "KRMSN": {
+        "abbreviation": "K"
+      },
+      "LARKO": {
+        "abbreviation": "P"
+      },
+      "MOOSE": {
+        "abbreviation": "M"
+      },
+      "MUDDE": {
+        "abbreviation": "M"
+      },
+      "MURAH": {},
+      "OLFRD": {
+        "abbreviation": "M"
+      },
+      "OLGUY": {
+        "abbreviation": "Y"
+      },
+      "PHARA": {
+        "abbreviation": "F"
+      },
+      "RDHWK": {
+        "abbreviation": "H"
+      },
+      "RIFFL": {},
+      "SSYKO": {
+        "abbreviation": "V"
+      },
+      "STPHN": {
+        "abbreviation": "S"
+      },
+      "TEBRD": {
+        "abbreviation": "B"
+      },
+      "THRPE": {
+        "abbreviation": "G"
+      },
+      "TRUPR": {
+        "abbreviation": "T"
+      },
+      "TSDEL": {},
+      "WENDY": {
+        "abbreviation": "P"
+      },
+      "WICKS": {
+        "abbreviation": "K"
+      },
+      "YOUSE": {
+        "abbreviation": "Y"
+      },
+      "YUCKS": {},
+      "ZEEWE": {
+        "abbreviation": "S"
+      }
     },
     "video_map_file": "videomaps/ZFW-stars.mappack",
     "airspace_awareness": [
@@ -246,6 +315,198 @@
           "OKC146S STARS_N",
           "OKC152S ODO",
           "OKC MTRs"
+        ]
+      }
+    },
+    "airports": {
+      "OKC": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "KO1": "KO1",
+        "KOK": "KOK"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BOZ", "OKC"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CMT", "OKC"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["GHO", "OKC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["MUR", "OKC"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["YUC", "OKC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "OKC"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["OKC", "BEL"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "BFF"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "FLE"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "GGO"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "GRU"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "HNG"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "KAY"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "LAR"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "MOO"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "MUD"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "OLF"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "OLG"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "SSY"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "STP"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "THR"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "WEN"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "YOU"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "ZEE"],
+            "tcp": {
+              "KO1": "1S",
+              "KOK": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OKC", "*"],
+            "tcp": {
+              "KO1": "1D",
+              "KOK": "1E"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["KRM", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
         ]
       }
     }

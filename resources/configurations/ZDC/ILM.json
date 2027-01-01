@@ -76,6 +76,117 @@
           "IAP ACZ R27"
         ]
       }
+    },
+    "airports": {
+      "ACZ": {},
+      "ILM": {},
+      "OAJ": {},
+      "SUT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "NE": "NE",
+        "SW": "SW"
+      },
+      "fix_pair_assignments": {
+        "arrival": [],
+        "departure": [
+          {
+            "fix_pair": ["ACZ", "*"],
+            "tcp": {
+              "NE": "1W",
+              "SW": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ILM", "*"],
+            "tcp": {
+              "NE": "1W",
+              "SW": "1E"
+            }
+          },
+          {
+            "fix_pair": ["OAJ", "*"],
+            "tcp": {
+              "NE": "1W",
+              "SW": "1E"
+            }
+          },
+          {
+            "fix_pair": ["SUT", "*"],
+            "tcp": {
+              "NE": "1W",
+              "SW": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "CHAMS": {},
+      "ELMSZ": {},
+      "EYOBI": {},
+      "HELNA": {},
+      "ISO": {},
+      "JAYDB": {},
+      "KAATT": {},
+      "OKNEE": {},
+      "PRONI": {},
+      "RAPZZ": {},
+      "RREGG": {},
+      "WALLO": {},
+      "WYLMS": {},
+      "YOAST": {},
+      "ZN1": {
+        "location": "35.15348,-77.70518"
+      },
+      "ZN2": {
+        "location": "35.15348,-77.70518"
+      },
+      "ZN3": {
+        "location": "35.15348,-77.70518"
+      },
+      "ZN4": {
+        "location": "35.15348,-77.70518"
+      },
+      "ZN5": {
+        "location": "34.80961,-78.60712"
+      },
+      "ZN6": {
+        "location": "34.80961,-78.60712"
+      },
+      "ZN7": {
+        "location": "34.80961,-78.60712"
+      },
+      "ZN8": {
+        "location": "34.80961,-78.60712"
+      },
+      "ZN9": {
+        "location": "33.72178,-78.21767"
+      },
+      "ZNA": {
+        "location": "33.72178,-78.21767"
+      },
+      "ZNB": {
+        "location": "33.72178,-78.21767"
+      },
+      "ZND": {
+        "location": "33.72178,-78.21767"
+      },
+      "ZNE": {
+        "location": "34.20310,-78.59208"
+      },
+      "ZNF": {
+        "location": "34.20310,-78.59208"
+      },
+      "ZNG": {
+        "location": "34.20310,-78.59208"
+      },
+      "ZNH": {
+        "location": "34.20310,-78.59208"
+      },
+      "ZORDO": {}
     }
   },
   "handoff_ids": [

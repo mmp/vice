@@ -162,6 +162,88 @@
           "1F": ["1H", "1S"]
         }
       }
+    },
+    "airports": {
+      "2O6": {},
+      "3O8": {},
+      "BFL": {},
+      "DLO": {},
+      "FAT": {},
+      "FCH": {},
+      "HJO": {},
+      "L19": {},
+      "L45": {},
+      "MAE": {},
+      "MCE": {},
+      "MER": {},
+      "MIT": {},
+      "MPI": {},
+      "O32": {},
+      "PRB": {},
+      "PTV": {},
+      "TLR": {},
+      "VIS": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "CF1": "CF1",
+        "CF2": "CF2"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CAB", "FAT"],
+            "tcp": {
+              "CF1": "1F",
+              "CF2": "1H"
+            }
+          },
+          {
+            "fix_pair": ["HES", "FAT"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["*", "FAT"],
+            "tcp": {
+              "*": "1H"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["FAT", "BU1"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["FAT", "YO1"],
+            "tcp": {
+              "*": "1H"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ALTTA": {
+        "short_name": "HES"
+      },
+      "BU1": {
+        "location": "36.77655,-119.71883"
+      },
+      "CABAB": {},
+      "NIKOL": {},
+      "NTELL": {},
+      "SANGO": {},
+      "SHIMR": {},
+      "SWR": {},
+      "YO1": {
+        "location": "36.77655,-119.71883"
+      }
     }
   },
   "handoff_ids": [

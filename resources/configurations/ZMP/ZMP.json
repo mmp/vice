@@ -286,7 +286,443 @@
         }
       ]
     },
-    "configurations": {}
+    "configurations": {},
+    "arts_coordination": {
+      "HHH": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "FAR",
+            "default_fix": "FA2"
+          }
+        ]
+      },
+      "MMM": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "AGUDE6",
+            "default_fix": "AGUDE"
+          },
+          {
+            "type": "star",
+            "id": "BAINY4",
+            "default_fix": "LUCCY"
+          },
+          {
+            "type": "star",
+            "id": "BLUEM5",
+            "default_fix": "BLUEM"
+          },
+          {
+            "type": "star",
+            "id": "DELZY1",
+            "default_fix": "DELZY"
+          },
+          {
+            "type": "star",
+            "id": "EAU8",
+            "default_fix": "HERMI"
+          },
+          {
+            "type": "star",
+            "id": "ENCEE3",
+            "default_fix": "RIXIE"
+          },
+          {
+            "type": "star",
+            "id": "GEP1",
+            "default_fix": "OLLEE"
+          },
+          {
+            "type": "star",
+            "id": "GEP5",
+            "default_fix": "GEP"
+          },
+          {
+            "type": "star",
+            "id": "KASPR3",
+            "default_fix": "KASPR"
+          },
+          {
+            "type": "star",
+            "id": "KKILR4",
+            "default_fix": "KKILR"
+          },
+          {
+            "type": "star",
+            "id": "MUSCL4",
+            "default_fix": "BAYKS"
+          },
+          {
+            "type": "star",
+            "id": "NITZR4",
+            "default_fix": "NITZR"
+          },
+          {
+            "type": "star",
+            "id": "SAUGR1",
+            "default_fix": "SAUGR"
+          },
+          {
+            "type": "star",
+            "id": "SKETR3",
+            "default_fix": "SKETR"
+          },
+          {
+            "type": "star",
+            "id": "SNOPY1",
+            "default_fix": "LEENA"
+          },
+          {
+            "type": "star",
+            "id": "TORGY4",
+            "default_fix": "OFSON"
+          },
+          {
+            "type": "star",
+            "id": "TWOLF4",
+            "default_fix": "TRGET"
+          },
+          {
+            "type": "star",
+            "id": "WILDD1",
+            "default_fix": "WILDD"
+          },
+          {
+            "type": "waypoints",
+            "id": "KASPR ZIBBY DELZY FGT",
+            "default_fix": "DELZY"
+          },
+          {
+            "type": "waypoints",
+            "id": "KASPR ZIBBY DELZY PEPPR",
+            "default_fix": "KASPR"
+          },
+          {
+            "type": "waypoints",
+            "id": "AGUDE STILS WHISK",
+            "default_fix": "AGUDE"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAINY LUCCY SAUGR",
+            "default_fix": "LUCCY"
+          },
+          {
+            "type": "waypoints",
+            "id": "CASNS MLHOF RIXIE",
+            "default_fix": "RIXIE"
+          },
+          {
+            "type": "waypoints",
+            "id": "CMAAC KKILR HUGGI",
+            "default_fix": "KKILR"
+          },
+          {
+            "type": "waypoints",
+            "id": "DEMLL NITZR WRSAW",
+            "default_fix": "NITZR"
+          },
+          {
+            "type": "waypoints",
+            "id": "GOLLF OLLEE SAUGR",
+            "fixes": [
+              {
+                "fix": "OLLEE",
+                "altitude": [0, 120]
+              },
+              {
+                "fix": "GEP",
+                "altitude": [121, 999]
+              }
+            ],
+            "default_fix": "GEP"
+          },
+          {
+            "type": "waypoints",
+            "id": "HERMI TWINZ WOLVS",
+            "default_fix": "HERMI"
+          },
+          {
+            "type": "waypoints",
+            "id": "LAZYY BLUEM HHAMR",
+            "default_fix": "BLUEM"
+          },
+          {
+            "type": "waypoints",
+            "id": "LYNKS TRGET KEWTY",
+            "default_fix": "TRGET"
+          },
+          {
+            "type": "waypoints",
+            "id": "MUSCL BAYKS WOLVS",
+            "default_fix": "BAYKS"
+          },
+          {
+            "type": "waypoints",
+            "id": "NICKL ZMBNI BITLR",
+            "default_fix": "WILDD"
+          },
+          {
+            "type": "waypoints",
+            "id": "OLLEE SAUGR TRUPE",
+            "default_fix": "SAUGR"
+          },
+          {
+            "type": "waypoints",
+            "id": "SKETR SHONN NORWD",
+            "default_fix": "SKETR"
+          },
+          {
+            "type": "waypoints",
+            "id": "TORGY OFSON HMBRG",
+            "default_fix": "OFSON"
+          },
+          {
+            "type": "waypoints",
+            "id": "BITLR GEP",
+            "default_fix": "BITLR"
+          },
+          {
+            "type": "waypoints",
+            "id": "LEENA",
+            "default_fix": "LEENA"
+          },
+          {
+            "type": "waypoints",
+            "id": "MKT",
+            "default_fix": "MK1"
+          },
+          {
+            "type": "waypoints",
+            "id": "RIXIE",
+            "default_fix": "RIXIE"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "MMM",
+            "center": "44.89040,-93.23067",
+            "arrival": [
+              {
+                "bearings": "355,046",
+                "default_fix": "GE2"
+              },
+              {
+                "bearings": "047,081",
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "082,112",
+                "default_fix": "FG2"
+              },
+              {
+                "bearings": "113,125",
+                "default_fix": "ZN9"
+              },
+              {
+                "bearings": "126,137",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "138,162",
+                "default_fix": "FG1"
+              },
+              {
+                "bearings": "163,183",
+                "default_fix": "FG1"
+              },
+              {
+                "bearings": "184,203",
+                "default_fix": "ZN4"
+              },
+              {
+                "bearings": "204,215",
+                "default_fix": "ZNA"
+              },
+              {
+                "bearings": "216,228",
+                "default_fix": "ZN8"
+              },
+              {
+                "bearings": "229,246",
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "247,253",
+                "default_fix": "ZN5"
+              },
+              {
+                "bearings": "254,257",
+                "default_fix": "ZN6"
+              },
+              {
+                "bearings": "258,271",
+                "default_fix": "ZN7"
+              },
+              {
+                "bearings": "272,300",
+                "default_fix": "GE1"
+              },
+              {
+                "bearings": "301,354",
+                "default_fix": "GE2"
+              }
+            ]
+          }
+        ]
+      },
+      "OOO": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "AANDY2",
+            "default_fix": "SUX"
+          },
+          {
+            "type": "star",
+            "id": "HOWRY3",
+            "default_fix": "OFK"
+          },
+          {
+            "type": "star",
+            "id": "LANTK2",
+            "default_fix": "DSM"
+          },
+          {
+            "type": "star",
+            "id": "MARWI4",
+            "default_fix": "STJ"
+          },
+          {
+            "type": "star",
+            "id": "TIMMO1",
+            "default_fix": "PWE"
+          },
+          {
+            "type": "waypoints",
+            "id": "HTHWY HILRS TIMMO",
+            "default_fix": "PWE"
+          },
+          {
+            "type": "waypoints",
+            "id": "LMN MARWI SWAAB",
+            "default_fix": "STJ"
+          },
+          {
+            "type": "waypoints",
+            "id": "MZEEE BRKSR AANDY",
+            "default_fix": "SUX"
+          },
+          {
+            "type": "waypoints",
+            "id": "OLU HOWRY BOYSS",
+            "default_fix": "OFK"
+          },
+          {
+            "type": "waypoints",
+            "id": "DABOY LANTK",
+            "default_fix": "DSM"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSM LANTK",
+            "default_fix": "DSM"
+          },
+          {
+            "type": "waypoints",
+            "id": "HOWRY BOYSS",
+            "default_fix": "OFK"
+          },
+          {
+            "type": "waypoints",
+            "id": "MARWI SWAAB",
+            "default_fix": "STJ"
+          },
+          {
+            "type": "waypoints",
+            "id": "DRABS",
+            "default_fix": "DRABS"
+          },
+          {
+            "type": "waypoints",
+            "id": "LEFAM",
+            "default_fix": "LEFAM"
+          },
+          {
+            "type": "waypoints",
+            "id": "PWE",
+            "default_fix": "PWE"
+          },
+          {
+            "type": "waypoints",
+            "id": "SUX",
+            "default_fix": "SUX"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "OOO",
+            "center": "41.14301,-95.90375",
+            "arrival": [
+              {
+                "bearings": "353,059",
+                "default_fix": "ZN6"
+              },
+              {
+                "bearings": "060,082",
+                "default_fix": "ZN5"
+              },
+              {
+                "bearings": "083,097",
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "098,137",
+                "default_fix": "ZN9"
+              },
+              {
+                "bearings": "138,173",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "174,207",
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "208,237",
+                "default_fix": "ZNE"
+              },
+              {
+                "bearings": "238,248",
+                "default_fix": "ZN4"
+              },
+              {
+                "bearings": "249,259",
+                "default_fix": "ZN8"
+              },
+              {
+                "bearings": "260,270",
+                "default_fix": "ZN7"
+              },
+              {
+                "bearings": "271,288",
+                "default_fix": "ZNA"
+              },
+              {
+                "bearings": "289,303",
+                "default_fix": "ZND"
+              },
+              {
+                "bearings": "304,352",
+                "default_fix": "ZNB"
+              }
+            ]
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

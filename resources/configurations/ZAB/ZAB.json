@@ -217,162 +217,321 @@
         "route_based": [
           {
             "type": "star",
+            "id": "ARLIN4",
+            "default_fix": "ARLIN"
+          },
+          {
+            "type": "star",
+            "id": "BLH5",
+            "default_fix": "ARLIN"
+          },
+          {
+            "type": "star",
             "id": "BRUSR1",
-            "fixes": [],
             "default_fix": "BRUSR"
           },
           {
             "type": "star",
-            "id": "EAGUL6",
-            "fixes": [],
-            "default_fix": "EAGUL"
-          },
-          {
-            "type": "star",
-            "id": "PINNG1",
-            "fixes": [],
-            "default_fix": "PINNG"
-          },
-          {
-            "type": "star",
-            "id": "HYDRR1",
-            "fixes": [],
-            "default_fix": "HYDRR"
-          },
-          {
-            "type": "star",
-            "id": "ARLIN4",
-            "fixes": [],
-            "default_fix": "HYDRR"
+            "id": "COYOT5",
+            "default_fix": "COYOT"
           },
           {
             "type": "star",
             "id": "DSERT2",
-            "fixes": [],
             "default_fix": "DSERT"
           },
           {
             "type": "star",
+            "id": "EAGUL6",
+            "default_fix": "EAGUL"
+          },
+          {
+            "type": "star",
             "id": "HUUTY1",
-            "fixes": [],
             "default_fix": "HUUTY"
           },
           {
-            "type": "sid",
-            "id": "BROAK1",
-            "fixes": [],
-            "default_fix": "BROAK"
+            "type": "star",
+            "id": "HYDRR1",
+            "default_fix": "HYDRR"
           },
           {
-            "type": "sid",
-            "id": "ECLPS1",
-            "fixes": [],
-            "default_fix": "ECLPS"
+            "type": "star",
+            "id": "PINNG1",
+            "default_fix": "PINNG"
           },
           {
-            "type": "sid",
-            "id": "FORPE1",
-            "fixes": [],
-            "default_fix": "FORPE"
+            "type": "star",
+            "id": "SUNSS8",
+            "default_fix": "SUNSS"
           },
           {
-            "type": "sid",
-            "id": "FYRBD1",
-            "fixes": [],
-            "default_fix": "FYRBD"
+            "type": "waypoints",
+            "id": "AGGLA CHAVO LEMOE",
+            "default_fix": "HYDRR"
           },
           {
-            "type": "sid",
-            "id": "KEENS3",
-            "fixes": [],
-            "default_fix": "KEENS"
+            "type": "waypoints",
+            "id": "ANNTI ZILUB BRIEZ",
+            "default_fix": "BRUSR"
           },
           {
-            "type": "sid",
-            "id": "MRBIL1",
-            "fixes": [],
-            "default_fix": "MRBIL"
+            "type": "waypoints",
+            "id": "BAYBI SQUEZ SUNSS",
+            "default_fix": "SUNSS"
           },
           {
-            "type": "sid",
-            "id": "QUAKY1",
-            "fixes": [],
+            "type": "waypoints",
+            "id": "BOHTX GEENO QUENY",
+            "default_fix": "EAGUL"
+          },
+          {
+            "type": "waypoints",
+            "id": "BRDEY PAAAR PUKRE",
+            "default_fix": "PINNG"
+          },
+          {
+            "type": "waypoints",
+            "id": "BXK ALLIS PERKY",
+            "default_fix": "ALLIS"
+          },
+          {
+            "type": "waypoints",
+            "id": "CHEKR ROSEE CNYON",
+            "default_fix": "HUUTY"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSERT SHOCK BUSTD",
+            "default_fix": "DSERT"
+          },
+          {
+            "type": "waypoints",
+            "id": "EAGUL HOMRR BOHTX",
+            "default_fix": "EAGUL"
+          },
+          {
+            "type": "waypoints",
+            "id": "EAGUL HOMRR VNNOM",
+            "default_fix": "EAGUL"
+          },
+          {
+            "type": "waypoints",
+            "id": "ENSEA FBALL PGSKN",
+            "default_fix": "BRUSR"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYDRR GEELA AGGLA",
+            "default_fix": "HYDRR"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYDRR GEELA PUNNT",
+            "default_fix": "HYDRR"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYDRR PAYNT ARLIN",
+            "default_fix": "ARLIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAIER BRUSR ANNTI",
+            "default_fix": "BRUSR"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAIER BRUSR BDWIL",
+            "default_fix": "BRUSR"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAIER WEBAD COYOT",
+            "default_fix": "COYOT"
+          },
+          {
+            "type": "waypoints",
+            "id": "PINNG BRDEY PAAAR",
+            "default_fix": "PINNG"
+          },
+          {
+            "type": "waypoints",
+            "id": "PINNG BRDEY WIGWM",
+            "default_fix": "PINNG"
+          },
+          {
+            "type": "waypoints",
+            "id": "PUNNT TEICH TESLE",
+            "default_fix": "HYDRR"
+          },
+          {
+            "type": "waypoints",
+            "id": "QUAKY SNOBL CARTL",
             "default_fix": "QUAKY"
           },
           {
-            "type": "sid",
-            "id": "STRRM1",
-            "fixes": [],
-            "default_fix": "BNYRD"
+            "type": "waypoints",
+            "id": "VNNOM ESDEE BASSL",
+            "default_fix": "EAGUL"
           },
           {
-            "type": "sid",
-            "id": "ZEPER2",
-            "fixes": [],
-            "default_fix": "ZEPER"
+            "type": "waypoints",
+            "id": "WIGWM DDUKE RVANN",
+            "default_fix": "PINNG"
           },
           {
-            "type": "sid",
-            "id": "BNYRD6",
-            "fixes": [],
-            "default_fix": "BNYRD"
+            "type": "waypoints",
+            "id": "DRK FLG",
+            "default_fix": "DRK"
           },
           {
-            "type": "sid",
-            "id": "FTHLS6",
-            "fixes": [],
-            "default_fix": "BROAK"
+            "type": "waypoints",
+            "id": "INW FLG",
+            "default_fix": "INW"
           },
           {
-            "type": "sid",
-            "id": "IZZZO8",
-            "fixes": [],
-            "default_fix": "KEENS"
-          },
-          {
-            "type": "sid",
-            "id": "JUDTH7",
-            "fixes": [],
-            "default_fix": "FYRBD"
-          },
-          {
-            "type": "sid",
-            "id": "KATMN6",
-            "fixes": [],
-            "default_fix": "ECLPS"
-          },
-          {
-            "type": "sid",
-            "id": "LALUZ6",
-            "fixes": [],
-            "default_fix": "FORPE"
-          },
-          {
-            "type": "sid",
-            "id": "MAYSA7",
-            "fixes": [],
-            "default_fix": "ZEPER"
-          },
-          {
-            "type": "sid",
-            "id": "SNOBL1",
-            "fixes": [],
-            "default_fix": "QUAKY"
-          },
-          {
-            "type": "sid",
-            "id": "YOTES6",
-            "fixes": [],
-            "default_fix": "MRBIL"
+            "type": "waypoints",
+            "id": "IWA",
+            "default_fix": "IW1"
           }
         ],
         "zone_based": [
           {
-            "area_id": "P50",
-            "center": "PHX",
-            "arrival": [],
-            "departure": [],
-            "overflight": []
+            "area_id": "PPP",
+            "center": "33.43428,-112.01158",
+            "arrival": [
+              {
+                "bearings": "000,021",
+                "fixes": [
+                  {
+                    "fix": "ZN4",
+                    "dest_airport": ["KCHD"]
+                  },
+                  {
+                    "fix": "ZN5",
+                    "dest_airport": ["KDVT"]
+                  },
+                  {
+                    "fix": "ZN6",
+                    "dest_airport": ["KFFZ"]
+                  },
+                  {
+                    "fix": "ZN7",
+                    "dest_airport": ["KIWA"]
+                  },
+                  {
+                    "fix": "ZN9",
+                    "dest_airport": ["KPHX"]
+                  },
+                  {
+                    "fix": "ZN8",
+                    "dest_airport": ["KSDL"]
+                  }
+                ],
+                "default_fix": "ZN4"
+              },
+              {
+                "bearings": "022,154",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "155,299",
+                "default_fix": "ARLIN"
+              },
+              {
+                "bearings": "300,330",
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "331,344",
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "345,359",
+                "fixes": [
+                  {
+                    "fix": "ZNA",
+                    "dest_airport": ["KCHD"]
+                  },
+                  {
+                    "fix": "ZNB",
+                    "dest_airport": ["KDVT"]
+                  },
+                  {
+                    "fix": "ZND",
+                    "dest_airport": ["KFFZ"]
+                  },
+                  {
+                    "fix": "ZNE",
+                    "dest_airport": ["KIWA"]
+                  },
+                  {
+                    "fix": "ZNG",
+                    "dest_airport": ["KPHX"]
+                  },
+                  {
+                    "fix": "ZNF",
+                    "dest_airport": ["KSDL"]
+                  }
+                ],
+                "default_fix": "ZNA"
+              }
+            ]
+          }
+        ]
+      },
+      "AAA": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BRRTO1",
+            "default_fix": "BRRTO"
+          },
+          {
+            "type": "star",
+            "id": "COLTR4",
+            "default_fix": "COLTR"
+          },
+          {
+            "type": "star",
+            "id": "LOWBO3",
+            "default_fix": "LOWBO"
+          },
+          {
+            "type": "star",
+            "id": "LZZRD4",
+            "default_fix": "LZZRD"
+          },
+          {
+            "type": "star",
+            "id": "SNDIA4",
+            "default_fix": "SNDIA"
+          },
+          {
+            "type": "waypoints",
+            "id": "BRRTO ELRRA XMRKS",
+            "default_fix": "BRRTO"
+          },
+          {
+            "type": "waypoints",
+            "id": "HAKOR LZZRD MKYON",
+            "default_fix": "LZZRD"
+          },
+          {
+            "type": "waypoints",
+            "id": "LOWBO JOKLO ITUNE",
+            "default_fix": "LOWBO"
+          },
+          {
+            "type": "waypoints",
+            "id": "SNDIA VLCNO ASIDE",
+            "default_fix": "SNDIA"
+          },
+          {
+            "type": "waypoints",
+            "id": "COLTR YYLEE",
+            "default_fix": "COLTR"
           }
         ]
       }

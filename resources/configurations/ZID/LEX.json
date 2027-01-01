@@ -137,6 +137,195 @@
           "LEX FLCHK-LEX ILS OR LOC 22"
         ]
       }
+    },
+    "airports": {
+      "0I8": {},
+      "27K": {},
+      "DVK": {},
+      "FFT": {},
+      "IOB": {},
+      "LEX": {},
+      "RGA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BUS", "LEX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CYN", "0I8"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DV1", "DVK"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FF1", "FFT"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["GTW", "27K"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IO1", "IOB"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["RG1", "RGA"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SD1", "LEX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SDF", "LEX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SWC", "LEX"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "LEX"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["27K", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FFT", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IOB", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["LEX", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["RGA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BUSSN_S1": {
+        "location": "38.41038,-85.33431"
+      },
+      "BWG": {},
+      "CVGP_S1": {
+        "location": "38.67470,-84.23061"
+      },
+      "CYN_S1": {
+        "location": "38.63533,-83.87563"
+      },
+      "DARKS_S1": {
+        "location": "38.70240,-84.63399"
+      },
+      "DVK_S1": {
+        "location": "37.25910,-84.98800",
+        "short_name": "DV1"
+      },
+      "EAST_S1": {
+        "location": "37.94017,-83.52195"
+      },
+      "FFT_S1": {
+        "location": "38.23997,-85.42786",
+        "short_name": "FF1"
+      },
+      "FLM": {},
+      "GTW_S1": {
+        "location": "38.67360,-84.99299"
+      },
+      "HNN": {},
+      "IIU": {},
+      "IOB_S1": {
+        "location": "38.21357,-83.50581",
+        "short_name": "IO1"
+      },
+      "LOZ_S1": {
+        "location": "37.30240,-83.98847"
+      },
+      "NE_S1": {
+        "location": "38.42521,-83.63868"
+      },
+      "POPE_SPAWN": {
+        "location": "37.81244,-83.93671"
+      },
+      "POPN_SPAWN": {
+        "location": "38.36483,-84.42818",
+        "short_name": "PO1"
+      },
+      "POPSE_SPAWN": {
+        "location": "37.62163,-84.10648",
+        "short_name": "PO2"
+      },
+      "POPW_SPAWN": {
+        "location": "37.96635,-85.04332",
+        "short_name": "PO3"
+      },
+      "RGA_S1": {
+        "location": "37.18600,-84.38638",
+        "short_name": "RG1"
+      },
+      "SDFN_S1": {
+        "location": "37.96635,-85.40271"
+      },
+      "SDFS_S1": {
+        "location": "37.40927,-85.31148",
+        "short_name": "SD1"
+      },
+      "SWC_S1": {
+        "location": "37.56733,-85.85936"
+      },
+      "YRK": {}
     }
   }
 }

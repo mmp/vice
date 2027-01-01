@@ -227,6 +227,7 @@
       "ALPHE": {},
       "APE": {},
       "BAGEL": {},
+      "BRWNZ": {},
       "CRAKN": {},
       "CTW": {},
       "DAIFE": {},
@@ -234,15 +235,23 @@
       "DORET": {},
       "DUUKR": {},
       "EWC": {},
+      "GOSIC": {},
+      "HUUVR": {},
       "JASEE": {},
+      "JPU": {},
       "MAAJR": {},
       "MONEE": {},
       "MYCAR": {},
       "NUSMM": {},
       "PATRC": {},
       "PUUDL": {},
+      "ROKNN": {},
+      "ROLLN": {},
       "SINKR": {},
       "SNNOH": {},
+      "TRYBE": {
+        "short_name": "TRB"
+      },
       "WEEVR": {},
       "YABRO": {},
       "ZZBEE": {}
@@ -387,6 +396,104 @@
     },
     "datablocks": {
       "force_ql_self": true
+    },
+    "airports": {
+      "BKL": {},
+      "CAK": {},
+      "CGF": {},
+      "CLE": {},
+      "MFD": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "KC1": "KC1",
+        "KC2": "KC2",
+        "KC3": "KC3",
+        "KC4": "KC4",
+        "KC5": "KC5",
+        "KCL": "KCL"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BRW", "CAK"],
+            "tcp": {
+              "*": "2A"
+            }
+          },
+          {
+            "fix_pair": ["GOS", "MFD"],
+            "tcp": {
+              "*": "2W"
+            }
+          },
+          {
+            "fix_pair": ["HUU", "CAK"],
+            "tcp": {
+              "*": "2S"
+            }
+          },
+          {
+            "fix_pair": ["JPU", "CAK"],
+            "tcp": {
+              "*": "2E"
+            }
+          },
+          {
+            "fix_pair": ["*", "CLE"],
+            "tcp": {
+              "KC1,KC4,KC5,KCL": "2A",
+              "KC2,KC3": "2F"
+            }
+          },
+          {
+            "fix_pair": ["*", "CGF"],
+            "tcp": {
+              "*": "2A"
+            }
+          },
+          {
+            "fix_pair": ["*", "BKL"],
+            "tcp": {
+              "*": "2A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BKL", "*"],
+            "tcp": {
+              "*": "2N"
+            }
+          },
+          {
+            "fix_pair": ["CAK", "*"],
+            "tcp": {
+              "*": "2E"
+            }
+          },
+          {
+            "fix_pair": ["CGF", "*"],
+            "tcp": {
+              "*": "2N"
+            }
+          },
+          {
+            "fix_pair": ["CLE", "*"],
+            "tcp": {
+              "KC4": "2R",
+              "KC5": "2D"
+            }
+          },
+          {
+            "fix_pair": ["MFD", "*"],
+            "tcp": {
+              "*": "2W"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   },
   "handoff_ids": [

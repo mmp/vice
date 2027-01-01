@@ -64,6 +64,67 @@
     },
     "lists": {
       "ssa": { "system_altimeter": "KBGR" }
+    },
+    "airports": {
+      "BGR": {},
+      "BHB": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["ENE", "BHB"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["*", "BGR"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BGR", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["BHB", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ALB": {},
+      "BG1": {
+        "location": "43.94150,-71.04800"
+      },
+      "BG2": {
+        "location": "43.90817,-69.64450"
+      },
+      "BOS": {},
+      "BTV": {},
+      "CAM": {},
+      "CEDAP": {},
+      "ENE": {},
+      "HANAA": {},
+      "HUL": {},
+      "LFV": {},
+      "MLT": {},
+      "PQI": {},
+      "SYR": {},
+      "TOPPS": {}
     }
   },
   "handoff_ids": [

@@ -115,6 +115,137 @@
       "1": {
         "video_maps": ["BASE", "EOVM", "BTV_APP", "SATRNAV", "3M_MVA", "AIRWAY", "CLASS D", "SPLIT", "BTVLBL", "SATLBL"]
       }
+    },
+    "airports": {
+      "4B6": {},
+      "6B0": {},
+      "BTV": {},
+      "CDA": {},
+      "EFK": {},
+      "FSO": {},
+      "GFL": {},
+      "HIE": {},
+      "LKP": {},
+      "MAL": {},
+      "MPV": {},
+      "MSS": {},
+      "MVL": {},
+      "OGS": {},
+      "PBG": {},
+      "PTD": {},
+      "RUT": {},
+      "SLK": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "15x": "15x",
+        "33x": "33x"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DAV", "FSO"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["GRI", "FSO"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["STA", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LAG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "PBG"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "BTV"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BTV", "*"],
+            "tcp": {
+              "15x": "1E",
+              "33x": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FSO", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["PBG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["DAV", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["GRI", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["KMP", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["PLO", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ]
+      }
+    },
+    "significant_points": {
+      "ALB": {},
+      "ART": {},
+      "BGR": {},
+      "BIZEX": {},
+      "CAM": {},
+      "DAVID": {},
+      "DENYU": {},
+      "ENSON": {},
+      "GRISS": {},
+      "GRNMT": {},
+      "KMPV": {},
+      "LAGGS": {},
+      "PLOTT": {},
+      "PONCT": {},
+      "STANK": {},
+      "SYR": {}
     }
   },
   "handoff_ids": [

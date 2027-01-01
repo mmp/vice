@@ -128,6 +128,12 @@
       "CRRGO": {
         "short_name": "CRG"
       },
+      "DLAMP": {},
+      "LEDDL": {},
+      "MBELL": {},
+      "OHAGI": {
+        "location": "38.17409,-85.73649"
+      },
       "SHIPR": {},
       "STREP": {}
     },
@@ -204,6 +210,39 @@
           "Rivers",
           "Stadiums"
         ]
+      }
+    },
+    "airports": {
+      "SDF": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["MBE", "SDF"],
+            "tcp": {
+              "*": "4I"
+            }
+          },
+          {
+            "fix_pair": ["*", "SDF"],
+            "tcp": {
+              "*": "4A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["SDF", "*"],
+            "tcp": {
+              "*": "4B"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

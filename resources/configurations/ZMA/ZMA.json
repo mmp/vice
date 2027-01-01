@@ -402,7 +402,452 @@
     "center": "N026.29.00.797,W080.37.40.354",
     "range": 600,
     "max_distance": 450,
-    "video_map_file": "videomaps/ZMA.mappack"
+    "video_map_file": "videomaps/ZMA.mappack",
+    "arts_coordination": {
+      "FFF": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "PUMPP2",
+            "default_fix": "PUMPP"
+          },
+          {
+            "type": "star",
+            "id": "SHFTY6",
+            "default_fix": "SHFTY"
+          },
+          {
+            "type": "star",
+            "id": "TYNEE4",
+            "default_fix": "TYNEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUNGE MAZZY MOEMO",
+            "default_fix": "SHFTY"
+          },
+          {
+            "type": "waypoints",
+            "id": "FRZBE JOSFF JEVES",
+            "default_fix": "TYNEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "PIE SRQ PUMPP",
+            "default_fix": "PUMPP"
+          }
+        ]
+      },
+      "MMM": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BHHIA3",
+            "default_fix": "BHHIA"
+          },
+          {
+            "type": "star",
+            "id": "BNFSH3",
+            "default_fix": "BNFSH"
+          },
+          {
+            "type": "star",
+            "id": "CSTAL3",
+            "default_fix": "BNFSH"
+          },
+          {
+            "type": "star",
+            "id": "CUUDA3",
+            "default_fix": "CUUDA"
+          },
+          {
+            "type": "star",
+            "id": "CUURT1",
+            "default_fix": "CUURT"
+          },
+          {
+            "type": "star",
+            "id": "FROGZ5",
+            "default_fix": "FROGZ"
+          },
+          {
+            "type": "star",
+            "id": "OLAHS3",
+            "default_fix": "OLAHS"
+          },
+          {
+            "type": "star",
+            "id": "SNDBR3",
+            "default_fix": "SNDBR"
+          },
+          {
+            "type": "star",
+            "id": "TEEKY4",
+            "default_fix": "TEEKY"
+          },
+          {
+            "type": "star",
+            "id": "VIICE2",
+            "default_fix": "VIICE"
+          },
+          {
+            "type": "waypoints",
+            "id": "CIKEN GELDE ENRGY",
+            "default_fix": "BNFSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLYER JJETS VIICE",
+            "default_fix": "VIICE"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLEET BARBN JAMAS",
+            "default_fix": "FROGZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "NAGIE WESTN CUURT",
+            "default_fix": "CUURT"
+          },
+          {
+            "type": "waypoints",
+            "id": "PYREX TWNKL HULKY",
+            "default_fix": "BHHIA"
+          },
+          {
+            "type": "waypoints",
+            "id": "WILOX WEHOO MACKL",
+            "default_fix": "CUUDA"
+          },
+          {
+            "type": "waypoints",
+            "id": "YEPPA RECEK BJOTA",
+            "default_fix": "BNFSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "DOPLY OLAHS",
+            "default_fix": "OLAHS"
+          },
+          {
+            "type": "waypoints",
+            "id": "PAMPR SNDBR",
+            "default_fix": "SNDBR"
+          },
+          {
+            "type": "waypoints",
+            "id": "PCOCK TEEKY",
+            "default_fix": "TEEKY"
+          }
+        ]
+      },
+      "PPP": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "CLMNT3",
+            "default_fix": "CLMNT"
+          },
+          {
+            "type": "star",
+            "id": "CPTAN4",
+            "default_fix": "CPTAN"
+          },
+          {
+            "type": "star",
+            "id": "JESTR2",
+            "default_fix": "RASAE"
+          },
+          {
+            "type": "star",
+            "id": "MAHHI4",
+            "default_fix": "MAHHI"
+          },
+          {
+            "type": "star",
+            "id": "VUUDU3",
+            "default_fix": "VUUDU"
+          },
+          {
+            "type": "waypoints",
+            "id": "CAARL CPTAN SNKLR",
+            "default_fix": "CPTAN"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLMNT MAZEL KLUBZ",
+            "default_fix": "CLMNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "CPTAN SNKLR KLUBZ",
+            "default_fix": "CPTAN"
+          },
+          {
+            "type": "waypoints",
+            "id": "DURRY CLEFF SHEDS",
+            "default_fix": "DURRY"
+          },
+          {
+            "type": "waypoints",
+            "id": "DURRY CLEFF WIXED",
+            "default_fix": "DURRY"
+          },
+          {
+            "type": "waypoints",
+            "id": "JESTR LLNCH DOWDI",
+            "default_fix": "RASAE"
+          },
+          {
+            "type": "waypoints",
+            "id": "JESTR POLOO RASAE",
+            "default_fix": "RASAE"
+          },
+          {
+            "type": "waypoints",
+            "id": "LIFRR BOBOE DURRY",
+            "default_fix": "LIFRR"
+          },
+          {
+            "type": "waypoints",
+            "id": "PEACH SURFN ANGEE",
+            "default_fix": "SURFN"
+          },
+          {
+            "type": "waypoints",
+            "id": "PREDA MAHHI MRLIN",
+            "default_fix": "MAHHI"
+          },
+          {
+            "type": "waypoints",
+            "id": "SHANC BOBOE DURRY",
+            "default_fix": "SHANC"
+          },
+          {
+            "type": "waypoints",
+            "id": "SHRVY VUUDU OWLLL",
+            "default_fix": "VUUDU"
+          },
+          {
+            "type": "waypoints",
+            "id": "SHRVY VUUDU TARTY",
+            "default_fix": "VUUDU"
+          },
+          {
+            "type": "waypoints",
+            "id": "ULAMA KIXAL WALIK",
+            "default_fix": "ULAMA"
+          },
+          {
+            "type": "waypoints",
+            "id": "VUUDU OWLLL MSQTO",
+            "default_fix": "VUUDU"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLMNT MAZEL",
+            "default_fix": "CLMNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "DURRY IVETY",
+            "default_fix": "DURRY"
+          },
+          {
+            "type": "waypoints",
+            "id": "MUNRO MRLIN",
+            "default_fix": "MRLIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "VUUDU OWLLL",
+            "default_fix": "VUUDU"
+          },
+          {
+            "type": "waypoints",
+            "id": "DURRY",
+            "default_fix": "DURRY"
+          },
+          {
+            "type": "waypoints",
+            "id": "MONAD",
+            "default_fix": "MONAD"
+          },
+          {
+            "type": "waypoints",
+            "id": "SPIFF",
+            "default_fix": "SPIFF"
+          },
+          {
+            "type": "waypoints",
+            "id": "TUXXI",
+            "default_fix": "TUXXI"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "PPP",
+            "center": "26.84624,-80.07365",
+            "arrival": [
+              {
+                "bearings": "156,333",
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "334,340",
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "341,155",
+                "default_fix": "ZN1"
+              }
+            ]
+          }
+        ]
+      },
+      "TTT": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BANGZ2",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "star",
+            "id": "BLFRG3",
+            "default_fix": "BLFRG"
+          },
+          {
+            "type": "star",
+            "id": "DADES2",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "star",
+            "id": "LUBBR4",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "star",
+            "id": "MAATY6",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "star",
+            "id": "RAYZZ3",
+            "default_fix": "RAYZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "AAHOY MAATY ROOKR",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "BLOUT CBASS TOOTH",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSIDE JSTRM CRUUZ",
+            "default_fix": "BLFRG"
+          },
+          {
+            "type": "waypoints",
+            "id": "DSIDE JSTRM GUZDA",
+            "default_fix": "BLFRG"
+          },
+          {
+            "type": "waypoints",
+            "id": "LZARD LISAF GUZDA",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "waypoints",
+            "id": "OLENE MARVI KOKOH",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "waypoints",
+            "id": "RAYZZ HIDOS CBASS",
+            "default_fix": "RAYZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "RAYZZ HIDOS ENTAH",
+            "default_fix": "RAYZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "RAYZZ SRQ VNC",
+            "default_fix": "RAYZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "AAHOY MAATY",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "COSAR DSIDE",
+            "default_fix": "BLFRG"
+          },
+          {
+            "type": "waypoints",
+            "id": "LUBBR ZEBON",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "waypoints",
+            "id": "BANGZ",
+            "default_fix": "BANGZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "CROWD",
+            "default_fix": "DADES"
+          },
+          {
+            "type": "waypoints",
+            "id": "LAL",
+            "fixes": [
+              {
+                "fix": "LA4",
+                "altitude": [0, 35]
+              },
+              {
+                "fix": "LA5",
+                "altitude": [36, 40]
+              },
+              {
+                "fix": "LA6",
+                "altitude": [41, 50]
+              },
+              {
+                "fix": "LA2",
+                "altitude": [51, 80]
+              },
+              {
+                "fix": "LA1",
+                "altitude": [81, 999]
+              }
+            ],
+            "default_fix": "LA1"
+          },
+          {
+            "type": "waypoints",
+            "id": "RAYZZ",
+            "default_fix": "RAYZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "VNC",
+            "default_fix": "VN1"
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

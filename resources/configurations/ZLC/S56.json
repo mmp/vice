@@ -141,7 +141,62 @@
       "STEWW": "SCA"
     },
     "significant_points": {
-      "STEWW": {}
+      "BAM": {},
+      "BCE": {},
+      "BVL": {},
+      "CARTR": {},
+      "CG1": {
+        "location": "40.78839,-111.97778"
+      },
+      "DAHLI": {},
+      "DE1": {
+        "location": "40.78839,-111.97778"
+      },
+      "DRYAD": {},
+      "EHK": {},
+      "EKR": {},
+      "EYELO": {},
+      "FF1": {
+        "location": "40.78839,-111.97778"
+      },
+      "FFU": {},
+      "HOLTR": {},
+      "JAMMN": {},
+      "JAZZZ": {},
+      "KIERA": {},
+      "KIMMR": {},
+      "KROST": {},
+      "MLD": {},
+      "MLF": {},
+      "MVA": {},
+      "OCS": {},
+      "PECOP": {},
+      "PERTY": {},
+      "PITTT": {
+        "short_name": "PT1"
+      },
+      "QWENN": {},
+      "SE1": {
+        "location": "40.78839,-111.97778"
+      },
+      "SKEES": {},
+      "SL1": {
+        "location": "40.78839,-111.97778"
+      },
+      "SPANE": {},
+      "STEWW": {},
+      "TAYTR": {
+        "short_name": "JA1"
+      },
+      "TCH": {},
+      "TWF": {},
+      "WINEN": {},
+      "WLKRR": {
+        "short_name": "CA1"
+      },
+      "YUTES": {
+        "short_name": "FL2"
+      }
     },
     "video_map_file": "videomaps/ZLC-stars.mappack",
     "coordination_fixes": {
@@ -250,6 +305,169 @@
           "S56 169 PVU VOR Approach",
           "S56 104 ZLC Split Map"
         ]
+      }
+    },
+    "airports": {
+      "BMC": {},
+      "EVW": {},
+      "HCR": {},
+      "LGU": {},
+      "OGD": {},
+      "PVU": {},
+      "SLC": {},
+      "SPK": {},
+      "TVY": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "N": "N",
+        "S": "S"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BVL", "SLC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["CA1", "OGD"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["CAR", "SLC"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["FL2", "SLC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JA1", "PVU"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["MLD", "SLC"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["SKE", "SLC"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["*", "SLC"],
+            "tcp": {
+              "*": "1J"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["OGD", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["PVU", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "BCE"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "CG1"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "DE1"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "EHK"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "EYE"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "FF1"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "KIM"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "KRO"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "MLF"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "SE1"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "WIN"],
+            "tcp": {
+              "N": "1S",
+              "S": "1J"
+            }
+          },
+          {
+            "fix_pair": ["SLC", "*"],
+            "tcp": {
+              "*": "1K"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

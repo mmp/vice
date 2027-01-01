@@ -404,6 +404,50 @@
             "overflight": []
           }
         ]
+      },
+      "FFF": {
+        "route_based": [
+          {
+            "type": "string",
+            "id": "YOSE3",
+            "default_fix": "YO1"
+          },
+          {
+            "type": "string",
+            "id": "BULL3",
+            "default_fix": "BU1"
+          },
+          {
+            "type": "star",
+            "id": "ALTTA9",
+            "default_fix": "ALTTA"
+          },
+          {
+            "type": "waypoints",
+            "id": "CABAB NTELL",
+            "default_fix": "CABAB"
+          },
+          {
+            "type": "waypoints",
+            "id": "CABAB SANGO",
+            "default_fix": "CABAB"
+          },
+          {
+            "type": "waypoints",
+            "id": "TTE ALTTA",
+            "default_fix": "ALTTA"
+          },
+          {
+            "type": "waypoints",
+            "id": "NTELL",
+            "default_fix": "NTELL"
+          },
+          {
+            "type": "waypoints",
+            "id": "SANGO",
+            "default_fix": "SANGO"
+          }
+        ]
       }
     },
     "coordination_fixes": {

@@ -178,16 +178,32 @@
       "GTOUT": "GTO"
     },
     "significant_points": {
-      "CRG": {},
-      "MALET": {},
-      "SEBAG": {},
-      "STARY": {},
-      "MATEO": {},
       "ASTOR": {},
       "BASSS": {},
+      "BRADO": {},
+      "BUNDE": {},
+      "CRG": {},
+      "GTOUT": {},
+      "GUANO": {},
+      "ILIND": {},
+      "KDAB": {},
+      "KDED": {},
+      "KEVB": {},
+      "KFIN": {},
       "KIZER": {},
+      "KOMN": {},
       "LAMMA": {},
-      "ILIND": {}
+      "MALET": {},
+      "MATEO": {},
+      "MMKAY": {},
+      "SEBAG": {},
+      "SMYRA": {},
+      "STARY": {},
+      "TTHOR": {
+        "short_name": "TOR"
+      },
+      "WEEEK": {},
+      "WORMS": {}
     },
     "video_map_file": "videomaps/ZJX-stars.mappack",
     "airspace_awareness": [
@@ -372,6 +388,140 @@
           "airports": ["KEVB"]
         }
       ]
+    },
+    "airports": {
+      "7FL6": {},
+      "CRG": {},
+      "DAB": {},
+      "DED": {},
+      "EVB": {},
+      "FIN": {},
+      "GNV": {},
+      "ISM": {},
+      "LEE": {},
+      "MLB": {},
+      "OCF": {},
+      "OMN": {},
+      "ORL": {},
+      "SGJ": {},
+      "SSI": {},
+      "TIX": {},
+      "TTS": {},
+      "VQQ": {},
+      "X04": {},
+      "X21": {},
+      "X50": {},
+      "XMR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "DAE": "DAE",
+        "DAW": "DAW"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BRA", "DED"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["TOR", "DAB"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["BUN", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MMK", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["MAL", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["KIZ", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["DAB", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DED", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["EVB", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["FIN", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["OMN", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["BRA", "*"],
+            "tcp": {
+              "*": "1M"
+            }
+          },
+          {
+            "fix_pair": ["GUA", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["KIZ", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["WEE", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["WOR", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

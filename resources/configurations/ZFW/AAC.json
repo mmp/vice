@@ -238,24 +238,139 @@
       }
     },
     "significant_points": {
+      "281": {
+        "location": "36.17081,-95.66037"
+      },
+      "282": {
+        "location": "36.17081,-95.66037"
+      },
+      "283": {
+        "location": "36.17081,-95.66037"
+      },
+      "284": {
+        "location": "36.17081,-95.66037"
+      },
+      "4Y2": {
+        "location": "35.26669,-95.14690"
+      },
+      "9OK3": {},
+      "ADAMS": {
+        "location": "36.61210,-96.19279"
+      },
+      "ATOKA": {},
+      "BARTS": {},
+      "CHAPP": {},
+      "CO2": {
+        "location": "36.17081,-95.66037"
+      },
       "COLIN": {
-        "short_name": "COL",
-        "abbreviation": "C"
+        "abbreviation": "C",
+        "short_name": "COL"
+      },
+      "HOWRD": {},
+      "KILLR": {},
+      "MA1": {
+        "location": "36.17081,-95.66037"
       },
       "MAYES": {
-        "short_name": "MAY",
-        "abbreviation": "M"
+        "abbreviation": "M",
+        "short_name": "MAY"
       },
       "NOBLE": {
-        "short_name": "NOB",
-        "abbreviation": "N"
+        "abbreviation": "N",
+        "short_name": "NOB"
       },
-      "SHAWN": {
-        "short_name": "SHA",
-        "abbreviation": "S"
+      "OHAGU": {},
+      "OK44": {},
+      "PRIOR": {},
+      "REELI": {
+        "location": "36.56244,-95.11613"
       },
+      "SEARS": {},
       "SGF": {
         "abbreviation": "G"
+      },
+      "SHAWN": {
+        "abbreviation": "S",
+        "short_name": "SHA"
+      },
+      "ZN1": {
+        "location": "36.10656,-95.76420"
+      },
+      "ZN2": {
+        "location": "36.09098,-95.73646"
+      },
+      "ZN3": {
+        "location": "36.05865,-95.93793"
+      },
+      "ZN4": {
+        "location": "35.56674,-96.67168"
+      },
+      "ZN5": {
+        "location": "35.56674,-96.67168"
+      },
+      "ZN6": {
+        "location": "35.56674,-96.67168"
+      },
+      "ZN7": {
+        "location": "36.10656,-95.76420"
+      },
+      "ZN8": {
+        "location": "36.28564,-95.81789"
+      },
+      "ZN9": {
+        "location": "36.78854,-96.51492"
+      },
+      "ZNA": {
+        "location": "36.78854,-96.51492"
+      },
+      "ZNB": {
+        "location": "36.78854,-96.51492"
+      },
+      "ZND": {
+        "location": "36.44283,-95.93922"
+      },
+      "ZNE": {
+        "location": "36.39551,-95.35883"
+      },
+      "ZNF": {
+        "location": "35.92463,-95.63287"
+      },
+      "ZNG": {
+        "location": "35.26669,-95.14690"
+      },
+      "ZNH": {
+        "location": "35.26669,-95.14690"
+      },
+      "ZNI": {
+        "location": "37.04114,-94.86732"
+      },
+      "ZNJ": {
+        "location": "37.04114,-94.86732"
+      },
+      "ZNK": {
+        "location": "36.25977,-95.63954"
+      },
+      "ZNL": {
+        "location": "36.08293,-95.67988"
+      },
+      "ZNM": {
+        "location": "35.84287,-95.71857"
+      },
+      "ZNN": {
+        "location": "36.50696,-95.33160"
+      },
+      "ZNO": {
+        "location": "36.31472,-95.90304"
+      },
+      "ZNP": {
+        "location": "36.43979,-95.76733"
+      },
+      "ZO1": {
+        "location": "35.77801,-96.44632"
+      },
+      "ZO2": {
+        "location": "36.07898,-94.63521"
       }
     },
     "video_map_file": "videomaps/ZFW-AAC.mappack",
@@ -314,6 +429,270 @@
         "sector_display_duration": 5
       },
       "force_ql_self": true
+    },
+    "airports": {
+      "4V4": {},
+      "4Y3": {},
+      "AAC": {},
+      "BRT": {},
+      "JKE": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "3XX": "3XX",
+        "4XX": "4XX",
+        "6XX": "6XX",
+        "CTO": "CTO",
+        "CWT": "CWT",
+        "NOR": "NOR",
+        "SCA": "SCA",
+        "STD": "STD",
+        "WES": "WES"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["ATO", "AAC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["BAR", "AAC"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["KIL", "AAC"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["REE", "AAC"],
+            "tcp": {
+              "WES": "1N",
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["ZN4", "4Y3"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["ZN5", "AAC"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["ZN6", "JKE"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["ZN9", "4Y3"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZNA", "AAC"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZNB", "JKE"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZND", "AAC"],
+            "tcp": {
+              "4XX": "1F",
+              "WES": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZNE", "AAC"],
+            "tcp": {
+              "4XX": "1F",
+              "WES": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZNF", "AAC"],
+            "tcp": {
+              "4XX": "1F",
+              "WES": "1B"
+            }
+          },
+          {
+            "fix_pair": ["ZNG", "4Y3"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["ZNH", "4Y3"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["ZNJ", "JKE"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["ZNK", "AAC"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["ZNL", "AAC"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["ZNM", "JKE"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["*", "BRT"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["*", "4Y3"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["4Y2", "*"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["PRI", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["*", "AAC"],
+            "tcp": {
+              "*": "1F"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["4V4", "*"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["4Y3", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["AAC", "282"],
+            "tcp": {
+              "STD": "1D",
+              "WES": "1B"
+            }
+          },
+          {
+            "fix_pair": ["AAC", "284"],
+            "tcp": {
+              "STD": "1D",
+              "WES": "1J"
+            }
+          },
+          {
+            "fix_pair": ["AAC", "CO2"],
+            "tcp": {
+              "STD": "1D",
+              "WES": "1N"
+            }
+          },
+          {
+            "fix_pair": ["AAC", "MA1"],
+            "tcp": {
+              "STD": "1D",
+              "WES": "1N"
+            }
+          },
+          {
+            "fix_pair": ["AAC", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["JKE", "*"],
+            "tcp": {
+              "*": "1J"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["9OK", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["OHA", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["OK4", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["SEA", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ZO1", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["ZO2", "*"],
+            "tcp": {
+              "*": "1D"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

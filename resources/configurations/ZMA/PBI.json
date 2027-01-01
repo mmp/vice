@@ -311,12 +311,47 @@
       "HALBI": "MIX"
     },
     "significant_points": {
+      "BLDOG": {},
+      "BLUFI": {},
+      "CHEFS": {},
       "CLMNT": {},
       "CPTAN": {},
-      "VUUDU": {},
+      "DURRY": {},
+      "HALBI": {},
+      "JAYMC": {},
+      "KPASA": {},
+      "LEBUR": {},
+      "LENDS": {},
+      "LIFRR": {},
+      "MAHHI": {},
+      "MATLK": {},
+      "MONAD": {},
+      "MRLIN": {},
+      "RASAE": {},
+      "SHANC": {},
+      "SHEDS": {},
+      "SHRKS": {},
+      "SMELZ": {},
+      "SOPHA": {},
+      "SPIFF": {},
+      "SPNER": {},
+      "SURFN": {},
+      "SWOMP": {},
       "TBIRD": {},
+      "TUXXI": {},
+      "ULAMA": {},
+      "VIYAP": {},
+      "VUUDU": {},
       "WELLY": {},
-      "BLUFI": {}
+      "ZN1": {
+        "location": "28.28099,-80.56460"
+      },
+      "ZN2": {
+        "location": "28.15361,-80.66527"
+      },
+      "ZN3": {
+        "location": "28.24141,-81.02219"
+      }
     },
     "airspace_awareness": [
       {
@@ -340,7 +375,143 @@
         "receiving_controller": "C47"
       }
     ],
-    "video_map_file": "videomaps/ZMA-PBI.mappack"
+    "video_map_file": "videomaps/ZMA-PBI.mappack",
+    "airports": {
+      "BCT": {},
+      "DJT": {},
+      "FPR": {},
+      "FXE": {},
+      "LNA": {},
+      "MLB": {},
+      "OBE": {},
+      "PHK": {},
+      "PMP": {},
+      "SUA": {},
+      "VRB": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "PBI": "PBI",
+        "VRB": "VRB"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CLM", "BCT"],
+            "tcp": {
+              "*": "1I"
+            }
+          },
+          {
+            "fix_pair": ["CPT", "BCT"],
+            "tcp": {
+              "*": "1I"
+            }
+          },
+          {
+            "fix_pair": ["DUR", "VRB"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["MRL", "DJT"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["TUX", "SUA"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["VUU", "SUA"],
+            "tcp": {
+              "PBI": "1P",
+              "VRB": "1S"
+            }
+          },
+          {
+            "fix_pair": ["VUU", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["MAH", "*"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["*", "SUA"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "DJT"],
+            "tcp": {
+              "*": "1I"
+            }
+          },
+          {
+            "fix_pair": ["*", "VRB"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["RAS", "*"],
+            "tcp": {
+              "*": "1I"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BCT", "*"],
+            "tcp": {
+              "*": "1F"
+            }
+          },
+          {
+            "fix_pair": ["DJT", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["SUA", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["VRB", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["LIF", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          },
+          {
+            "fix_pair": ["SHA", "*"],
+            "tcp": {
+              "*": "1P"
+            }
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

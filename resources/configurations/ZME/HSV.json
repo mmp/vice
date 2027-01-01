@@ -169,17 +169,74 @@
       "RQZ": "RQZ"
     },
     "significant_points": {
-      "IGB": {},
-      "MEM": {},
-      "VUZ": {},
       "GQO": {},
-      "RMG": {},
+      "HS1": {
+        "location": "34.63720,-86.77506"
+      },
+      "HS2": {
+        "location": "34.63720,-86.77506"
+      },
+      "HS3": {
+        "location": "34.63720,-86.77506"
+      },
+      "IGB": {},
+      "JALAR": {
+        "short_name": "JAL"
+      },
       "JKSON": {
         "short_name": "JKS"
       },
+      "MEM": {},
+      "RMG": {},
       "RQZ": {},
-      "JALAR": {
-        "short_name": "JAL"
+      "VUZ": {},
+      "ZN1": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZN2": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZN3": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZN4": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZN5": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZN6": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZN7": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZN8": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZN9": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZNA": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZNB": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZND": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZNE": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZNF": {
+        "location": "34.63301,-87.78718"
+      },
+      "ZNG": {
+        "location": "34.63452,-85.96535"
+      },
+      "ZNH": {
+        "location": "34.63301,-87.78718"
       }
     },
     "video_map_file": "videomaps/ZME-HSV.mappack",
@@ -196,6 +253,218 @@
           "HSV_EMRG_OBSTRUCTION",
           "HSV_HUA OPS"
         ]
+      }
+    },
+    "airports": {
+      "5M0": {},
+      "8A1": {},
+      "9A4": {},
+      "CMD": {},
+      "DCU": {},
+      "FYM": {},
+      "HSV": {},
+      "HUA": {},
+      "MDQ": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "NTH": "NTH",
+        "STH": "STH"
+      },
+      "fix_pair_reassignment": [
+        {
+          "fp_fix_pair": ["HSV", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "36L",
+          "derived_fix_pair": ["HS1", "*"]
+        },
+        {
+          "fp_fix_pair": ["HSV", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "18L",
+          "derived_fix_pair": ["HS2", "*"]
+        },
+        {
+          "fp_fix_pair": ["HSV", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "18R",
+          "derived_fix_pair": ["HS3", "*"]
+        }
+      ],
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["ZN1", "5M0"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN2", "5M0"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN3", "8A1"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN4", "8A1"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN5", "9A4"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN6", "9A4"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN7", "CMD"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZN8", "CMD"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN9", "DCU"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZNA", "DCU"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZNB", "FYM"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZND", "FYM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZNE", "HSV"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZNF", "HSV"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZNG", "MDQ"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZNH", "MDQ"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["5M0", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["8A1", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["9A4", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CMD", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["DCU", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FYM", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HS1", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["HS2", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HS3", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["HSV", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HUA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MDQ", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   }

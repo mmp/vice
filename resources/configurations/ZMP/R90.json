@@ -269,6 +269,7 @@
       "KIDER": {
         "short_name": "KDR"
       },
+      "LEFAM": {},
       "LJAYY": {
         "short_name": "LJY"
       },
@@ -290,7 +291,46 @@
       "STL": {},
       "SUX": {},
       "TKO": {},
-      "TOP": {}
+      "TOP": {},
+      "ZN1": {
+        "location": "39.84242,-95.41473"
+      },
+      "ZN2": {
+        "location": "39.63211,-95.98428"
+      },
+      "ZN3": {
+        "location": "41.24667,-94.53416"
+      },
+      "ZN4": {
+        "location": "40.25902,-98.13140"
+      },
+      "ZN5": {
+        "location": "41.32467,-94.44548"
+      },
+      "ZN6": {
+        "location": "42.01726,-94.93730"
+      },
+      "ZN7": {
+        "location": "41.02300,-97.61215"
+      },
+      "ZN8": {
+        "location": "40.67222,-98.09409"
+      },
+      "ZN9": {
+        "location": "40.74673,-94.52461"
+      },
+      "ZNA": {
+        "location": "41.30812,-97.70165"
+      },
+      "ZNB": {
+        "location": "41.82578,-97.15095"
+      },
+      "ZND": {
+        "location": "41.82082,-97.35268"
+      },
+      "ZNE": {
+        "location": "40.14327,-97.65467"
+      }
     },
     "video_map_file": "videomaps/ZMP-stars.mappack",
     "airspace_awareness": [
@@ -333,6 +373,113 @@
           "R90 013 GEO",
           "R90 250 SHELF2"
         ]
+      }
+    },
+    "airports": {
+      "LNK": {},
+      "OFF": {},
+      "OMA": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "90X": "90X",
+        "LNK": "LNK",
+        "OFF": "OFF",
+        "OM1": "OM1",
+        "OMA": "OMA",
+        "R90": "R90"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DSM", "OMA"],
+            "tcp": {
+              "*": "1X"
+            }
+          },
+          {
+            "fix_pair": ["STJ", "OMA"],
+            "tcp": {
+              "*": "1X"
+            }
+          },
+          {
+            "fix_pair": ["SUX", "OFF"],
+            "tcp": {
+              "90X,R90": "1X",
+              "OFF": "1O"
+            }
+          },
+          {
+            "fix_pair": ["ZN3", "LNK"],
+            "tcp": {
+              "90X,R90": "1X",
+              "LNK": "1L"
+            }
+          },
+          {
+            "fix_pair": ["ZN5", "OFF"],
+            "tcp": {
+              "90X,R90": "1X",
+              "OFF": "1O"
+            }
+          },
+          {
+            "fix_pair": ["ZN6", "OFF"],
+            "tcp": {
+              "90X,R90": "1X",
+              "OFF": "1O"
+            }
+          },
+          {
+            "fix_pair": ["ZN9", "OFF"],
+            "tcp": {
+              "90X,R90": "1X",
+              "OFF": "1O"
+            }
+          },
+          {
+            "fix_pair": ["*", "OFF"],
+            "tcp": {
+              "90X,R90": "1W",
+              "OFF": "1O"
+            }
+          },
+          {
+            "fix_pair": ["*", "OMA"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "LNK"],
+            "tcp": {
+              "*": "1L"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["LNK", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["OFF", "*"],
+            "tcp": {
+              "*": "1O"
+            }
+          },
+          {
+            "fix_pair": ["OMA", "*"],
+            "tcp": {
+              "90X,OMA": "1X",
+              "OM1,R90": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

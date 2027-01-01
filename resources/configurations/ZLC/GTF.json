@@ -40,6 +40,48 @@
       "1": {
         "video_maps": ["STARS-GTF_N-RVM__North RVM", "STARS-GTF_MVA__MVA"]
       }
+    },
+    "airports": {
+      "GTF": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "GTF"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["GTF", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BZN": {},
+      "DBS": {},
+      "GT1": {
+        "location": "47.41667,-110.60000"
+      },
+      "GT2": {
+        "location": "47.48333,-112.20000"
+      },
+      "GTF": {},
+      "HLN": {},
+      "LWT": {},
+      "MLP": {},
+      "TOFUU": {}
     }
   },
   "handoff_ids": [

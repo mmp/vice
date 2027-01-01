@@ -236,7 +236,271 @@
         }
       ]
     },
-    "configurations": {}
+    "configurations": {},
+    "arts_coordination": {
+      "OOO": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "ZALDA SGF",
+            "default_fix": "ZALDA"
+          },
+          {
+            "type": "waypoints",
+            "id": "WIKGI",
+            "default_fix": "WIKGI"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "OOO",
+            "center": "37.24566,-93.38863",
+            "arrival": [
+              {
+                "bearings": "356,094",
+                "default_fix": "SG7"
+              },
+              {
+                "bearings": "095,217",
+                "default_fix": "SG7"
+              },
+              {
+                "bearings": "218,355",
+                "default_fix": "SG6"
+              }
+            ]
+          }
+        ]
+      },
+      "SSS": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "PXV FFOXX SAYDI",
+            "default_fix": "PXV"
+          },
+          {
+            "type": "star",
+            "id": "AARCH2",
+            "default_fix": "AARCH"
+          },
+          {
+            "type": "star",
+            "id": "BOOSH3",
+            "default_fix": "BOOSH"
+          },
+          {
+            "type": "star",
+            "id": "BUUDD3",
+            "default_fix": "BUUDD"
+          },
+          {
+            "type": "star",
+            "id": "DELMA4",
+            "default_fix": "DELMA"
+          },
+          {
+            "type": "star",
+            "id": "DIRTT2",
+            "default_fix": "DIRTT"
+          },
+          {
+            "type": "star",
+            "id": "DIXEE3",
+            "default_fix": "DIXEE"
+          },
+          {
+            "type": "star",
+            "id": "ENL2",
+            "default_fix": "HOVIZ"
+          },
+          {
+            "type": "star",
+            "id": "FARMR3",
+            "default_fix": "FARMR"
+          },
+          {
+            "type": "star",
+            "id": "JHAUN1",
+            "default_fix": "JHAUN"
+          },
+          {
+            "type": "star",
+            "id": "KAYLA3",
+            "default_fix": "KAYLA"
+          },
+          {
+            "type": "star",
+            "id": "LORLE3",
+            "default_fix": "LORLE"
+          },
+          {
+            "type": "star",
+            "id": "SLVER1",
+            "default_fix": "SLVER"
+          },
+          {
+            "type": "waypoints",
+            "id": "ANX HEBNA KOOOP",
+            "default_fix": "KAYLA"
+          },
+          {
+            "type": "waypoints",
+            "id": "ARG CGI DLITE",
+            "default_fix": "BOOSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "BNA CGI DLITE",
+            "default_fix": "BOOSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUM FEBAP KOOOP",
+            "default_fix": "KAYLA"
+          },
+          {
+            "type": "waypoints",
+            "id": "DIRTT SEDDN BERGY",
+            "default_fix": "DIRTT"
+          },
+          {
+            "type": "waypoints",
+            "id": "ENL HOVIZ EIKEL",
+            "default_fix": "HOVIZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "GUZIK SEIZE SKOVE",
+            "default_fix": "LORLE"
+          },
+          {
+            "type": "waypoints",
+            "id": "IRK JUDER RIVRS",
+            "default_fix": "LORLE"
+          },
+          {
+            "type": "waypoints",
+            "id": "JHAUN ESSAR DERDF",
+            "default_fix": "JHAUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "JHAUN ESSAR PATEY",
+            "default_fix": "JHAUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "MEM CGI DLITE",
+            "default_fix": "BOOSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "PRUET UKAAY AARCH",
+            "default_fix": "AARCH"
+          },
+          {
+            "type": "waypoints",
+            "id": "RBS JARKE BASCO",
+            "default_fix": "AARCH"
+          },
+          {
+            "type": "waypoints",
+            "id": "SGF GNNON JEXAV",
+            "default_fix": "KAYLA"
+          },
+          {
+            "type": "waypoints",
+            "id": "SLVER GLASS PATEY",
+            "default_fix": "SLVER"
+          },
+          {
+            "type": "waypoints",
+            "id": "SLVER GLASS SNOOP",
+            "default_fix": "SLVER"
+          },
+          {
+            "type": "waypoints",
+            "id": "VISQA CGI DLITE",
+            "default_fix": "BOOSH"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUUDD WEIZZ",
+            "default_fix": "BUUDD"
+          },
+          {
+            "type": "waypoints",
+            "id": "DELMA MMRSN",
+            "default_fix": "DELMA"
+          },
+          {
+            "type": "waypoints",
+            "id": "DIXEE EVVNS",
+            "default_fix": "DIXEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "FARMR FASHE",
+            "default_fix": "FARMR"
+          },
+          {
+            "type": "waypoints",
+            "id": "JHAUN ESSAR",
+            "default_fix": "JHAUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "SLVER GLASS",
+            "default_fix": "SLVER"
+          }
+        ]
+      },
+      "ZZZ": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "JSONN4",
+            "default_fix": "JSONN"
+          },
+          {
+            "type": "star",
+            "id": "MHOMS3",
+            "default_fix": "MHOMS"
+          },
+          {
+            "type": "star",
+            "id": "RUDDH3",
+            "default_fix": "RUDDH"
+          },
+          {
+            "type": "star",
+            "id": "WUTNG3",
+            "default_fix": "WUTNG"
+          },
+          {
+            "type": "waypoints",
+            "id": "BULET FONIX RUDDH",
+            "default_fix": "RUDDH"
+          },
+          {
+            "type": "waypoints",
+            "id": "DPEAK JSONN SDKIS",
+            "default_fix": "JSONN"
+          },
+          {
+            "type": "waypoints",
+            "id": "FLTCH TYGER MHOMS",
+            "default_fix": "MHOMS"
+          },
+          {
+            "type": "waypoints",
+            "id": "ZOURA WUTNG HOOZE",
+            "default_fix": "WUTNG"
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

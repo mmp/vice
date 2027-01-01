@@ -130,57 +130,99 @@
       "HWANG": "HWG"
     },
     "significant_points": {
-      "KIACK": {
-        "short_name": "KCK"
-      },
-      "SEG": {},
-      "GAAPP": {
-        "short_name": "GAA"
-      },
-      "LVZ": {},
-      "ETX": {},
-      "FJC": {},
-      "LRP": {},
-      "PTW": {},
       "ARD": {},
-      "DQO": {},
-      "HAR": {},
+      "BAABS": {},
       "BRNAN": {
         "short_name": "BRN"
       },
-      "JST": {},
-      "VINSE": {
-        "short_name": "VIN"
+      "COFAX": {},
+      "COPES": {},
+      "DELRO": {
+        "short_name": "DLR"
       },
-      "THS": {},
-      "SCAPE": {
-        "short_name": "SCA"
+      "DQO": {},
+      "EMI": {},
+      "ETX": {},
+      "FJC": {},
+      "GAAPP": {
+        "short_name": "GAA"
       },
       "GRAMO": {
         "short_name": "GRA"
       },
-      "MRB": {},
-      "VINNY": {
-        "short_name": "VNY"
+      "HA1": {
+        "location": "40.87675,-75.79019"
       },
-      "EMI": {},
-      "MCMAN": {
-        "short_name": "MCM"
+      "HA2": {
+        "location": "40.38639,-78.32819"
       },
-      "PSB": {},
-      "WILSS": {
-        "short_name": "WLS"
-      },
+      "HAR": {},
       "HWANG": {
         "short_name": "HWG"
       },
-      "DELRO": {
-        "short_name": "DLR"
+      "HY1": {
+        "location": "39.68393,-77.22510"
       },
+      "HY2": {
+        "location": "39.68393,-77.22510"
+      },
+      "HYPER": {},
+      "IZZEE": {},
+      "JETTZ": {},
+      "JST": {},
       "KATVE": {
         "short_name": "KTV"
       },
-      "COFAX": {}
+      "KIACK": {
+        "short_name": "KCK"
+      },
+      "KUTSE": {},
+      "LI1": {
+        "location": "41.08518,-76.91854"
+      },
+      "LIRCH": {},
+      "LOYDD": {},
+      "LRP": {},
+      "LVZ": {},
+      "LYTEL": {},
+      "MCMAN": {
+        "short_name": "MCM"
+      },
+      "MIKYG": {},
+      "MIROY": {},
+      "MRB": {},
+      "MXE": {},
+      "PSB": {},
+      "PTW": {},
+      "RA1": {
+        "location": "41.03769,-76.83569"
+      },
+      "RA2": {
+        "location": "41.05849,-76.83121"
+      },
+      "RAV": {},
+      "REEES": {},
+      "SCAPE": {
+        "short_name": "SCA"
+      },
+      "SEG": {},
+      "THS": {},
+      "TOWIN": {},
+      "VINNY": {
+        "short_name": "VNY"
+      },
+      "VINSE": {
+        "short_name": "VIN"
+      },
+      "WILSS": {
+        "short_name": "WLS"
+      },
+      "ZN1": {
+        "location": "40.92989,-75.87152"
+      },
+      "ZN2": {
+        "location": "40.56668,-77.38411"
+      }
     },
     "video_map_file": "videomaps/ZNY-MDT.mappack",
     "airspace_awareness": [
@@ -330,6 +372,150 @@
           "airports": ["KLNS"]
         }
       ]
+    },
+    "airports": {
+      "CXY": {},
+      "LNS": {},
+      "MDT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["HA1", "CXY"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["HY1", "LNS"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["MXE", "MDT"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["RA1", "LNS"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["SEG", "LNS"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["TOW", "LNS"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["ZN1", "LNS"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["LYT", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["ETX", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["*", "CXY"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["*", "LNS"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["*", "MDT"],
+            "tcp": {
+              "*": "1H"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CXY", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["LNS", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["MDT", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["ETX", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          },
+          {
+            "fix_pair": ["HA2", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["HAR", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["LI1", "*"],
+            "tcp": {
+              "*": "1R"
+            }
+          },
+          {
+            "fix_pair": ["LIR", "*"],
+            "tcp": {
+              "*": "1H"
+            }
+          },
+          {
+            "fix_pair": ["PTW", "*"],
+            "tcp": {
+              "*": "1L"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

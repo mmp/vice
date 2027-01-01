@@ -231,41 +231,64 @@
       }
     },
     "significant_points": {
-      "WWSHR": {},
-      "RIKLE": {},
-      "BNGLE": {},
-      "RAMRD": {},
-      "SKAMR": {},
-      "BUSYY": {},
-      "CHCLL": {},
-      "HAGOL": {},
-      "HVQ": {},
-      "SITTR": {},
-      "JODUB": {},
-      "GIPLE": {},
-      "PLASH": {},
-      "RINTE": {},
+      "AHTIY": {},
+      "ARBAS": {},
+      "ARRAY": {},
       "BARKS": {},
-      "SNKPT": {},
-      "JBNCH": {},
-      "SHIPR": {},
-      "KENLN": {},
+      "BNGLE": {},
+      "BUSYY": {},
       "CADIZ": {},
+      "CEGRM": {},
+      "CHCLL": {},
+      "DLAMP": {},
+      "FIITZ": {},
+      "FL1": {
+        "location": "38.64944,-84.31061"
+      },
+      "FLM": {},
+      "GAMKE": {},
+      "GAVNN": {
+        "short_name": "OGI"
+      },
+      "GIPLE": {},
+      "HAGOL": {},
+      "HEDEE": {
+        "short_name": "GAL"
+      },
       "HELIS": {},
+      "HVQ": {},
+      "JAKIE": {},
+      "JAKTZ": {
+        "short_name": "JA1"
+      },
+      "JBNCH": {},
+      "JIMUR": {},
+      "JODUB": {},
+      "KENLN": {},
+      "LEEDS": {},
+      "LODLL": {},
       "LOVEY": {},
       "MACES": {},
-      "AHTIY": {},
-      "ARRAY": {},
-      "TRFWA": {},
-      "SARGO": {},
-      "ROYYZ": {},
-      "FLM": {},
-      "ARBAS": {},
       "MEEKR": {},
-      "JIMUR": {},
-      "DLAMP": {},
-      "LODLL": {},
-      "FIITZ": {}
+      "MOTTS": {},
+      "PLASH": {},
+      "RAMRD": {},
+      "RID": {},
+      "RIKLE": {},
+      "RINTE": {},
+      "RMG": {},
+      "ROYYZ": {},
+      "SARGO": {},
+      "SHIPR": {},
+      "SITTR": {},
+      "SKAMR": {},
+      "SNKPT": {},
+      "TIGRR": {
+        "short_name": "ORL"
+      },
+      "TRFWA": {},
+      "WOMBU": {},
+      "WWSHR": {}
     },
     "video_map_file": "videomaps/ZID-stars.mappack",
     "coordination_fixes": {
@@ -360,6 +383,204 @@
     },
     "datablocks": {
       "allow_long_scratchpad": true
+    },
+    "airports": {
+      "8GK": {},
+      "CVG": {},
+      "HAO": {},
+      "HLB": {},
+      "I34": {},
+      "I67": {},
+      "I68": {},
+      "I69": {},
+      "K62": {},
+      "LUK": {},
+      "OXD": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "CVG": "CVG",
+        "CVS": "CVS",
+        "NAR": "NAR",
+        "NF": "NF",
+        "SAR": "SAR",
+        "SF": "SF",
+        "WDR": "WDR"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["FLM", "LUK"],
+            "tcp": {
+              "CVG,CVS": "1L",
+              "NAR": "1N",
+              "SAR": "1S"
+            }
+          },
+          {
+            "fix_pair": ["GAL", "LUK"],
+            "tcp": {
+              "CVG,CVS,NAR": "1N",
+              "SAR": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JAK", "CVG"],
+            "tcp": {
+              "CVG,CVS,SAR": "1S",
+              "NAR": "1N",
+              "NF,SF": "1F"
+            }
+          },
+          {
+            "fix_pair": ["OGI", "CVG"],
+            "tcp": {
+              "CVG,CVS,SAR": "1S",
+              "NAR": "1N",
+              "NF,SF": "1F"
+            }
+          },
+          {
+            "fix_pair": ["SAR", "CVG"],
+            "tcp": {
+              "CVG,CVS,SAR": "1S",
+              "NAR": "1N",
+              "NF,SF": "1F"
+            }
+          },
+          {
+            "fix_pair": ["*", "CVG"],
+            "tcp": {
+              "CVG,CVS,NAR": "1N",
+              "NF,SF": "1F",
+              "SAR": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CVG", "AHT"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "ARR"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "HVQ"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "JOD"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "PLA"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "RIK"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "RIN"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "SHI"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "SIT"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "WWS"],
+            "tcp": {
+              "CVG,CVS": "1B",
+              "WDR": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CVG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LUK", "*"],
+            "tcp": {
+              "CVG,CVS": "1L",
+              "WDR": "1W"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["FL1", "*"],
+            "tcp": {
+              "CVG,CVS,SAR": "1S",
+              "NAR": "1N"
+            }
+          },
+          {
+            "fix_pair": ["FLM", "*"],
+            "tcp": {
+              "CVG,CVS": "1L",
+              "NAR": "1N",
+              "SAR": "1S"
+            }
+          },
+          {
+            "fix_pair": ["GAM", "*"],
+            "tcp": {
+              "CVG,CVS,NAR": "1N",
+              "SAR": "1S"
+            }
+          },
+          {
+            "fix_pair": ["JIM", "*"],
+            "tcp": {
+              "CVG,CVS,NAR": "1N",
+              "SAR": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SAR", "*"],
+            "tcp": {
+              "CVG,CVS,SAR": "1S",
+              "NAR": "1N"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

@@ -127,55 +127,66 @@
       "ECG": "SWO"
     },
     "significant_points": {
-      "OUTLA": {},
-      "ATLIC": {},
-      "KALDA": {},
-      "EYOBI": {},
-      "HCM": {},
-      "HYTRA": {},
-      "KELLE": {},
-      "PBCUP": {},
-      "RDU": {},
-      "SHLBK": {},
-      "THHMP": {},
-      "CHIEZ": {},
-      "ECG": {},
-      "ELLDE": {},
-      "JOHAR": {},
-      "KOOKI": {},
-      "PRONI": {},
-      "SKARP": {},
-      "ORF": {},
-      "FAK": {},
-      "WAIKS": {},
-      "COUPN": {},
-      "MCARY": {},
-      "HPW": {},
-      "JAMIE": {},
-      "HOUKY": {},
-      "SUNNS": {},
-      "SWOPE": {},
-      "WINAL": {},
-      "SCTYP": {},
-      "OGTOE": {},
-      "MIDRE": {},
-      "PSALM": {},
-      "DRONE": {},
-      "FATOM": {},
-      "TRPOD": {},
-      "EWN": {},
-      "ILM": {},
-      "TURCO": {},
       "AMBRY": {},
       "ARICE": {},
-      "ZJAAY": {},
-      "MEEKA": {},
-      "MAGGO": {},
-      "SBY": {},
-      "ISO": {},
+      "ATLIC": {},
+      "CHIEZ": {},
+      "COUPN": {},
+      "DEEEZ": {},
       "DOV": {},
+      "DRIVE": {},
+      "DRONE": {},
+      "ECG": {},
+      "ELLDE": {},
+      "EWN": {},
       "EWOOD": {},
-      "DRIVE": {}
+      "EYOBI": {},
+      "FAK": {},
+      "FATOM": {},
+      "HCM": {},
+      "HOUKY": {},
+      "HPW": {},
+      "HURTS": {},
+      "HYTRA": {},
+      "ILM": {},
+      "ISO": {},
+      "JAMIE": {},
+      "JDUBB": {},
+      "JOHAR": {},
+      "KALDA": {},
+      "KELLE": {},
+      "KOHLS": {
+        "short_name": "KH1"
+      },
+      "KOOKI": {},
+      "KORF": {},
+      "MAGGO": {},
+      "MAULS": {},
+      "MCARY": {},
+      "MEEKA": {},
+      "MIDRE": {},
+      "NUTIY": {},
+      "OGTOE": {},
+      "ORF": {},
+      "OUTLA": {},
+      "PBCUP": {},
+      "PRONI": {},
+      "PSALM": {},
+      "RDU": {},
+      "SBY": {},
+      "SCTYP": {},
+      "SHLBK": {},
+      "SKARP": {},
+      "SUNNS": {},
+      "SUSSA": {},
+      "SWOPE": {},
+      "TBONN": {},
+      "THHMP": {},
+      "TRPOD": {},
+      "TURCO": {},
+      "WAIKS": {},
+      "WINAL": {},
+      "ZJAAY": {}
     },
     "video_map_file": "videomaps/ZDC-ORF.mappack",
     "areas": {
@@ -251,6 +262,170 @@
             "ceiling": 9500,
             "center": "KORF",
             "radius": 40
+          }
+        ]
+      }
+    },
+    "airports": {
+      "AKQ": {},
+      "CPK": {},
+      "ECG": {},
+      "FAF": {},
+      "FFA": {},
+      "FKN": {},
+      "JGG": {},
+      "LFI": {},
+      "MFV": {},
+      "MQI": {},
+      "NGU": {},
+      "OFP": {},
+      "ORF": {},
+      "PHF": {},
+      "PVG": {},
+      "SFQ": {},
+      "TGI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["HUR", "ORF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["JDU", "ORF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SUS", "ECG"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["TBO", "ECG"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["WAI", "ORF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["OUT", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MAU", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["KH1", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AKQ", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CPK", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ECG", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["FAF", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["FKN", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["JGG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LFI", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["NGU", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["ORF", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["PHF", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["PVG", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          },
+          {
+            "fix_pair": ["SFQ", "*"],
+            "tcp": {
+              "*": "1G"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["TRP", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ZJA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
           }
         ]
       }

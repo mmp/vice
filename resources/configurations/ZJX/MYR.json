@@ -71,14 +71,29 @@
     },
     "significant_points": {
       "CAE": {},
+      "CHS": {},
+      "CLARB": {},
+      "FAY": {},
+      "FL1": {
+        "location": "34.23297,-79.65717"
+      },
+      "FL2": {
+        "location": "34.23297,-79.65717"
+      },
       "FLO": {},
       "ILM": {},
-      "UNJAM": {},
+      "KCKI": {},
+      "KCPC": {},
       "KGGE": {},
       "KHYW": {},
+      "KMYR": {},
       "KPHH": {},
-      "KCPC": {},
-      "KCKI": {}
+      "OKNEE": {},
+      "UNJAM": {},
+      "ZN1": {
+        "location": "34.58794,-78.23567"
+      },
+      "ZORDO": {}
     },
     "video_map_file": "videomaps/ZJX-stars.mappack",
     "airspace_awareness": [
@@ -159,6 +174,128 @@
           "NC78 HUSIN1 DEP",
           "MYRTWRAIRSPACESTARS"
         ]
+      }
+    },
+    "airports": {
+      "CKI": {},
+      "CPC": {},
+      "CRE": {},
+      "FLO": {},
+      "GGE": {},
+      "HYW": {},
+      "MAO": {},
+      "MMT": {},
+      "MNI": {},
+      "MYR": {},
+      "PHH": {},
+      "SUT": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["UNJ", "MYR"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["ZN1", "MYR"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FLO", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["KMY", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FAY", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ILM", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["FL1", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CHS", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CAE", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CKI", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CPC", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["CRE", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["GGE", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["HYW", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["MYR", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["PHH", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

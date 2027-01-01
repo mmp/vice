@@ -127,6 +127,197 @@
           }
         ]
       }
+    },
+    "airports": {
+      "0R1": {},
+      "12J": {},
+      "1R8": {},
+      "2R4": {},
+      "2R5": {},
+      "5R1": {},
+      "5R4": {},
+      "BFM": {},
+      "CQF": {},
+      "GPT": {},
+      "HSA": {},
+      "JKA": {},
+      "M24": {},
+      "MOB": {},
+      "PQL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "ALL": "ALL"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["TEN", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["RON", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["LOX", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ERN", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["BRA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "PQL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "MOB"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "CQF"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "BFM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "2R5"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "1R8"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["1R8", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["2R5", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BFM", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["CQF", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MOB", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["PQL", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["CEW", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["ELS", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MVC", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["NES", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["PCU", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["YAR", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ]
+      }
+    },
+    "significant_points": {
+      "BRATT": {},
+      "BUGLE": {},
+      "CATLN": {},
+      "CEW": {},
+      "DAFIN": {},
+      "ELSIE": {},
+      "ERNON": {},
+      "HAZEY": {},
+      "LOXLY": {},
+      "MUURY": {},
+      "MVC": {},
+      "NEELI": {},
+      "NESFE": {},
+      "OBOES": {},
+      "PCU": {},
+      "ROMMY": {},
+      "RONNS": {},
+      "SJI": {},
+      "TENSA": {},
+      "VICKI": {},
+      "YARBO": {}
     }
   }
 }

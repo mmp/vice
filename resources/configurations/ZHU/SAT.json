@@ -311,6 +311,112 @@
     },
     "datablocks": {
       "force_ql_self": true
+    },
+    "airports": {
+      "1T7": {},
+      "1T8": {},
+      "53T": {},
+      "5C1": {},
+      "74R": {},
+      "BAZ": {},
+      "E70": {},
+      "SAT": {},
+      "SKF": {},
+      "SSF": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "13R": "13R",
+        "31L": "31L"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DUN", "*"],
+            "tcp": {
+              "13R": "1W",
+              "31L": "1S"
+            }
+          },
+          {
+            "fix_pair": ["POP", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["CER", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["QRV", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["BAZ", "*"],
+            "tcp": {
+              "13R": "1Q",
+              "31L": "1N"
+            }
+          },
+          {
+            "fix_pair": ["SAT", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          },
+          {
+            "fix_pair": ["SKF", "*"],
+            "tcp": {
+              "13R": "1K",
+              "31L": "1S"
+            }
+          },
+          {
+            "fix_pair": ["SSF", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "AGJ": {},
+      "ALISS": {},
+      "BRENI": {},
+      "CHURN": {},
+      "CRP": {},
+      "CRVZA": {
+        "short_name": "CER"
+      },
+      "DNKIN": {
+        "short_name": "DUN"
+      },
+      "GOBBY": {},
+      "JUMBO": {},
+      "KAHAN": {},
+      "KHYI": {},
+      "KLNGR": {},
+      "LEJON": {},
+      "LRD": {},
+      "MOLLR": {},
+      "POPPO": {},
+      "QERVO": {
+        "short_name": "QRV"
+      },
+      "TATAR": {},
+      "WHAEL": {},
+      "YENNS": {},
+      "YODUH": {},
+      "ZANNI": {}
     }
   },
   "handoff_ids": [

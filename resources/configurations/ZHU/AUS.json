@@ -140,13 +140,29 @@
     "significant_points": {
       "ABI": {},
       "AMUSE": {},
+      "AU1": {
+        "location": "30.19453,-97.66988"
+      },
       "BNDIA": {},
       "CLL": {},
+      "CRAYS": {},
+      "DXEEE": {},
+      "GABOO": {
+        "short_name": "DAR"
+      },
+      "GT1": {
+        "location": "30.67880,-97.67939"
+      },
       "KHYI": {},
       "KLNGR": {},
+      "KSAT": {},
+      "LAIKS": {},
       "MUCKY": {},
       "SAYBR": {},
+      "SEWZY": {},
       "SJT": {},
+      "TOAMY": {},
+      "WLEEE": {},
       "ZENZI": {}
     },
     "video_map_file": "videomaps/ZHU-stars.mappack",
@@ -256,6 +272,116 @@
     },
     "datablocks": {
       "force_ql_self": true
+    },
+    "airports": {
+      "AUS": {},
+      "GTU": {},
+      "HYI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_reassignment": [
+        {
+          "fp_fix_pair": ["AUS", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "18R",
+          "derived_fix_pair": ["AU1", "*"]
+        },
+        {
+          "fp_fix_pair": ["AUS", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "36L",
+          "derived_fix_pair": ["AU1", "*"]
+        },
+        {
+          "fp_fix_pair": ["GTU", "*"],
+          "type_of_flight": "P",
+          "departure_runway": "29",
+          "derived_fix_pair": ["GT1", "*"]
+        }
+      ],
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["DAR", "HYI"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["DXE", "AUS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["LAI", "AUS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["TOA", "GTU"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "AUS"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AU1", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["AUS", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["GT1", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["GTU", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["HYI", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": [
+          {
+            "fix_pair": ["CRA", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["KSA", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

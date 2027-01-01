@@ -111,7 +111,8 @@
       "SARGE": {},
       "SJI": {},
       "TCATE": {},
-      "VOAXA": {}
+      "VOAXA": {},
+      "ZUGTI": {}
     },
     "video_map_file": "videomaps/ZJX-stars.mappack",
     "airspace_awareness": [
@@ -155,6 +156,39 @@
     },
     "datablocks": {
       "force_ql_self": true
+    },
+    "airports": {
+      "PNS": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CEW", "PNS"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["*", "PNS"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["PNS", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   },
   "handoff_ids": [

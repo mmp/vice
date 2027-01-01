@@ -61,6 +61,66 @@
         "center": "KTYS",
         "range": 40
       }
+    },
+    "airports": {
+      "DKX": {},
+      "JAU": {},
+      "MOR": {},
+      "TYS": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "TYS": "TYS"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["VXV", "TYS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "TYS"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["TYS", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BNA": {},
+      "BOBBD": {},
+      "COMDY": {},
+      "DAREE": {},
+      "EDDDY": {},
+      "GGG": {},
+      "GQO": {},
+      "GZG": {},
+      "HIGGI": {},
+      "LORNN": {},
+      "LUMAY": {},
+      "ODF": {},
+      "QUIWE": {},
+      "RMG": {},
+      "SITTR": {},
+      "SMTTH": {},
+      "SWELL": {},
+      "SYI": {},
+      "TALLA": {},
+      "THRSR": {},
+      "TONIO": {},
+      "VXV": {}
     }
   },
   "handoff_ids": [

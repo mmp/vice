@@ -87,19 +87,22 @@
       "GOLLF": "GOL"
     },
     "significant_points": {
+      "ABR": {},
+      "AXN": {},
+      "BJI": {},
+      "FA2": {
+        "location": "47.21483,-95.69767"
+      },
+      "FSD": {},
+      "GOLLF": {},
+      "HSTIN": {},
+      "JMS": {},
       "MOT": {},
       "PAWSS": {},
-      "TVF": {},
-      "BJI": {},
-      "AXN": {},
-      "FSD": {},
-      "ABR": {},
-      "JMS": {},
-      "HSTIN": {},
-      "WINDD": {},
       "RST": {},
       "RWF": {},
-      "GOLLF": {}
+      "TVF": {},
+      "WINDD": {}
     },
     "video_map_file": "videomaps/ZMP-stars.mappack",
     "areas": {
@@ -119,6 +122,34 @@
           "FAR 022 FLCK 18",
           "FAR 023 FLCK 36"
         ]
+      }
+    },
+    "airports": {
+      "FAR": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "18X": "18X",
+        "36X": "36X"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["FA2", "FAR"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["FAR", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

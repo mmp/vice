@@ -524,29 +524,87 @@
       }
     },
     "significant_points": {
-      "BDOCK": { "abbreviation": "E" },
-      "BOLRR": { "abbreviation": "B" },
-      "BRATN": { "abbreviation": "N" },
-      "BVT": { "abbreviation": "B" },
-      "CVG": { "abbreviation": "H" },
-      "CLLRK": { "abbreviation": "K" },
-      "DAWNN": { "abbreviation": "D" },
-      "IIU": { "abbreviation": "D" },
-      "KLYNE": { "abbreviation": "E" },
-      "MAREO": { "abbreviation": "E" },
-      "MEARZ": { "abbreviation": "K" },
-      "MYS": { "abbreviation": "D" },
-      "MZZ": { "abbreviation": "N" },
-      "OOM": { "abbreviation": "P" },
-      "PXV": { "abbreviation": "P" },
-      "ROCKY": { "abbreviation": "W" },
-      "SHB": { "abbreviation": "H" },
-      "SDF": { "abbreviation": "S" },
-      "SPI": { "abbreviation": "W" },
-      "STL": { "abbreviation": "W" },
-      "TTH": { "abbreviation": "W" },
-      "UKATS": { "abbreviation": "E" },
-      "WEGEE": { "abbreviation": "P" }
+      "BDOCK": {
+        "abbreviation": "E"
+      },
+      "BOLRR": {
+        "abbreviation": "B"
+      },
+      "BRATN": {
+        "abbreviation": "N"
+      },
+      "BVT": {
+        "abbreviation": "B"
+      },
+      "CLLRK": {
+        "abbreviation": "K"
+      },
+      "CVG": {
+        "abbreviation": "H"
+      },
+      "DAWNN": {
+        "abbreviation": "D"
+      },
+      "DQN": {},
+      "FWA": {},
+      "GIIBS": {},
+      "IIU": {
+        "abbreviation": "D"
+      },
+      "JAKKS": {},
+      "KLYNE": {
+        "abbreviation": "E"
+      },
+      "KOLTS": {},
+      "MAREO": {
+        "abbreviation": "E"
+      },
+      "MEARZ": {
+        "abbreviation": "K"
+      },
+      "MYS": {
+        "abbreviation": "D"
+      },
+      "MZZ": {
+        "abbreviation": "N"
+      },
+      "OOM": {
+        "abbreviation": "P"
+      },
+      "PXV": {
+        "abbreviation": "P"
+      },
+      "RACYR": {},
+      "ROCKY": {
+        "abbreviation": "W"
+      },
+      "SDF": {
+        "abbreviation": "S"
+      },
+      "SHB": {
+        "abbreviation": "H"
+      },
+      "SMUKE": {},
+      "SNKPT": {},
+      "SPI": {
+        "abbreviation": "W"
+      },
+      "STL": {
+        "abbreviation": "W"
+      },
+      "TTH": {
+        "abbreviation": "W"
+      },
+      "UKATS": {
+        "abbreviation": "E"
+      },
+      "VHP": {},
+      "WEGEE": {
+        "abbreviation": "P"
+      },
+      "ZN1": {
+        "location": "38.68073,-85.64531"
+      }
     },
     "untracked_position_symbol_overrides": {
       "beacon_codes": "1200",
@@ -627,6 +685,141 @@
       "allow_long_scratchpad": true,
       "scratchpad1": {
         "display_exit_gate": true
+      }
+    },
+    "airports": {
+      "2R2": {},
+      "AID": {},
+      "BAK": {},
+      "BFR": {},
+      "BMG": {},
+      "CEV": {},
+      "CFJ": {},
+      "EYE": {},
+      "FKR": {},
+      "GEZ": {},
+      "GPC": {},
+      "HFY": {},
+      "HUF": {},
+      "I22": {},
+      "IMS": {},
+      "IND": {},
+      "LAF": {},
+      "MIE": {},
+      "MQJ": {},
+      "MZZ": {},
+      "OKK": {},
+      "OXD": {},
+      "PLD": {},
+      "RID": {},
+      "SER": {},
+      "TYQ": {},
+      "UMP": {},
+      "UWL": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "D05": "D05",
+        "D14": "D14",
+        "D23": "D23",
+        "D32": "D32",
+        "I05": "I05",
+        "I14": "I14",
+        "I23": "I23",
+        "I32": "I32",
+        "INF": "INF"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["GII", "IND"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["SNK", "IND"],
+            "tcp": {
+              "*": "1D"
+            }
+          },
+          {
+            "fix_pair": ["*", "IND"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["IND", "BRA"],
+            "tcp": {
+              "D05,D23,I05,I23": "1W",
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["IND", "BVT"],
+            "tcp": {
+              "D05,D23,I05,I23": "1W",
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["IND", "CLL"],
+            "tcp": {
+              "D05,D23,I05,I23": "1W",
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["IND", "IIU"],
+            "tcp": {
+              "D05,D23,I05,I23": "1E",
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IND", "MYS"],
+            "tcp": {
+              "D05,D23,I05,I23": "1E",
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IND", "MZZ"],
+            "tcp": {
+              "D05,D23,I05,I23": "1W",
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["IND", "PXV"],
+            "tcp": {
+              "D05,D23,I05,I23": "1E",
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IND", "SPI"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IND", "STL"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["IND", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

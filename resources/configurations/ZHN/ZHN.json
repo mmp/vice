@@ -58,6 +58,186 @@
     }
   ],
   "facility_adaptations": {
-    "configurations": {}
+    "configurations": {},
+    "arts_coordination": {
+      "GGG": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "CAMPS4",
+            "default_fix": "CAMPS"
+          },
+          {
+            "type": "star",
+            "id": "LNDHY1",
+            "default_fix": "LNDHY"
+          },
+          {
+            "type": "waypoints",
+            "id": "JESSI LAVAS MAKEN",
+            "default_fix": "CAMPS"
+          },
+          {
+            "type": "waypoints",
+            "id": "LNDHY MUNJU HOMAI",
+            "default_fix": "LNDHY"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROSHE LNY KEIKI",
+            "default_fix": "CAMPS"
+          },
+          {
+            "type": "waypoints",
+            "id": "UPP MAKEN HARPO",
+            "default_fix": "CAMPS"
+          },
+          {
+            "type": "waypoints",
+            "id": "SWEEP POCGI",
+            "default_fix": "SWEEP"
+          },
+          {
+            "type": "waypoints",
+            "id": "WEPTU",
+            "default_fix": "WEPTU"
+          }
+        ]
+      },
+      "HHH": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BOOKE8",
+            "default_fix": "BOOKE"
+          },
+          {
+            "type": "star",
+            "id": "INOYI1",
+            "default_fix": "INOYI"
+          },
+          {
+            "type": "star",
+            "id": "JULLE5",
+            "default_fix": "JULLE"
+          },
+          {
+            "type": "star",
+            "id": "KAENA5",
+            "default_fix": "KAENA"
+          },
+          {
+            "type": "star",
+            "id": "KLANI4",
+            "default_fix": "KLANI"
+          },
+          {
+            "type": "star",
+            "id": "MAGGI3",
+            "default_fix": "MAGGI"
+          },
+          {
+            "type": "star",
+            "id": "OPACA4",
+            "default_fix": "OPACA"
+          },
+          {
+            "type": "star",
+            "id": "SAKKI5",
+            "default_fix": "SAKKI"
+          },
+          {
+            "type": "star",
+            "id": "SYMIN1",
+            "default_fix": "SYMIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRAMY SOBOW SERAH SAKKI JULLE",
+            "default_fix": "JULLE"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRAMY SOBOW SERAH SAKKI SECIL",
+            "default_fix": "SAKKI"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAMBO GRITL CKH",
+            "default_fix": "MAGGI"
+          },
+          {
+            "type": "waypoints",
+            "id": "BOOKE SHIGI HNL",
+            "default_fix": "BOOKE"
+          },
+          {
+            "type": "waypoints",
+            "id": "HAWYN OPAHH KAENA",
+            "default_fix": "KAENA"
+          },
+          {
+            "type": "waypoints",
+            "id": "HISPO BAMBO IHNET",
+            "default_fix": "INOYI"
+          },
+          {
+            "type": "waypoints",
+            "id": "HISPO SYMIN CUDEK",
+            "default_fix": "SYMIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "JOELE BAMBO IHNET",
+            "default_fix": "INOYI"
+          },
+          {
+            "type": "waypoints",
+            "id": "JOELE SYMIN CUDEK",
+            "default_fix": "SYMIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "JORDA JULLE ALANA",
+            "default_fix": "JULLE"
+          },
+          {
+            "type": "waypoints",
+            "id": "JORDA SUCTU SAKKI",
+            "default_fix": "SAKKI"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLANI BAFRE SHLLS",
+            "default_fix": "KLANI"
+          },
+          {
+            "type": "waypoints",
+            "id": "MAGGI BAMBO GRITL",
+            "default_fix": "MAGGI"
+          },
+          {
+            "type": "waypoints",
+            "id": "ZIKAB BOOKE SHIGI",
+            "default_fix": "BOOKE"
+          },
+          {
+            "type": "waypoints",
+            "id": "ZORTA BAMBO IHNET",
+            "default_fix": "INOYI"
+          },
+          {
+            "type": "waypoints",
+            "id": "ZORTA SYMIN CUDEK",
+            "default_fix": "SYMIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "OPACA HNL",
+            "default_fix": "OPACA"
+          }
+        ]
+      }
+    }
   }
 }

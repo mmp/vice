@@ -162,11 +162,14 @@
       "EXCEL": {},
       "FRANC": {},
       "ICT": {},
+      "JSONN": {},
       "KENTN": {},
+      "MHOMS": {},
       "OCTAM": {},
       "PAOLA": {
         "short_name": "PAY"
       },
+      "RUDDH": {},
       "SGF": {},
       "SLN": {},
       "SPI": {},
@@ -176,7 +179,8 @@
       "TWAIN": {
         "short_name": "TWN"
       },
-      "WHITE": {}
+      "WHITE": {},
+      "WUTNG": {}
     },
     "video_map_file": "videomaps/ZKC-stars.mappack",
     "airspace_awareness": [
@@ -239,6 +243,81 @@
           "KC IXD APD",
           "KC STJ APD"
         ]
+      }
+    },
+    "airports": {
+      "IXD": {},
+      "MCI": {},
+      "MKC": {},
+      "OJC": {},
+      "STJ": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "KM1": "KM1",
+        "KMC": "KMC"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["WUT", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          },
+          {
+            "fix_pair": ["RUD", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["MHO", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          },
+          {
+            "fix_pair": ["JSO", "*"],
+            "tcp": {
+              "*": "1B"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["IXD", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["MCI", "*"],
+            "tcp": {
+              "KM1": "1E",
+              "KMC": "1W"
+            }
+          },
+          {
+            "fix_pair": ["MKC", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["OJC", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["STJ", "*"],
+            "tcp": {
+              "*": "1N"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

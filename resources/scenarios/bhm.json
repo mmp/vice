@@ -420,9 +420,7 @@
         "KTCL": "LOCAL"
       },
       "tower_list": 1,
-      "departure_runways_as_one": [
-        "6,18,24,36"
-      ],
+      "departure_runways_as_one": ["6,18,24,36"],
       "traffic_routes": {
         "arrivals": {
           "KTYS": "GQO VUZ"
@@ -450,9 +448,7 @@
           "full_name": "VOR Runway 5 (Legacy)",
           "type": "VOR",
           "runway": "5",
-          "waypoints": [
-            "OKW/a2500+/iaf _EKYBESSR/a2500/if _EKYDABRO/a2300/faf"
-          ]
+          "waypoints": ["OKW/a2500+/iaf _EKYBESSR/a2500/if _EKYDABRO/a2300/faf"]
         }
       },
       "exit_categories": {
@@ -497,10 +493,7 @@
           "destination": "KTUP",
           "exit": "JOEYE",
           "waypoints": "JOEYE IGB",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -512,10 +505,7 @@
           "destination": "KMEI",
           "exit": "DAYVS",
           "waypoints": "DAYVS MEI",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -645,10 +635,7 @@
           "destination": "KMGM",
           "exit": "DAYVS",
           "waypoints": "DAYVS MGM",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -660,10 +647,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -779,10 +763,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -794,10 +775,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -924,10 +902,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -939,10 +914,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1078,10 +1050,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            8000,
-            10000
-          ]
+          "altitude": [8000, 10000]
         },
         {
           "airlines": [
@@ -1097,10 +1066,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            8000,
-            10000
-          ]
+          "altitude": [8000, 10000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1163,9 +1129,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "FA20"
-              ]
+              "types": ["FA20"]
             }
           ],
           "destination": "KPTK",
@@ -1177,9 +1141,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "E55P"
-              ]
+              "types": ["E55P"]
             }
           ],
           "destination": "KDJT",
@@ -1253,10 +1215,7 @@
           "destination": "KTUP",
           "exit": "JOEYE",
           "waypoints": "JOEYE IGB",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -1268,10 +1227,7 @@
           "destination": "KMEI",
           "exit": "DAYVS",
           "waypoints": "DAYVS MEI",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1438,10 +1394,7 @@
           "destination": "KTUP",
           "exit": "JOEYE",
           "waypoints": "JOEYE IGB",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -1453,10 +1406,7 @@
           "destination": "KMEI",
           "exit": "DAYVS",
           "waypoints": "DAYVS MEI",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1533,9 +1483,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "E55P"
-              ]
+              "types": ["E55P"]
             }
           ],
           "destination": "KTMB",
@@ -1547,9 +1495,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "S22T"
-              ]
+              "types": ["S22T"]
             }
           ],
           "destination": "KSHV",
@@ -1561,9 +1507,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "GLF4"
-              ]
+              "types": ["GLF4"]
             }
           ],
           "destination": "KAPA",
@@ -1575,9 +1519,7 @@
           "airlines": [
             {
               "icao": "n",
-              "types": [
-                "C182"
-              ]
+              "types": ["C182"]
             }
           ],
           "destination": "KECP",
@@ -1664,10 +1606,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            8000,
-            10000
-          ]
+          "altitude": [8000, 10000]
         },
         {
           "airlines": [
@@ -1683,10 +1622,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            8000,
-            10000
-          ]
+          "altitude": [8000, 10000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1848,10 +1784,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -1863,10 +1796,7 @@
           "destination": "KBNA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -1981,10 +1911,7 @@
           "destination": "KATL",
           "exit": "GUMMP",
           "waypoints": "GUMMP DRSDN",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -1996,10 +1923,7 @@
           "destination": "KMGM",
           "exit": "DAYVS",
           "waypoints": "DAYVS MGM",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -2099,10 +2023,7 @@
           "destination": "KCHA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "airlines": [
@@ -2114,10 +2035,7 @@
           "destination": "KBNA",
           "exit": "MRICA",
           "waypoints": "MRICA GAD",
-          "altitude": [
-            6000,
-            8000
-          ]
+          "altitude": [6000, 8000]
         },
         {
           "description": "Local IFR - within Birmingham TRACON",
@@ -2213,9 +2131,7 @@
     "volumes": {
       "BHMAPP": [
         {
-          "boundaries": [
-            "BHMAPP0100"
-          ],
+          "boundaries": ["BHMAPP0100"],
           "lower": 0,
           "upper": 10000
         }
@@ -2234,9 +2150,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2260,9 +2174,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2286,9 +2198,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2316,9 +2226,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2346,9 +2254,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2383,9 +2289,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2425,9 +2329,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2457,9 +2359,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2489,9 +2389,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2519,9 +2417,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2549,9 +2445,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2585,9 +2479,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2621,9 +2513,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2655,9 +2545,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -2684,9 +2572,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KEKY"
-          ],
+          "airports": ["KEKY"],
           "airlines": {
             "KEKY": [
               {
@@ -2723,9 +2609,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KEET"
-          ],
+          "airports": ["KEET"],
           "airlines": {
             "KEET": [
               {
@@ -2762,9 +2646,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KPLR"
-          ],
+          "airports": ["KPLR"],
           "airlines": {
             "KPLR": [
               {
@@ -2798,16 +2680,12 @@
           "cruise_altitude": 7000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KPLR"
-          ],
+          "airports": ["KPLR"],
           "airlines": {
             "KPLR": [
               {
                 "icao": "n",
-                "types": [
-                  "SR22"
-                ],
+                "types": ["SR22"],
                 "airport": "KFYM"
               }
             ]
@@ -2829,9 +2707,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KASN"
-          ],
+          "airports": ["KASN"],
           "airlines": {
             "KASN": [
               {
@@ -2868,9 +2744,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 160,
           "expect_approach": null,
-          "airports": [
-            "KANB"
-          ],
+          "airports": ["KANB"],
           "airlines": {
             "KANB": [
               {
@@ -2922,9 +2796,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KJFX"
-          ],
+          "airports": ["KJFX"],
           "airlines": {
             "KJFX": [
               {
@@ -2961,9 +2833,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KTCL"
-          ],
+          "airports": ["KTCL"],
           "airlines": {
             "KTCL": [
               {
@@ -2997,23 +2867,17 @@
           "cruise_altitude": 10000,
           "initial_speed": 220,
           "expect_approach": null,
-          "airports": [
-            "KTCL"
-          ],
+          "airports": ["KTCL"],
           "airlines": {
             "KTCL": [
               {
                 "icao": "n",
-                "types": [
-                  "GLF4"
-                ],
+                "types": ["GLF4"],
                 "airport": "KPHF"
               },
               {
                 "icao": "n",
-                "types": [
-                  "C68A"
-                ],
+                "types": ["C68A"],
                 "airport": "KCLT"
               }
             ]
@@ -3035,9 +2899,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 160,
           "expect_approach": null,
-          "airports": [
-            "KGAD"
-          ],
+          "airports": ["KGAD"],
           "airlines": {
             "KGAD": [
               {
@@ -3086,16 +2948,12 @@
           "cruise_altitude": 9000,
           "initial_speed": 180,
           "expect_approach": null,
-          "airports": [
-            "KGAD"
-          ],
+          "airports": ["KGAD"],
           "airlines": {
             "KGAD": [
               {
                 "icao": "n",
-                "types": [
-                  "C510"
-                ],
+                "types": ["C510"],
                 "airport": "KRDU"
               }
             ]
@@ -3117,9 +2975,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KBFZ"
-          ],
+          "airports": ["KBFZ"],
           "airlines": {
             "KBFZ": [
               {
@@ -3156,9 +3012,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "KSCD"
-          ],
+          "airports": ["KSCD"],
           "airlines": {
             "KSCD": [
               {
@@ -3195,9 +3049,7 @@
           "cruise_altitude": 8000,
           "initial_speed": 140,
           "expect_approach": null,
-          "airports": [
-            "20A"
-          ],
+          "airports": ["20A"],
           "airlines": {
             "20A": [
               {
@@ -3231,9 +3083,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3257,16 +3107,12 @@
           "cruise_altitude": 8000,
           "initial_speed": 145,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
                 "icao": "n",
-                "types": [
-                  "SR22"
-                ],
+                "types": ["SR22"],
                 "airport": "KTYS"
               }
             ]
@@ -3285,9 +3131,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3311,16 +3155,12 @@
           "cruise_altitude": 8000,
           "initial_speed": 145,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
                 "icao": "n",
-                "types": [
-                  "SR22"
-                ],
+                "types": ["SR22"],
                 "airport": "KTYS"
               }
             ]
@@ -3339,9 +3179,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3365,9 +3203,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3399,9 +3235,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3429,9 +3263,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3461,9 +3293,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3491,9 +3321,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3517,9 +3345,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3554,9 +3380,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3580,9 +3404,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3616,9 +3438,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3650,9 +3470,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3680,9 +3498,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3712,9 +3528,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3742,9 +3556,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3768,9 +3580,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 290,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3810,9 +3620,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3836,9 +3644,7 @@
           "assigned_altitude": 11000,
           "initial_speed": 250,
           "expect_approach": null,
-          "airports": [
-            "KBHM"
-          ],
+          "airports": ["KBHM"],
           "airlines": {
             "KBHM": [
               {
@@ -3868,21 +3674,11 @@
   "scenarios": {
     "KBHM Runway 24": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -4000,9 +3796,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -4158,21 +3952,11 @@
     },
     "KBHM Runway 6": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -4290,9 +4074,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -4448,21 +4230,11 @@
     },
     "KBHM Runway 18": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -4580,9 +4352,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -4738,21 +4508,11 @@
     },
     "KBHM Runway 36": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -4870,9 +4630,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -5028,21 +4786,11 @@
     },
     "KBHM Runways 6 and 36": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -5164,9 +4912,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -5335,21 +5081,11 @@
     },
     "KBHM Runways 6 and 18": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -5471,9 +5207,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -5642,21 +5376,11 @@
     },
     "KBHM Runways 24 and 18": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -5778,9 +5502,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -5949,21 +5671,11 @@
     },
     "KBHM Runways 24 and 36": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -6085,9 +5797,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -6256,21 +5966,11 @@
     },
     "KBHM Runways 6 and 36 (wind 328-010)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -6392,9 +6092,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -6563,21 +6261,11 @@
     },
     "KBHM Runways 6 and 36 (wind 051-093)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -6699,9 +6387,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -6870,21 +6556,11 @@
     },
     "KBHM Runways 6 and 18 (wind 093-121)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -7006,9 +6682,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -7177,21 +6851,11 @@
     },
     "KBHM Runways 24 and 18 (wind 148-190)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -7313,9 +6977,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -7484,21 +7146,11 @@
     },
     "KBHM Runways 24 and 18 (wind 231-273)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -7620,9 +7272,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",
@@ -7791,21 +7441,11 @@
     },
     "KBHM Runways 24 and 36 (wind 273-301)": {
       "airspace": {
-        "1S": [
-          "BHMAPP"
-        ],
-        "1N": [
-          "BHMAPP"
-        ],
-        "1F": [
-          "BHMAPP"
-        ],
-        "1W": [
-          "BHMAPP"
-        ],
-        "1E": [
-          "BHMAPP"
-        ]
+        "1S": ["BHMAPP"],
+        "1N": ["BHMAPP"],
+        "1F": ["BHMAPP"],
+        "1W": ["BHMAPP"],
+        "1E": ["BHMAPP"]
       },
       "arrival_runways": [
         {
@@ -7927,9 +7567,7 @@
         }
       },
       "configuration": "STD",
-      "default_maps": [
-        "BHM MAIN"
-      ],
+      "default_maps": ["BHM MAIN"],
       "departure_runways": [
         {
           "airport": "KBHM",

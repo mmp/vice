@@ -86,8 +86,14 @@
       "GQO": {},
       "HRS": {},
       "JLENA": {},
+      "JUNNR": {
+        "short_name": "EQY"
+      },
+      "MCHLN": {},
+      "RCTOR": {},
       "SOTHH": {},
-      "SPA": {}
+      "SPA": {},
+      "WORXS": {}
     },
     "video_map_file": "videomaps/ZTL-stars.mappack",
     "coordination_fixes": {
@@ -139,6 +145,45 @@
           "GMU RNAV 10",
           "GMU RNAV 28"
         ]
+      }
+    },
+    "airports": {
+      "GSP": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["EQY", "GSP"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["MCH", "GSP"],
+            "tcp": {
+              "*": "1S"
+            }
+          },
+          {
+            "fix_pair": ["*", "GSP"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["GSP", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

@@ -50,6 +50,46 @@
           "PWM RVM"
         ]
       }
+    },
+    "airports": {
+      "AUG": {},
+      "LEW": {},
+      "PWM": {},
+      "RKD": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "PWM"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["PWM", "*"],
+            "tcp": {
+              "*": "1S"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "BAF": {},
+      "CAM": {},
+      "CCC": {},
+      "CDOGG": {},
+      "HANAA": {},
+      "NELIE": {},
+      "SCOGS": {},
+      "SYR": {}
     }
   },
   "handoff_ids": [

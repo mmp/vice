@@ -56,6 +56,56 @@
           "PUMPP2": "1W"
         }
       }
+    },
+    "airports": {
+      "RSW": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "RSW": "RSW"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "RSW"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["RSW", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "AABER": {},
+      "CHARO": {},
+      "CSHEL": {},
+      "DIDDY": {},
+      "DYLYN": {},
+      "FEMID": {},
+      "GOODY": {},
+      "LUCYS": {},
+      "MOOKY": {},
+      "PUMPP": {
+        "short_name": "JSF"
+      },
+      "RACNO": {},
+      "ROGAN": {},
+      "SCUBY": {
+        "location": "26.43542,-81.92131"
+      },
+      "SHFTY": {
+        "short_name": "SHY"
+      },
+      "TYNEE": {}
     }
   }
 }

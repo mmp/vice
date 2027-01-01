@@ -401,6 +401,876 @@
           "from": "ZBW"
         }
       ]
+    },
+    "arts_coordination": {
+      "ALA": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "BOWAN CANAN ALB",
+            "default_fix": "CANAN"
+          },
+          {
+            "type": "waypoints",
+            "id": "BOWAN CANAN CIRRU",
+            "default_fix": "CANAN"
+          },
+          {
+            "type": "waypoints",
+            "id": "SYR CASIL OTOLE",
+            "default_fix": "SYR"
+          },
+          {
+            "type": "waypoints",
+            "id": "SYR CASIL SHAHE",
+            "default_fix": "SYR"
+          },
+          {
+            "type": "waypoints",
+            "id": "GFALS HANAA",
+            "default_fix": "GFALS"
+          },
+          {
+            "type": "waypoints",
+            "id": "SYR CASIL",
+            "default_fix": "SYR"
+          }
+        ]
+      },
+      "BDA": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "DPK3",
+            "default_fix": "BDR"
+          },
+          {
+            "type": "star",
+            "id": "STELA1",
+            "default_fix": "CTR"
+          },
+          {
+            "type": "waypoints",
+            "id": "CANAN STELA MOLDS",
+            "default_fix": "CTR"
+          },
+          {
+            "type": "waypoints",
+            "id": "DPK BELTT MAD",
+            "default_fix": "BDR"
+          },
+          {
+            "type": "waypoints",
+            "id": "KEYNN BDL",
+            "default_fix": "KEYNN"
+          },
+          {
+            "type": "waypoints",
+            "id": "EEGOR",
+            "default_fix": "EEGOR"
+          }
+        ]
+      },
+      "BGA": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "ENE BRNNS",
+            "default_fix": "ENE"
+          },
+          {
+            "type": "waypoints",
+            "id": "HUL BGR",
+            "default_fix": "HUL"
+          },
+          {
+            "type": "waypoints",
+            "id": "BGR",
+            "fixes": [
+              {
+                "fix": "BG1",
+                "altitude": [0, 110]
+              },
+              {
+                "fix": "BG2",
+                "altitude": [111, 999]
+              }
+            ],
+            "default_fix": "BG1"
+          }
+        ]
+      },
+      "BOA": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "DREEM4",
+            "default_fix": "GRAYM"
+          },
+          {
+            "type": "star",
+            "id": "JFUND2",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "star",
+            "id": "OOSHN5",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "star",
+            "id": "ROBUC3",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "star",
+            "id": "ROZZE3",
+            "default_fix": "ROZZE"
+          },
+          {
+            "type": "star",
+            "id": "ZELKA2",
+            "default_fix": "ZELKA"
+          },
+          {
+            "type": "waypoints",
+            "id": "AUTUM WINTA HRRIS",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "waypoints",
+            "id": "BANKI ROBUC PROVI",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "CRADL KLEBB ETHYN",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "CRADL KLEBB HOKDU",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "DUBLE BASEZ JFUND",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "waypoints",
+            "id": "DVANY GRAYM GASSE",
+            "default_fix": "GRAYM"
+          },
+          {
+            "type": "waypoints",
+            "id": "EURRO OOSHN GRGIO",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "EURRO OOSHN PUDJJ",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "EURRO OOSHN TTERI",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "FLYZZ FYSHR ROZZE",
+            "default_fix": "ROZZE"
+          },
+          {
+            "type": "waypoints",
+            "id": "FOSTY WOONS BOS",
+            "default_fix": "WOONS"
+          },
+          {
+            "type": "waypoints",
+            "id": "FOSTY WOONS KMHT",
+            "default_fix": "WOONS"
+          },
+          {
+            "type": "waypoints",
+            "id": "GDM LOBBY REVER",
+            "default_fix": "LOBBY"
+          },
+          {
+            "type": "waypoints",
+            "id": "HAUKS WORIA BCATS",
+            "default_fix": "ZELKA"
+          },
+          {
+            "type": "waypoints",
+            "id": "JFUND AUTUM WINTA",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLANE TTERI REMDG",
+            "default_fix": "KLANE"
+          },
+          {
+            "type": "waypoints",
+            "id": "OOSHN GRGIO BRGIT",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "OOSHN PUDJJ AYBEE",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "OOSHN TTERI WAATR",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "PROVI JOODY JAYNA",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "WINTA HRRIS SPYSD",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "waypoints",
+            "id": "AUTUM WINTA",
+            "default_fix": "JFUND"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAF PUDGY",
+            "default_fix": "BAF"
+          },
+          {
+            "type": "waypoints",
+            "id": "BTSEE SCARB",
+            "default_fix": "BTSEE"
+          },
+          {
+            "type": "waypoints",
+            "id": "CRADL KLEBB",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "EURRO OOSHN",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "FOSTY WOONS",
+            "default_fix": "WOONS"
+          },
+          {
+            "type": "waypoints",
+            "id": "KJOHN CAMTN",
+            "default_fix": "KJOHN"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLEBB HOKDU",
+            "default_fix": "ROBUC"
+          },
+          {
+            "type": "waypoints",
+            "id": "MANCH LWRNC",
+            "default_fix": "MANCH"
+          },
+          {
+            "type": "waypoints",
+            "id": "OOSHN EGGRL",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "PSM LWRNC",
+            "default_fix": "LWRNC"
+          },
+          {
+            "type": "waypoints",
+            "id": "FREDO",
+            "default_fix": "FREDO"
+          },
+          {
+            "type": "waypoints",
+            "id": "LWRNC",
+            "default_fix": "LWRNC"
+          },
+          {
+            "type": "waypoints",
+            "id": "OOSHN",
+            "default_fix": "EURRO"
+          },
+          {
+            "type": "waypoints",
+            "id": "WINTA",
+            "default_fix": "JFUND"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "BOA",
+            "center": "42.36294,-71.00639",
+            "arrival": [
+              {
+                "bearings": "059,136",
+                "default_fix": "ZN9"
+              },
+              {
+                "bearings": "137,143",
+                "default_fix": "ZNA"
+              },
+              {
+                "bearings": "144,169",
+                "default_fix": "ZNB"
+              },
+              {
+                "bearings": "170,200",
+                "fixes": [
+                  {
+                    "fix": "ZN2",
+                    "dest_airport": ["6B6"]
+                  },
+                  {
+                    "fix": "ZN1",
+                    "dest_airport": ["KBED"]
+                  },
+                  {
+                    "fix": "ZN3",
+                    "dest_airport": ["KFIT"]
+                  }
+                ],
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "201,215",
+                "default_fix": "ZNG"
+              },
+              {
+                "bearings": "216,225",
+                "fixes": [
+                  {
+                    "fix": "ZN8",
+                    "altitude": [0, 50],
+                    "dest_airport": ["KBOS"]
+                  },
+                  {
+                    "fix": "ZNE",
+                    "altitude": [51, 999],
+                    "dest_airport": ["KBOS"]
+                  }
+                ],
+                "default_fix": "ZN8"
+              },
+              {
+                "bearings": "226,276",
+                "default_fix": "ZNF"
+              },
+              {
+                "bearings": "277,328",
+                "fixes": [
+                  {
+                    "fix": "ZN5",
+                    "dest_airport": ["6B6"]
+                  },
+                  {
+                    "fix": "ZN4",
+                    "dest_airport": ["KBED"]
+                  },
+                  {
+                    "fix": "ZN6",
+                    "dest_airport": ["KOWD"]
+                  }
+                ],
+                "default_fix": "ZN4"
+              },
+              {
+                "bearings": "329,337",
+                "default_fix": "ZND"
+              },
+              {
+                "bearings": "338,058",
+                "default_fix": "ZN7"
+              }
+            ]
+          }
+        ]
+      },
+      "BTA": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "DAVID MPV BTV",
+            "default_fix": "DAVID"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRISS ENSON PBERG",
+            "default_fix": "GRISS"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRISS ENSON WEIGH",
+            "default_fix": "GRISS"
+          },
+          {
+            "type": "waypoints",
+            "id": "PLOTT BTV KSLK",
+            "default_fix": "PLOTT"
+          },
+          {
+            "type": "waypoints",
+            "id": "PLOTT STANK SSENA",
+            "default_fix": "PLOTT"
+          },
+          {
+            "type": "waypoints",
+            "id": "GRNMT BTV",
+            "default_fix": "GRNMT"
+          },
+          {
+            "type": "waypoints",
+            "id": "LAGGS BTV",
+            "default_fix": "LAGGS"
+          },
+          {
+            "type": "waypoints",
+            "id": "PLOTT BTV",
+            "default_fix": "PLOTT"
+          },
+          {
+            "type": "waypoints",
+            "id": "STANK BTV",
+            "default_fix": "STANK"
+          },
+          {
+            "type": "waypoints",
+            "id": "KMPV",
+            "default_fix": "KMPV"
+          }
+        ]
+      },
+      "NCA": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "JORDN2",
+            "default_fix": "JORDN"
+          },
+          {
+            "type": "star",
+            "id": "WIPOR4",
+            "default_fix": "ORW"
+          },
+          {
+            "type": "waypoints",
+            "id": "NELIE WIPOR ORW SAUGY",
+            "default_fix": "ORW"
+          },
+          {
+            "type": "waypoints",
+            "id": "NELIE WIPOR ORW WANDI",
+            "default_fix": "NELIE"
+          },
+          {
+            "type": "waypoints",
+            "id": "GON WACKY MINNK",
+            "default_fix": "GON"
+          },
+          {
+            "type": "waypoints",
+            "id": "HTO JORDN MINNK",
+            "default_fix": "JORDN"
+          },
+          {
+            "type": "waypoints",
+            "id": "ORW LAFAY MINNK",
+            "default_fix": "ORW"
+          },
+          {
+            "type": "waypoints",
+            "id": "SAUGY WAWIK NOSUH",
+            "default_fix": "ORW"
+          },
+          {
+            "type": "waypoints",
+            "id": "SEALL GON MINNK",
+            "default_fix": "GON"
+          },
+          {
+            "type": "waypoints",
+            "id": "SEY ARCAV ORCHA",
+            "default_fix": "SEY"
+          },
+          {
+            "type": "waypoints",
+            "id": "WIPOR ORW LAFAY",
+            "default_fix": "ORW"
+          },
+          {
+            "type": "waypoints",
+            "id": "JORDN MINNK",
+            "default_fix": "JORDN"
+          },
+          {
+            "type": "waypoints",
+            "id": "LIBBE FLAPE",
+            "default_fix": "LIBBE"
+          },
+          {
+            "type": "waypoints",
+            "id": "MINNK",
+            "default_fix": "JORDN"
+          },
+          {
+            "type": "waypoints",
+            "id": "PEAKE",
+            "default_fix": "PEAKE"
+          },
+          {
+            "type": "waypoints",
+            "id": "PVD_ILS23_10",
+            "default_fix": "ORW"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "NCA",
+            "center": "41.72473,-71.42654",
+            "arrival": [
+              {
+                "bearings": "352,052",
+                "default_fix": "ZNI"
+              },
+              {
+                "bearings": "053,091",
+                "default_fix": "ZNG"
+              },
+              {
+                "bearings": "092,106",
+                "default_fix": "ZN7"
+              },
+              {
+                "bearings": "107,117",
+                "default_fix": "ZNH"
+              },
+              {
+                "bearings": "118,144",
+                "default_fix": "ZN8"
+              },
+              {
+                "bearings": "145,180",
+                "fixes": [
+                  {
+                    "fix": "ZN6",
+                    "altitude": [0, 35],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZNF",
+                    "altitude": [36, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN6"
+              },
+              {
+                "bearings": "181,206",
+                "fixes": [
+                  {
+                    "fix": "ZN5",
+                    "altitude": [0, 35],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZNE",
+                    "altitude": [36, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN5"
+              },
+              {
+                "bearings": "207,231",
+                "default_fix": "ZNJ"
+              },
+              {
+                "bearings": "232,256",
+                "fixes": [
+                  {
+                    "fix": "ZN4",
+                    "altitude": [0, 50],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZND",
+                    "altitude": [51, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN4"
+              },
+              {
+                "bearings": "257,284",
+                "fixes": [
+                  {
+                    "fix": "ZN3",
+                    "altitude": [0, 50],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZNB",
+                    "altitude": [51, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "285,310",
+                "fixes": [
+                  {
+                    "fix": "ZN2",
+                    "altitude": [0, 50],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZNA",
+                    "altitude": [51, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "311,351",
+                "fixes": [
+                  {
+                    "fix": "ZN1",
+                    "altitude": [0, 50],
+                    "dest_airport": ["KOQU"]
+                  },
+                  {
+                    "fix": "ZN9",
+                    "altitude": [51, 999],
+                    "dest_airport": ["KOQU"]
+                  }
+                ],
+                "default_fix": "ZN1"
+              }
+            ]
+          }
+        ]
+      },
+      "PWA": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "CDOGG4",
+            "default_fix": "CDOGG"
+          },
+          {
+            "type": "star",
+            "id": "SCOGS4",
+            "default_fix": "SCOGS"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUOYY SHAUN CEKAY",
+            "default_fix": "SCOGS"
+          },
+          {
+            "type": "waypoints",
+            "id": "CAM CDOGG KAYCC",
+            "default_fix": "CDOGG"
+          },
+          {
+            "type": "waypoints",
+            "id": "CCC FOSTY BILJE",
+            "default_fix": "SCOGS"
+          }
+        ]
+      },
+      "SYA": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "ALB MARIA NORSE LAMMS VASTS STODA SYR WIFFY",
+            "default_fix": "AL2"
+          },
+          {
+            "type": "waypoints",
+            "id": "ALB MARIA NORSE LAMMS VASTS STODA SYR",
+            "default_fix": "AL1"
+          },
+          {
+            "type": "waypoints",
+            "id": "ALB MARIA NORSE LAMMS",
+            "default_fix": "AL4"
+          },
+          {
+            "type": "waypoints",
+            "id": "ALB GTOWN GEE",
+            "default_fix": "AL3"
+          },
+          {
+            "type": "waypoints",
+            "id": "ALB297030 ALB297040 ALB297050",
+            "default_fix": "ALB297030"
+          },
+          {
+            "type": "waypoints",
+            "id": "ART BRUIN PAGER",
+            "default_fix": "BRUIN"
+          },
+          {
+            "type": "waypoints",
+            "id": "ART FLOOR LAAYK",
+            "default_fix": "FLOOR"
+          },
+          {
+            "type": "waypoints",
+            "id": "ART SYR CFB",
+            "default_fix": "CFB"
+          },
+          {
+            "type": "waypoints",
+            "id": "ART SYR KIPT",
+            "default_fix": "KIPT"
+          },
+          {
+            "type": "waypoints",
+            "id": "BTV250040 BTV250060 BTV250070",
+            "default_fix": "BTV250040"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUF092060 BUF092080 BUF092090",
+            "default_fix": "BUF092060"
+          },
+          {
+            "type": "waypoints",
+            "id": "CAM290030 CAM290050 CAM290060",
+            "default_fix": "CAM290030"
+          },
+          {
+            "type": "waypoints",
+            "id": "CFB BECKS SLK",
+            "default_fix": "CFB"
+          },
+          {
+            "type": "waypoints",
+            "id": "CFB CORTA VESPE",
+            "default_fix": "CFB"
+          },
+          {
+            "type": "waypoints",
+            "id": "CFB015015 CFB015025 CORTA",
+            "default_fix": "CFB015015"
+          },
+          {
+            "type": "waypoints",
+            "id": "CODDI MILID LAMMS",
+            "default_fix": "CODDI"
+          },
+          {
+            "type": "waypoints",
+            "id": "CON287040 CON287060 CON287070",
+            "default_fix": "CON287040"
+          },
+          {
+            "type": "waypoints",
+            "id": "CTR311040 CTR311060 CTR311070",
+            "default_fix": "CTR311040"
+          },
+          {
+            "type": "waypoints",
+            "id": "DKK083090 DKK083100 DKK083110",
+            "default_fix": "DKK083090"
+          },
+          {
+            "type": "waypoints",
+            "id": "ELZ056035 ELZ056065 NABOR",
+            "default_fix": "ELZ056035"
+          },
+          {
+            "type": "waypoints",
+            "id": "GALWA PAYGE ROOMS",
+            "default_fix": "GALWA"
+          },
+          {
+            "type": "waypoints",
+            "id": "HNK008020 HNK008040 HNK008060",
+            "default_fix": "HNK008020"
+          },
+          {
+            "type": "waypoints",
+            "id": "PSB049100 PSB049130 PSB049140",
+            "default_fix": "PSB049100"
+          },
+          {
+            "type": "waypoints",
+            "id": "RKA SHERB EATEN",
+            "default_fix": "RKA"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROC096020 ROC096040 ROC096060",
+            "default_fix": "ROC096020"
+          },
+          {
+            "type": "waypoints",
+            "id": "SLK244050 SLK244070 SLK244080",
+            "default_fix": "SLK244050"
+          },
+          {
+            "type": "waypoints",
+            "id": "SMAIR BECKS GACKE",
+            "default_fix": "SMAIR"
+          },
+          {
+            "type": "waypoints",
+            "id": "SMAIR BECKS SYR",
+            "default_fix": "SMAIR"
+          },
+          {
+            "type": "waypoints",
+            "id": "XUCCO VAFKU PTAKI",
+            "default_fix": "XUCCO"
+          },
+          {
+            "type": "waypoints",
+            "id": "BECKS SLK",
+            "default_fix": "BECKS"
+          },
+          {
+            "type": "waypoints",
+            "id": "GTOWN KSCH",
+            "default_fix": "GTOWN"
+          },
+          {
+            "type": "waypoints",
+            "id": "LAMMS KGFL",
+            "default_fix": "LAMMS"
+          },
+          {
+            "type": "waypoints",
+            "id": "KRUT",
+            "default_fix": "KRUT"
+          },
+          {
+            "type": "waypoints",
+            "id": "SYR",
+            "default_fix": "SY1"
+          }
+        ]
+      }
     }
   },
   "handoff_ids": [

@@ -79,6 +79,71 @@
         ]
       }
     },
-    "video_map_file": "videomaps/ZFW-stars.mappack"
+    "video_map_file": "videomaps/ZFW-stars.mappack",
+    "airports": {
+      "BWD": {},
+      "CNM": {},
+      "CVN": {},
+      "DHT": {},
+      "F49": {},
+      "F82": {},
+      "GNC": {},
+      "H81": {},
+      "HOB": {},
+      "LBB": {},
+      "LUV": {},
+      "MDD": {},
+      "MWL": {},
+      "ODO": {},
+      "PVW": {},
+      "SJT": {},
+      "SRR": {},
+      "TDW": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "LBB"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["LBB", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ABI": {},
+      "CDS": {},
+      "DEBRA": {},
+      "GEEKY": {},
+      "GTH": {},
+      "HNKER": {},
+      "KATZZ": {},
+      "LB1": {
+        "location": "35.07010,-102.47912"
+      },
+      "OLLEY": {},
+      "SPADE": {},
+      "SPS": {},
+      "TURKI": {},
+      "TXO": {},
+      "WAGUN": {},
+      "ZN1": {
+        "location": "32.54507,-101.15201"
+      }
+    }
   }
 }

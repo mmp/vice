@@ -71,8 +71,10 @@
       "EKR": {},
       "JNC": {},
       "LINDZ": {},
+      "LOYYD": {},
       "RIL": {},
-      "RLG": {}
+      "RLG": {},
+      "WERNR": {}
     },
     "video_map_file": "videomaps/ZDV-stars.mappack",
     "areas": {
@@ -92,6 +94,34 @@
           "ASE VFR",
           "ASE WRAP-D"
         ]
+      }
+    },
+    "airports": {
+      "ASE": {},
+      "EGE": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "ASE"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ASE", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

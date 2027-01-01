@@ -64,9 +64,13 @@
     },
     "significant_points": {
       "BFV": {},
+      "CDS": {},
+      "HBR": {},
+      "LT1": {
+        "location": "34.55817,-100.67834"
+      },
       "ROCKN": {},
-      "SPS": {},
-      "CDS": {}
+      "SPS": {}
     },
     "video_map_file": "videomaps/ZFW-stars.mappack",
     "areas": {
@@ -84,6 +88,34 @@
           "FSI BNDY",
           "GEO__GEO"
         ]
+      }
+    },
+    "airports": {
+      "LTS": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "18X": "18X",
+        "36X": "36X"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["*", "LTS"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["LTS", "*"],
+            "tcp": {
+              "*": "1A"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

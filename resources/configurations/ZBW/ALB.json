@@ -98,6 +98,75 @@
           "ALB GPS RWY 28"
         ]
       }
+    },
+    "airports": {
+      "ALB": {},
+      "AQW": {},
+      "GBR": {},
+      "GFL": {},
+      "PSF": {},
+      "SCH": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "EA1": "EA1",
+        "EAS": "EAS",
+        "NOR": "NOR",
+        "SOU": "SOU",
+        "WES": "WES"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["CAN", "ALB"],
+            "tcp": {
+              "EA1,NOR,SOU,WES": "1F",
+              "EAS": "1E"
+            }
+          },
+          {
+            "fix_pair": ["GFA", "SCH"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["SYR", "ALB"],
+            "tcp": {
+              "EA1,NOR,SOU,WES": "1F",
+              "EAS": "1W"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ALB", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SCH", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
+      }
+    },
+    "significant_points": {
+      "ACOVE": {},
+      "CAM": {},
+      "CANAN": {},
+      "CEDOR": {},
+      "GDM": {},
+      "GFALS": {},
+      "IGN": {},
+      "MARIA": {},
+      "PAYGE": {},
+      "PWL": {},
+      "SYR": {}
     }
   },
   "handoff_ids": [

@@ -526,7 +526,520 @@
         }
       ]
     },
-    "configurations": {}
+    "configurations": {},
+    "arts_coordination": {
+      "BBB": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "DKK_SE_HO DKK BUF",
+            "default_fix": "DKK_SE_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "AIRCO_HO AIRCO",
+            "default_fix": "AIRCO_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "BENEE_HO BENEE",
+            "default_fix": "BENEE_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUF_HO BUF",
+            "default_fix": "BUF_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "DKK_W_HO DKK",
+            "default_fix": "DKK_W_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "JHW_HO JHW",
+            "default_fix": "JHW_HO"
+          },
+          {
+            "type": "waypoints",
+            "id": "ROC EHMAN",
+            "default_fix": "EHMAN"
+          },
+          {
+            "type": "waypoints",
+            "id": "WOZEE_HO WOZEE",
+            "default_fix": "WOZEE_HO"
+          }
+        ]
+      },
+      "CCC": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BRWNZ4",
+            "default_fix": "BRWNZ"
+          },
+          {
+            "type": "star",
+            "id": "HUUVR1",
+            "default_fix": "HUUVR"
+          },
+          {
+            "type": "star",
+            "id": "ROKNN4",
+            "default_fix": "ROKNN"
+          },
+          {
+            "type": "star",
+            "id": "ROLLN2",
+            "default_fix": "ROLLN"
+          },
+          {
+            "type": "star",
+            "id": "TRYBE4",
+            "default_fix": "TRYBE"
+          },
+          {
+            "type": "star",
+            "id": "ZZIPS1",
+            "default_fix": "JPU"
+          },
+          {
+            "type": "waypoints",
+            "id": "DEVOH KINCS KWENE",
+            "default_fix": "ROKNN"
+          },
+          {
+            "type": "waypoints",
+            "id": "GEDDY ROLLN STOHN",
+            "default_fix": "ROLLN"
+          },
+          {
+            "type": "waypoints",
+            "id": "HEADZ ROKNN DEVOH",
+            "default_fix": "ROKNN"
+          },
+          {
+            "type": "waypoints",
+            "id": "JUUNY LAYES HUUVR",
+            "default_fix": "HUUVR"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLLAY JIIMM HICKR",
+            "default_fix": "BRWNZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "LFTON HFNER TRYBE",
+            "default_fix": "TRYBE"
+          },
+          {
+            "type": "waypoints",
+            "id": "LVISS NIXXS GROHL",
+            "default_fix": "ROLLN"
+          },
+          {
+            "type": "waypoints",
+            "id": "NAGGY BUDRW WIINR",
+            "default_fix": "TRYBE"
+          },
+          {
+            "type": "waypoints",
+            "id": "QUUBE DEEKN LLROY",
+            "default_fix": "BRWNZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "RDZON WINNZ GOLIC",
+            "default_fix": "BRWNZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "SOORD FIITE ZZIPS",
+            "default_fix": "JPU"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLVTO JAAIN",
+            "default_fix": "TRYBE"
+          },
+          {
+            "type": "waypoints",
+            "id": "GEDDY ROLLN",
+            "default_fix": "ROLLN"
+          },
+          {
+            "type": "waypoints",
+            "id": "GOSIC FIVUM",
+            "default_fix": "GOSIC"
+          },
+          {
+            "type": "waypoints",
+            "id": "HEADZ ROKNN",
+            "default_fix": "ROKNN"
+          },
+          {
+            "type": "waypoints",
+            "id": "MEEAT CLAPT",
+            "default_fix": "ROLLN"
+          },
+          {
+            "type": "waypoints",
+            "id": "SEPLN DAHOO",
+            "default_fix": "ROKNN"
+          }
+        ]
+      },
+      "DDD": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "BONZZ2",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "star",
+            "id": "CRAKN2",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "star",
+            "id": "CUUGR2",
+            "default_fix": "TPGUN"
+          },
+          {
+            "type": "star",
+            "id": "FERRL2",
+            "default_fix": "WNGNT"
+          },
+          {
+            "type": "star",
+            "id": "FOREY3",
+            "default_fix": "FOREY"
+          },
+          {
+            "type": "star",
+            "id": "GIGGY3",
+            "default_fix": "GIGGY"
+          },
+          {
+            "type": "star",
+            "id": "GRAYT2",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "star",
+            "id": "HANBL3",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "star",
+            "id": "HAYLL3",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "star",
+            "id": "HTROD2",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "star",
+            "id": "KKISS2",
+            "default_fix": "RKCTY"
+          },
+          {
+            "type": "star",
+            "id": "KLYNK3",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "star",
+            "id": "LAYKS2",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "star",
+            "id": "LECTR3",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "star",
+            "id": "OKLND1",
+            "default_fix": "OKLND"
+          },
+          {
+            "type": "star",
+            "id": "PETTE3",
+            "default_fix": "PETTE"
+          },
+          {
+            "type": "star",
+            "id": "RKCTY2",
+            "default_fix": "RKCTY"
+          },
+          {
+            "type": "star",
+            "id": "RRALF3",
+            "default_fix": "RRALF"
+          },
+          {
+            "type": "star",
+            "id": "TPGUN2",
+            "default_fix": "TPGUN"
+          },
+          {
+            "type": "star",
+            "id": "VCTRZ2",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "star",
+            "id": "WNGNT2",
+            "default_fix": "WNGNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "COLTS BOREK LOPVO ITPEG PICUP AUTTO",
+            "default_fix": "GIGGY"
+          },
+          {
+            "type": "waypoints",
+            "id": "COLTS BOREK LOPVO ITPEG PICUP AXXIS",
+            "default_fix": "OKLND"
+          },
+          {
+            "type": "waypoints",
+            "id": "BUCKN FIYUR CRAKN",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLRIC SHANX HANBL",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "waypoints",
+            "id": "EEEZI HUMRR BONZZ",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "FRELE SMMNS RKCTY",
+            "default_fix": "RKCTY"
+          },
+          {
+            "type": "waypoints",
+            "id": "HOSSA KRABN URBAN",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYSMN UUOFM WUDSN",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "KRABN URBAN HAYLL",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "QBURT HEVYD HAZIT",
+            "default_fix": "PETTE"
+          },
+          {
+            "type": "waypoints",
+            "id": "SAYCH NUTTZ WNGNT",
+            "default_fix": "WNGNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "SHANX HANBL PRWLR",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "waypoints",
+            "id": "STAAT MCHGN HRRON",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "waypoints",
+            "id": "STLEY ZUBBY TMTOM",
+            "default_fix": "RKCTY"
+          },
+          {
+            "type": "waypoints",
+            "id": "TPGUN HLIWD CHZTR",
+            "default_fix": "TPGUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "VCTRZ MAAZE GRBAC",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "WEBOR NIMNM CLLEM",
+            "default_fix": "RRALF"
+          },
+          {
+            "type": "waypoints",
+            "id": "WLEYE YUUPR THEEE",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "waypoints",
+            "id": "WLFMN MAVVV TPGUN",
+            "default_fix": "TPGUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "WNGNT FERRL GMOTR",
+            "default_fix": "WNGNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "WWSHR NACCA FOREY",
+            "default_fix": "FOREY"
+          },
+          {
+            "type": "waypoints",
+            "id": "YUUPR THEEE GRAYT",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "waypoints",
+            "id": "BEERR HTROD",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "waypoints",
+            "id": "BONZZ KLYNK",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "BOUTU ROOAD",
+            "default_fix": "WNGNT"
+          },
+          {
+            "type": "waypoints",
+            "id": "CLDON MERCA",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "waypoints",
+            "id": "CRAKN CLDON",
+            "default_fix": "CRAKN"
+          },
+          {
+            "type": "waypoints",
+            "id": "DREME VALLI",
+            "default_fix": "RKCTY"
+          },
+          {
+            "type": "waypoints",
+            "id": "FAAVA SIZOR",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "waypoints",
+            "id": "HHUNT CUUGR",
+            "default_fix": "TPGUN"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYPED MERFI",
+            "default_fix": "GRAYT"
+          },
+          {
+            "type": "waypoints",
+            "id": "HYSMN UUOFM",
+            "default_fix": "HAYLL"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLYNK BRDER",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "KLYNK TMBIT",
+            "default_fix": "BONZZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "PRWLR HEMIE",
+            "default_fix": "HANBL"
+          },
+          {
+            "type": "waypoints",
+            "id": "STLEY ZUBBY",
+            "default_fix": "RKCTY"
+          }
+        ]
+      },
+      "PPP": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "DEMME5",
+            "default_fix": "DEMME"
+          },
+          {
+            "type": "star",
+            "id": "FEWGA7",
+            "default_fix": "FEWGA"
+          },
+          {
+            "type": "star",
+            "id": "HAYNZ7",
+            "default_fix": "HAYNZ"
+          },
+          {
+            "type": "star",
+            "id": "JESEY5",
+            "default_fix": "JESEY"
+          },
+          {
+            "type": "waypoints",
+            "id": "ACO CUTTA",
+            "default_fix": "JESEY"
+          },
+          {
+            "type": "waypoints",
+            "id": "AIR WISKE",
+            "default_fix": "AIR"
+          },
+          {
+            "type": "waypoints",
+            "id": "ETG HOMEE",
+            "default_fix": "ETG"
+          },
+          {
+            "type": "waypoints",
+            "id": "LEJOY NESTO",
+            "default_fix": "LEJOY"
+          },
+          {
+            "type": "waypoints",
+            "id": "PYRAT AIR",
+            "default_fix": "FEWGA"
+          },
+          {
+            "type": "waypoints",
+            "id": "SLT EARED",
+            "default_fix": "HAYNZ"
+          },
+          {
+            "type": "waypoints",
+            "id": "VINSE LEJOY",
+            "default_fix": "DEMME"
+          }
+        ]
+      }
+    }
   },
   "handoff_ids": [
     {

@@ -229,31 +229,57 @@
       "MCM": "WR"
     },
     "significant_points": {
-      "SKUTR": {},
-      "NEENS": {},
-      "LEBOY": {},
-      "SEXTN": {},
-      "SPI": {},
-      "JIGSY": {},
-      "ROD": {},
-      "BIB": {},
-      "VHP": {},
-      "CREEP": {},
-      "DOBLR": {},
-      "KELLY": {},
-      "RINTE": {},
-      "HILTS": {},
-      "IIU": {},
-      "DENNI": {},
-      "BNA": {},
-      "LIT": {},
-      "MYERZ": {},
+      "AARCH": {},
       "ARG": {},
-      "LITTR": {},
-      "MAP": {},
-      "VIH": {},
+      "BERYY": {},
+      "BIB": {},
+      "BNA": {},
+      "BOOSH": {},
+      "BUUDD": {},
+      "CREEP": {},
+      "DELMA": {
+        "short_name": "DLM"
+      },
+      "DENNI": {},
+      "DIRTT": {},
+      "DIXEE": {
+        "short_name": "DXE"
+      },
+      "DOBLR": {},
+      "FARMR": {},
+      "HILTS": {},
       "HLV": {},
-      "MCM": {}
+      "HOVIZ": {
+        "short_name": "CEN"
+      },
+      "IIU": {},
+      "JHAUN": {
+        "short_name": "JHN"
+      },
+      "JIGSY": {},
+      "KAYLA": {
+        "short_name": "KYL"
+      },
+      "KELLY": {},
+      "LEBOY": {},
+      "LIT": {},
+      "LITTR": {},
+      "LORLE": {
+        "short_name": "LRL"
+      },
+      "MAP": {},
+      "MCM": {},
+      "MYERZ": {},
+      "NEENS": {},
+      "PXV": {},
+      "RINTE": {},
+      "ROD": {},
+      "SEXTN": {},
+      "SKUTR": {},
+      "SLVER": {},
+      "SPI": {},
+      "VHP": {},
+      "VIH": {}
     },
     "video_map_file": "videomaps/ZKC-T75.mappack",
     "areas": {
@@ -311,6 +337,198 @@
           "airports": ["KBLV"]
         }
       ]
+    },
+    "airports": {
+      "02MO": {},
+      "ALN": {},
+      "BLV": {},
+      "COU": {},
+      "CPS": {},
+      "FYG": {},
+      "GRE": {},
+      "IL48": {},
+      "JEF": {},
+      "M71": {},
+      "MDH": {},
+      "MWA": {},
+      "SAR": {},
+      "SET": {},
+      "STL": {},
+      "SUS": {},
+      "TBN": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "DEP": "DEP",
+        "STL": "STL"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["BOO", "STL"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["CEN", "BLV"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["DIR", "SUS"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["JHN", "SUS"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["KYL", "STL"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["SLV", "SUS"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["DXE", "*"],
+            "tcp": {
+              "*": "1Q"
+            }
+          },
+          {
+            "fix_pair": ["*", "STL"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["FAR", "*"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["BUU", "*"],
+            "tcp": {
+              "*": "1J"
+            }
+          },
+          {
+            "fix_pair": ["DLM", "*"],
+            "tcp": {
+              "*": "1Q"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["ALN", "*"],
+            "tcp": {
+              "DEP": "1E",
+              "STL": "1K"
+            }
+          },
+          {
+            "fix_pair": ["BLV", "*"],
+            "tcp": {
+              "DEP": "1W",
+              "STL": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["CPS", "*"],
+            "tcp": {
+              "DEP": "1W",
+              "STL": "1Z"
+            }
+          },
+          {
+            "fix_pair": ["STL", "ARG"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "BER"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "BNA"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "DEN"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "HLV"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "LIT"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "MAP"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "MCM"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "MYE"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "VIH"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["STL", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          },
+          {
+            "fix_pair": ["SUS", "*"],
+            "tcp": {
+              "DEP": "1W",
+              "STL": "1D"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   }
 }

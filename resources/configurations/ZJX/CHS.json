@@ -80,14 +80,21 @@
     },
     "significant_points": {
       "ALD": {},
+      "AMYLU": {},
+      "ASHEL": {},
+      "BAGGY": {},
       "CRE": {},
       "DBN": {},
+      "FIBRO": {},
       "FILLI": {},
+      "FLO": {},
       "GIPPL": {},
       "IRQ": {},
       "JYMSE": {},
       "LGRHD": {},
+      "LWCTY": {},
       "MLTRE": {},
+      "OSPRI": {},
       "PLMTO": {},
       "STUNO": {},
       "SWPFX": {},
@@ -165,6 +172,52 @@
     },
     "lists": {
       "ssa": { "system_altimeter": "KCHS" }
+    },
+    "airports": {
+      "CHS": {},
+      "JZI": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["OSP", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["BAG", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["AMY", "*"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["CHS", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["JZI", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
+      }
     }
   },
   "handoff_ids": [

@@ -56,9 +56,22 @@
     },
     "significant_points": {
       "DOVER": {},
+      "GREAN": {},
+      "GSO": {},
+      "HOGAP": {},
+      "IRQ": {},
+      "KAOLN": {},
       "LAYUH": {},
       "NOKIE": {},
-      "SAMMI": {}
+      "PONZE": {},
+      "PRMUS": {},
+      "PYRES": {},
+      "RDBUD": {},
+      "SAMMI": {},
+      "SOTHH": {},
+      "STUGE": {},
+      "STWRT": {},
+      "VIYAP": {}
     },
     "video_map_file": "videomaps/ZTL-stars.mappack",
     "coordination_fixes": {
@@ -120,6 +133,51 @@
           "1A3 RNAV (GPS) RUNWAY 20 APPROACH",
           "1A3 RNAV (GPS) RUNWAY 02 APPROACH"
         ]
+      }
+    },
+    "airports": {
+      "AGS": {}
+    },
+    "fix_pair_configuration": {
+      "plans": {
+        "STD": "STD"
+      },
+      "fix_pair_assignments": {
+        "arrival": [
+          {
+            "fix_pair": ["IRQ", "AGS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["SOT", "AGS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["VIY", "AGS"],
+            "tcp": {
+              "*": "1W"
+            }
+          },
+          {
+            "fix_pair": ["*", "AGS"],
+            "tcp": {
+              "*": "1E"
+            }
+          }
+        ],
+        "departure": [
+          {
+            "fix_pair": ["AGS", "*"],
+            "tcp": {
+              "*": "1W"
+            }
+          }
+        ],
+        "overflight": []
       }
     }
   },

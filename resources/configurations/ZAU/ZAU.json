@@ -239,6 +239,146 @@
             "default_fix": "SIMMN"
           }
         ]
+      },
+      "CIT": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "IOW",
+            "default_fix": "IO1"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "CIT",
+            "center": "41.88445,-91.70642",
+            "arrival": [
+              {
+                "bearings": "036,113",
+                "default_fix": "CI5"
+              },
+              {
+                "bearings": "114,200",
+                "default_fix": "CI6"
+              },
+              {
+                "bearings": "201,302",
+                "default_fix": "CI6"
+              },
+              {
+                "bearings": "303,035",
+                "default_fix": "CI5"
+              }
+            ]
+          }
+        ]
+      },
+      "MKT": {
+        "route_based": [
+          {
+            "type": "star",
+            "id": "GOPAC3",
+            "default_fix": "LEEDR"
+          },
+          {
+            "type": "waypoints",
+            "id": "DETIE MOWSR TRUDO",
+            "default_fix": "LEEDR"
+          },
+          {
+            "type": "waypoints",
+            "id": "KPACK ZOWRO LEEDR",
+            "default_fix": "LEEDR"
+          },
+          {
+            "type": "waypoints",
+            "id": "OVETE PIRPL FGHRN",
+            "default_fix": "OVETE"
+          },
+          {
+            "type": "waypoints",
+            "id": "RAYNR BRTMN TAAYZ",
+            "default_fix": "RAYNR"
+          },
+          {
+            "type": "waypoints",
+            "id": "BRAVE EXARR",
+            "default_fix": "BRAVE"
+          },
+          {
+            "type": "waypoints",
+            "id": "LYSTR SUDDS",
+            "default_fix": "SUDDS"
+          },
+          {
+            "type": "waypoints",
+            "id": "BAE",
+            "default_fix": "BAE"
+          },
+          {
+            "type": "waypoints",
+            "id": "SUDDS",
+            "default_fix": "SUDDS"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "MKT",
+            "center": "42.94693,-87.89706",
+            "arrival": [
+              {
+                "bearings": "332,090",
+                "default_fix": "ZN3"
+              },
+              {
+                "bearings": "091,139",
+                "default_fix": "ZN2"
+              },
+              {
+                "bearings": "140,179",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "180,230",
+                "default_fix": "LEEDR"
+              },
+              {
+                "bearings": "231,331",
+                "default_fix": "LEEDR"
+              }
+            ]
+          }
+        ]
+      },
+      "SBT": {
+        "route_based": [
+          {
+            "type": "waypoints",
+            "id": "KORD MOBLE GIJ",
+            "default_fix": "KORD"
+          },
+          {
+            "type": "waypoints",
+            "id": "GIJ",
+            "default_fix": "GIJ"
+          }
+        ],
+        "zone_based": [
+          {
+            "area_id": "SBT",
+            "center": "41.70823,-86.31734",
+            "arrival": [
+              {
+                "bearings": "356,175",
+                "default_fix": "ZN1"
+              },
+              {
+                "bearings": "176,355",
+                "default_fix": "ZN2"
+              }
+            ]
+          }
+        ]
       }
     },
     "coordination_fixes": {
