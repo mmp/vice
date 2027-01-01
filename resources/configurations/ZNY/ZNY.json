@@ -1292,6 +1292,11 @@
           },
           {
             "type": "waypoints",
+            "id": "HYPER BINNS DELRO",
+            "default_fix": "HYPER"
+          },
+          {
+            "type": "waypoints",
             "id": "IZZEE LEGGO DRRES",
             "default_fix": "IZZEE"
           },
@@ -1436,27 +1441,11 @@
                 "default_fix": "ZN1"
               },
               {
-                "bearings": "045,130",
+                "bearings": "045,157",
                 "default_fix": "HA1"
               },
               {
-                "bearings": "131,240",
-                "fixes": [
-                  {
-                    "fix": "HY1",
-                    "altitude": [0, 50],
-                    "dest_airport": ["KLNS"]
-                  },
-                  {
-                    "fix": "HY2",
-                    "altitude": [51, 999],
-                    "dest_airport": ["KLNS"]
-                  }
-                ],
-                "default_fix": "HY1"
-              },
-              {
-                "bearings": "241,273",
+                "bearings": "158,273",
                 "default_fix": "HA2"
               },
               {

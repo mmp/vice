@@ -160,12 +160,6 @@
       "HWANG": {
         "short_name": "HWG"
       },
-      "HY1": {
-        "location": "39.68393,-77.22510"
-      },
-      "HY2": {
-        "location": "39.68393,-77.22510"
-      },
       "HYPER": {},
       "IZZEE": {},
       "JETTZ": {},
@@ -388,12 +382,6 @@
             "fix_pair": ["HA1", "CXY"],
             "tcp": {
               "*": "1R"
-            }
-          },
-          {
-            "fix_pair": ["HY1", "LNS"],
-            "tcp": {
-              "*": "1L"
             }
           },
           {

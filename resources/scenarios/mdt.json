@@ -1787,25 +1787,6 @@
           "airlines": {
             "KLNS": [
               {
-                "airport": "KFDK",
-                "fleet": "GAsinglepiston",
-                "icao": "N"
-              }
-            ]
-          },
-          "cruise_altitude": 5000,
-          "initial_altitude": 5000,
-          "initial_controller": "63M",
-          "initial_speed": 120,
-          "flight_strip_route": "/. V143 LRP",
-          "scratchpad": "LRP",
-          "waypoints": "HYPER/ho V143 LRP"
-        },
-        {
-          "airports": ["KLNS"],
-          "airlines": {
-            "KLNS": [
-              {
                 "airport": "KTEB",
                 "fleet": "GAjet",
                 "icao": "N"
