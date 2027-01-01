@@ -133,11 +133,12 @@ func (s *Sim) finalizeArrival(ac *Aircraft, arr *av.Arrival, filedRoute string, 
 	return s.associateAtSpawn(ac, nasFp)
 }
 
-// rerouteSTAR amends a filed route whose STAR the arrival does not take to end
-// with the arrival's STAR instead, as ATC does when it reroutes a flight. ERAM
+// rerouteSTAR amends a filed route whose STAR differs from the arrival's STAR
+// to end with the arrival's STAR instead, as ATC does when it reroutes a
+// flight (including star_feeds that merge another STAR onto this one). ERAM
 // coordination and fix pairs then see the STAR that the flight flies.
 func rerouteSTAR(route string, airport av.ICAOAirportCode, arr *av.Arrival) string {
-	if star, _ := av.RouteSTAR(db.Lookups{}, route, airport); star == "" || arr.STAR == "" || arr.ServesSTAR(star) {
+	if star, _ := av.RouteSTAR(db.Lookups{}, route, airport); star == "" || arr.STAR == "" || star == arr.STAR {
 		return route
 	}
 	filed, _ := av.RouteFiledSTAR(db.Lookups{}, route, airport)

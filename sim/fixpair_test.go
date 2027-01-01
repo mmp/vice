@@ -488,7 +488,7 @@ func TestApplyFixPairAssignment(t *testing.T) {
 	if dep.TrackingController != "1L" || dep.InboundHandoffController != "1L" {
 		t.Errorf("human departure: owner=%q handoff=%q, want both 1L", dep.TrackingController, dep.InboundHandoffController)
 	}
-	// Virtual (auto-release) departure: owner stays virtual; only handoff set.
+	// Virtual (auto-release) departure: owner stays virtual; only a missing handoff is set.
 	vdep := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "BOS", ExitFix: "ORW", TrackingController: "9V"}
 	if !s.applyFixPairAssignment(vdep, "") {
 		t.Errorf("virtual departure: applyFixPairAssignment returned false")
@@ -498,6 +498,16 @@ func TestApplyFixPairAssignment(t *testing.T) {
 	}
 	if vdep.InboundHandoffController != "1L" {
 		t.Errorf("virtual departure: handoff = %q, want 1L", vdep.InboundHandoffController)
+	}
+	// Virtual departure with an explicit exit-route handoff target keeps it.
+	vdepHO := &FlightPlan{TypeOfFlight: av.FlightTypeDeparture, EntryFix: "BOS", ExitFix: "ORW",
+		TrackingController: "9V", InboundHandoffController: "1M"}
+	if !s.applyFixPairAssignment(vdepHO, "") {
+		t.Errorf("virtual departure with explicit handoff: applyFixPairAssignment returned false")
+	}
+	if vdepHO.TrackingController != "9V" || vdepHO.InboundHandoffController != "1M" {
+		t.Errorf("virtual departure with explicit handoff: owner=%q handoff=%q, want 9V and 1M",
+			vdepHO.TrackingController, vdepHO.InboundHandoffController)
 	}
 	// Reassignment derives a pair without overwriting the flight plan's actual
 	// fixes; the derived pair drives the table match and the row's RNAV flag.

@@ -465,13 +465,20 @@ func (s *Sim) applyFixPairAssignment(nasFp *FlightPlan, departureRunway string) 
 // entering controller until accepted. A departure originates locally and is
 // owned by a local position from the start, so when it is owned by a human
 // position that owner is set too — not just a downstream handoff target. Virtual
-// (auto-release) departures keep their virtual owner; only the handoff is set.
+// (auto-release) departures keep their virtual owner and any explicit exit-route
+// handoff controller; only a missing handoff target is filled in.
 func (s *Sim) setOwningPosition(nasFp *FlightPlan, tcp TCP) {
-	nasFp.InboundHandoffController = tcp
-	if nasFp.TypeOfFlight == av.FlightTypeDeparture && !s.isVirtualController(nasFp.TrackingController) {
+	if nasFp.TypeOfFlight == av.FlightTypeDeparture {
+		if s.isVirtualController(nasFp.TrackingController) {
+			if nasFp.InboundHandoffController == "" {
+				nasFp.InboundHandoffController = tcp
+			}
+			return
+		}
 		nasFp.TrackingController = tcp
 		nasFp.OwningTCW = s.tcwForPosition(tcp)
 	}
+	nasFp.InboundHandoffController = tcp
 }
 
 // FixPairFixID returns the id a flight plan carries for a fix: flight plans

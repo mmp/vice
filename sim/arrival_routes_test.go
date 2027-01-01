@@ -176,9 +176,10 @@ func TestPlaceArrivalReroutes(t *testing.T) {
 	}
 }
 
-// A rerouted flight's route names the STAR it flies. A route on one of the
-// arrival's STARs, including its "star_feeds", or on no STAR at all is filed
-// as is.
+// A rerouted flight's route names the STAR it flies, including when star_feeds
+// merges another STAR onto an arrival with its own STAR. A route already on
+// the arrival's STAR, on no STAR at all, or on an arrival with no STAR of its
+// own is filed as is.
 func TestRerouteSTAR(t *testing.T) {
 	db.InitDB()
 
@@ -196,8 +197,13 @@ func TestRerouteSTAR(t *testing.T) {
 	}
 
 	arr.STARFeeds = []string{"TOPGN2", "LUCKI1"}
+	if got := rerouteSTAR("RADYR2 LVELL LUCKI1", "KSAN", &arr); got != "RADYR2 LVELL TOPGN2" {
+		t.Errorf("rerouteSTAR on fed STAR = %q, expected %q", got, "RADYR2 LVELL TOPGN2")
+	}
+
+	arr.STAR = ""
 	if got := rerouteSTAR("RADYR2 LVELL LUCKI1", "KSAN", &arr); got != "RADYR2 LVELL LUCKI1" {
-		t.Errorf("rerouteSTAR amended a fed STAR's route to %q", got)
+		t.Errorf("rerouteSTAR amended route when arr.STAR is empty: %q", got)
 	}
 }
 
