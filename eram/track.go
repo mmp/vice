@@ -170,6 +170,9 @@ func (ep *Scope) processEvents(ctx *scope.Context) {
 			}
 
 		case sim.FixCoordinatesEvent:
+			if event.ToController != ctx.UserPrimaryPosition() {
+				continue
+			}
 			ep.aircraftFixCoordinates[event.ACID] = aircraftFixCoordinates{
 				coords:     event.WaypointInfo,
 				truncated:  event.RouteTruncated,
