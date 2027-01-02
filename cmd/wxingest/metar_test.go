@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"hash/crc32"
 	"io"
 	"slices"
 	"strings"
@@ -34,20 +35,58 @@ type memBackend struct {
 }
 
 func (m *memBackend) List(path string) (map[string]int64, error) {
-	return m.ListFrom(path, "")
+	return m.ListRange(path, "", "")
 }
 
 func (m *memBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
+	return m.ListRange(path, startOffset, "")
+}
+
+func (m *memBackend) ListRange(path, startOffset, endOffset string) (map[string]int64, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	l := make(map[string]int64)
 	for p, b := range m.objects {
 		// GCSBackend.List leaves out an object named the path itself.
-		if strings.HasPrefix(p, path) && p != path && p >= startOffset {
+		if strings.HasPrefix(p, path) && p != path && p >= startOffset &&
+			(endOffset == "" || p < endOffset) {
 			l[p] = int64(len(b))
 		}
 	}
 	return l, nil
+}
+
+func (m *memBackend) ListWithCRC(path string) (map[string]ListedObject, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	l := make(map[string]ListedObject)
+	for p, b := range m.objects {
+		if strings.HasPrefix(p, path) && p != path {
+			l[p] = ListedObject{Size: int64(len(b)), CRC32C: crc32.Checksum(b, crc32cTable)}
+		}
+	}
+	return l, nil
+}
+
+func (m *memBackend) ListPrefixes(prefix string) ([]string, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	seen := make(map[string]struct{})
+	for p := range m.objects {
+		rest, ok := strings.CutPrefix(p, prefix)
+		if !ok {
+			continue
+		}
+		if dir, _, ok := strings.Cut(rest, "/"); ok {
+			seen[prefix+dir+"/"] = struct{}{}
+		}
+	}
+	var prefixes []string
+	for p := range seen {
+		prefixes = append(prefixes, p)
+	}
+	slices.Sort(prefixes)
+	return prefixes, nil
 }
 
 func (m *memBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
@@ -66,6 +105,23 @@ func (m *memBackend) OpenRead(path string) (io.ReadCloser, error) {
 		return nil, storage.ErrObjectNotExist
 	}
 	return io.NopCloser(bytes.NewReader(b)), nil
+}
+
+func (m *memBackend) OpenRange(path string, offset, length int64) (io.ReadCloser, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	b, ok := m.objects[path]
+	if !ok {
+		return nil, storage.ErrObjectNotExist
+	}
+	if offset < 0 || offset > int64(len(b)) {
+		return nil, fmt.Errorf("%s: range offset %d out of bounds (size %d)", path, offset, len(b))
+	}
+	end := int64(len(b))
+	if length >= 0 && offset+length < end {
+		end = offset + length
+	}
+	return io.NopCloser(bytes.NewReader(b[offset:end])), nil
 }
 
 func (m *memBackend) ReadObject(path string, result any) error {

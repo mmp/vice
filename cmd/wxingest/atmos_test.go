@@ -213,8 +213,9 @@ func TestAtmosCutoff(t *testing.T) {
 	}
 
 	sb := &memBackend{objects: make(map[string][]byte)}
-	// Store grids before and after cutoff in storage; only post-cutoff grids
-	// should be seen by listIngestedAtmos, backfillAtmosAvg, and storeAtmosSeries.
+	// Store grids before and after cutoff, plus an average only for newTime.
+	// Only post-cutoff averages should be seen by listIngestedAtmos and
+	// storeAtmosSeries.
 	makeGrid := func() wx.AtmosByPointSOA {
 		ap := wx.MakeAtmosByPoint()
 		ap.SampleStacks[math.Point2LL{-82.5, 28.0}] = &wx.AtmosSampleStack{}
@@ -234,7 +235,25 @@ func TestAtmosCutoff(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	// A grid with no average must not be reported as ingested so that the next
+	// run ingests it again.
 	existing, err := listIngestedAtmos(sb, intervals)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := existing[newTime]; ok {
+		t.Errorf("listIngestedAtmos reported %v as ingested despite missing average", newTime)
+	}
+
+	// Store both pre-cutoff and post-cutoff averages.
+	if _, err := sb.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", oldTime), &wx.AtmosSampleStack{}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sb.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", newTime), &wx.AtmosSampleStack{}); err != nil {
+		t.Fatal(err)
+	}
+
+	existing, err = listIngestedAtmos(sb, intervals)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -244,24 +263,10 @@ func TestAtmosCutoff(t *testing.T) {
 	if !slices.Equal(existing[newTime], []string{"P31"}) {
 		t.Errorf("listIngestedAtmos[%v] = %v, want [P31]", newTime, existing[newTime])
 	}
-
-	if err := backfillAtmosAvg(sb, cutoff); err != nil {
-		t.Fatal(err)
-	}
-	if _, ok := sb.objects[wx.BuildObjectPath("atmos-avg", "P31", oldTime)]; ok {
-		t.Error("backfillAtmosAvg averaged a pre-cutoff grid")
-	}
-	if _, ok := sb.objects[wx.BuildObjectPath("atmos-avg", "P31", newTime)]; !ok {
-		t.Error("backfillAtmosAvg did not average the post-cutoff grid")
-	}
 	if _, ok := sb.objects[oldGridPath]; !ok {
 		t.Error("old atmos grid should remain in storage")
 	}
 
-	// Put a pre-cutoff average in storage too; storeAtmosSeries should skip it.
-	if _, err := sb.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", oldTime), &wx.AtmosSampleStack{}); err != nil {
-		t.Fatal(err)
-	}
 	if err := storeAtmosSeries("P31", sb, cutoff); err != nil {
 		t.Fatal(err)
 	}
@@ -275,5 +280,117 @@ func TestAtmosCutoff(t *testing.T) {
 	}
 	if _, ok := series.SampleStacks[newTime]; !ok {
 		t.Error("atmos series missing post-cutoff average")
+	}
+}
+
+type readTrackingBackend struct {
+	*memBackend
+	reads []string
+}
+
+func (r *readTrackingBackend) ReadObject(path string, result any) error {
+	r.reads = append(r.reads, path)
+	return r.memBackend.ReadObject(path, result)
+}
+
+func TestAtmosSeriesIncrementalUpdate(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+
+	day := func(d int) time.Time { return time.Date(2026, time.January, d, 0, 0, 0, 0, time.UTC) }
+	t1, t2, t3 := day(1), day(2), day(3)
+
+	makeStack := func(temp float32) *wx.AtmosSampleStack {
+		var s wx.AtmosSampleStack
+		for i := range wx.NumSampleLevels {
+			s.Levels[i] = wx.AtmosSample{
+				UComponent: 5,
+				VComponent: -3,
+				Height:     float32(100 + 300*i),
+			}
+		}
+		_ = temp
+		return &s
+	}
+
+	mem := &memBackend{objects: make(map[string][]byte)}
+	for _, tm := range []time.Time{t1, t2} {
+		if _, err := mem.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", tm), makeStack(15)); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Build initial series covering t1 and t2.
+	if err := storeAtmosSeries("P31", mem, t1); err != nil {
+		t.Fatal(err)
+	}
+
+	// Add t3 and advance cutoff to t2; update should drop t1 and read only t3.
+	if _, err := mem.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", t3), makeStack(20)); err != nil {
+		t.Fatal(err)
+	}
+	tb := &readTrackingBackend{memBackend: mem}
+	if err := storeAtmosSeries("P31", tb, t2); err != nil {
+		t.Fatal(err)
+	}
+
+	wantReads := []string{
+		wx.AtmosSeriesPath("P31"),
+		wx.BuildObjectPath("atmos-avg", "P31", t3),
+	}
+	if !slices.Equal(tb.reads, wantReads) {
+		t.Errorf("reads = %v, want %v", tb.reads, wantReads)
+	}
+
+	var seriesSOA wx.AtmosByTimeSOA
+	if err := mem.ReadObject(wx.AtmosSeriesPath("P31"), &seriesSOA); err != nil {
+		t.Fatal(err)
+	}
+	series := seriesSOA.ToAOS()
+	if _, ok := series.SampleStacks[t1]; ok {
+		t.Error("pre-cutoff t1 was not dropped from series")
+	}
+	for _, tm := range []time.Time{t2, t3} {
+		if _, ok := series.SampleStacks[tm]; !ok {
+			t.Errorf("series missing %v", tm)
+		}
+	}
+}
+
+func TestListIngestedAtmosSinceEarlierThanSeries(t *testing.T) {
+	initZstdEncoders()
+	db.InitDB()
+
+	day := func(d int) time.Time { return time.Date(2026, time.January, d, 0, 0, 0, 0, time.UTC) }
+	t1, t2, t3 := day(1), day(3), day(4)
+
+	mem := &memBackend{objects: make(map[string][]byte)}
+	// Store averages for t1, t2, t3, but build the series starting at t2 only.
+	for _, tm := range []time.Time{t1, t2, t3} {
+		if _, err := mem.StoreObject(wx.BuildObjectPath("atmos-avg", "P31", tm), &wx.AtmosSampleStack{}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Initial series has only t2 (t3 written after the last rollup, t1 before series start).
+	at := wx.AtmosByTime{SampleStacks: map[time.Time]*wx.AtmosSampleStack{t2: {}}}
+	soa, err := at.ToSOA()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mem.StoreObject(wx.AtmosSeriesPath("P31"), soa); err != nil {
+		t.Fatal(err)
+	}
+
+	intervals := map[string][]util.TimeInterval{
+		"P31": {{t1, day(5)}},
+	}
+	existing, err := listIngestedAtmos(mem, intervals)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tm := range []time.Time{t1, t2, t3} {
+		if !slices.Equal(existing[tm], []string{"P31"}) {
+			t.Errorf("existing[%v] = %v, want [P31]", tm, existing[tm])
+		}
 	}
 }

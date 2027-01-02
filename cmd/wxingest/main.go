@@ -36,6 +36,7 @@ var localOutput = flag.String("local-output", "", "Write output to local directo
 var singleTime = flag.String("single-time", "", "Process only a single timestamp (format: 2006-01-02T15:04:05Z)")
 var since = flag.String("since", "", "Earliest UTC date of weather data to ingest (format: 2006-01-02); defaults to one year before the run started")
 var manifestsOnly = flag.Bool("manifests-only", false, "Regenerate manifests without processing scraped data")
+var verify = flag.Bool("verify", false, "repackradar: verify repacked zips against archive/WX/ instead of writing them")
 var facilitiesFile = flag.String("facilities", "facilities.json", "`file` with the facility list written by \"viceserver -wxfacilities\"; used by atmos ingest")
 
 // taskIndex and taskCount identify this process's shard when running as a
@@ -123,7 +124,7 @@ func run() error {
 	flag.Parse()
 
 	usage := func() {
-		fmt.Fprintf(os.Stderr, "usage: wxingest [flags] [metar|precip|atmos|atmosavg|atmosseries|tfr]...\nwhere [flags] may be:\n")
+		fmt.Fprintf(os.Stderr, "usage: wxingest [flags] [metar|precip|atmos|atmosseries|tfr|repackradar]...\nwhere [flags] may be:\n")
 		flag.PrintDefaults()
 		os.Exit(1)
 	}
@@ -192,12 +193,12 @@ func run() error {
 				eg.Go(func() error { return ingestPrecip(sb, cutoff) })
 			case "atmos":
 				eg.Go(func() error { return ingestHRRR(sb, cutoff) })
-			case "atmosavg":
-				eg.Go(func() error { return backfillAtmosAvg(sb, cutoff) })
 			case "atmosseries":
 				eg.Go(func() error { return rollupAtmosSeries(sb, cutoff) })
 			case "tfr", "tfrs":
 				eg.Go(func() error { return ingestTFRs(sb, cutoff) })
+			case "repackradar":
+				eg.Go(func() error { return repackRadar(sb, *verify) })
 			default:
 				usage()
 			}
@@ -238,10 +239,20 @@ func ingestCutoff(now time.Time, sinceFlag string) (time.Time, error) {
 // formatted as RFC3339 UTC. When since is zero, all objects under prefix are
 // listed.
 func listFrom(sb StorageBackend, prefix string, since time.Time) (map[string]int64, error) {
-	if since.IsZero() {
-		return sb.List(prefix)
+	return listRange(sb, prefix, since, time.Time{})
+}
+
+// listRange lists objects under prefix whose names fall in [since, until)
+// formatted as RFC3339 UTC. Zero bounds are left open.
+func listRange(sb StorageBackend, prefix string, since, until time.Time) (map[string]int64, error) {
+	var startOffset, endOffset string
+	if !since.IsZero() {
+		startOffset = prefix + since.UTC().Format(time.RFC3339)
 	}
-	return sb.ListFrom(prefix, prefix+since.UTC().Format(time.RFC3339))
+	if !until.IsZero() {
+		endOffset = prefix + until.UTC().Format(time.RFC3339)
+	}
+	return sb.ListRange(prefix, startOffset, endOffset)
 }
 
 func LogInfo(msg string, args ...any) {

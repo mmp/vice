@@ -26,6 +26,7 @@ import (
 	"github.com/mmp/vice/util"
 	"github.com/mmp/vice/wx"
 
+	"cloud.google.com/go/storage"
 	"github.com/mmp/squall"
 	"github.com/mmp/squall/product"
 	"golang.org/x/sync/errgroup"
@@ -328,26 +329,57 @@ func storeAtmosSeries(facilityID string, sb StorageBackend, cutoff time.Time) er
 		t    time.Time
 	}
 	var kept []avgObj
-	for _, path := range slices.Sorted(maps.Keys(objects)) {
-		_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos-avg/"))
+	for _, p := range slices.Sorted(maps.Keys(objects)) {
+		_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(p, "atmos-avg/"))
 		if err != nil {
-			return fmt.Errorf("%s: %w", path, err)
+			return fmt.Errorf("%s: %w", p, err)
 		}
 		tm := time.Unix(ts, 0).UTC()
 		if !cutoff.IsZero() && tm.Before(cutoff) {
 			continue
 		}
-		kept = append(kept, avgObj{path: path, t: tm})
+		kept = append(kept, avgObj{path: p, t: tm})
 	}
 	if len(kept) == 0 {
 		return nil
 	}
 
-	stacks := make([]*wx.AtmosSampleStack, len(kept))
+	seriesPath := wx.AtmosSeriesPath(facilityID)
+	at := wx.AtmosByTime{SampleStacks: make(map[time.Time]*wx.AtmosSampleStack, len(kept))}
+	var existed, dropped bool
+	var existingSOA wx.AtmosByTimeSOA
+	if err := sb.ReadObject(seriesPath, &existingSOA); err == nil {
+		existed = true
+		existing := existingSOA.ToAOS()
+		for t, stack := range existing.SampleStacks {
+			t = t.UTC()
+			if !cutoff.IsZero() && t.Before(cutoff) {
+				dropped = true
+				continue
+			}
+			at.SampleStacks[t] = stack
+		}
+	} else if !errors.Is(err, storage.ErrObjectNotExist) {
+		return fmt.Errorf("reading %s: %w", seriesPath, err)
+	}
+
+	var toRead []avgObj
+	for _, obj := range kept {
+		if _, ok := at.SampleStacks[obj.t]; !ok {
+			toRead = append(toRead, obj)
+		}
+	}
+
+	if existed && !dropped && len(toRead) == 0 {
+		LogInfo("%s: atmos series already up to date (%d profiles)", facilityID, len(at.SampleStacks))
+		return nil
+	}
+
+	stacks := make([]*wx.AtmosSampleStack, len(toRead))
 
 	var eg errgroup.Group
 	eg.SetLimit(*nWorkers)
-	for i, obj := range kept {
+	for i, obj := range toRead {
 		eg.Go(func() error {
 			var stack wx.AtmosSampleStack
 			if err := sb.ReadObject(obj.path, &stack); err != nil {
@@ -362,8 +394,7 @@ func storeAtmosSeries(facilityID string, sb StorageBackend, cutoff time.Time) er
 		return err
 	}
 
-	at := wx.AtmosByTime{SampleStacks: make(map[time.Time]*wx.AtmosSampleStack, len(kept))}
-	for i, obj := range kept {
+	for i, obj := range toRead {
 		at.SampleStacks[obj.t] = stacks[i]
 	}
 
@@ -372,118 +403,13 @@ func storeAtmosSeries(facilityID string, sb StorageBackend, cutoff time.Time) er
 		return err
 	}
 
-	n, err := sb.StoreObject(wx.AtmosSeriesPath(facilityID), soa)
+	n, err := sb.StoreObject(seriesPath, soa)
 	if err != nil {
 		return err
 	}
 
-	LogInfo("%s: rolled up %d profiles into %s", facilityID, len(at.SampleStacks), util.ByteCount(n))
+	LogInfo("%s: rolled up %d profiles (%d new) into %s", facilityID, len(at.SampleStacks), len(toRead), util.ByteCount(n))
 	return nil
-}
-
-// backfillAtmosAvg writes the averaged profile for any grid at or after cutoff
-// that is missing one. Ingest writes both together, so in steady state this
-// finds nothing; it exists to repair partial uploads and to populate the
-// averages for the grids that predate them.
-func backfillAtmosAvg(sb StorageBackend, cutoff time.Time) error {
-	facilities := slices.Concat(slices.Sorted(maps.Keys(db.DB.TRACONs)), slices.Sorted(maps.Keys(db.DB.ARTCCs)))
-
-	var total atomic.Int64
-	var missing []string
-	var mu sync.Mutex
-
-	var listEG errgroup.Group
-	listEG.SetLimit(16)
-	for _, facilityID := range facilities {
-		listEG.Go(func() error {
-			grids, err := listFrom(sb, "atmos/"+facilityID+"/", cutoff)
-			if err != nil {
-				return fmt.Errorf("listing atmos/%s/: %w", facilityID, err)
-			}
-			if len(grids) == 0 {
-				return nil
-			}
-			avgs, err := listFrom(sb, "atmos-avg/"+facilityID+"/", cutoff)
-			if err != nil {
-				return fmt.Errorf("listing atmos-avg/%s/: %w", facilityID, err)
-			}
-
-			var facMissing []string
-			var facTotal int64
-			for path := range grids {
-				_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
-				if err != nil {
-					LogError("%s: %v", path, err)
-					continue
-				}
-				if !cutoff.IsZero() && time.Unix(ts, 0).UTC().Before(cutoff) {
-					continue
-				}
-				facTotal++
-				if _, ok := avgs["atmos-avg/"+strings.TrimPrefix(path, "atmos/")]; ok {
-					continue
-				}
-				// Grids are partitioned across Cloud Run job tasks.
-				if shardOwns(path) {
-					facMissing = append(facMissing, path)
-				}
-			}
-			total.Add(facTotal)
-			if len(facMissing) > 0 {
-				mu.Lock()
-				missing = append(missing, facMissing...)
-				mu.Unlock()
-			}
-			return nil
-		})
-	}
-	if err := listEG.Wait(); err != nil {
-		return err
-	}
-	slices.Sort(missing)
-
-	LogInfo("%d of %d atmos grids need averaging", len(missing), total.Load())
-	if len(missing) == 0 {
-		return nil
-	}
-
-	var done, failed atomic.Int64
-	var eg errgroup.Group
-	eg.SetLimit(*nWorkers)
-	for _, path := range missing {
-		eg.Go(func() error {
-			if err := storeAtmosAvgForGrid(path, sb); err != nil {
-				LogError("%s: %v", path, err)
-				failed.Add(1)
-			}
-			if n := done.Add(1); n%1000 == 0 {
-				LogInfo("Averaged %d of %d atmos grids", n, len(missing))
-			}
-			return nil
-		})
-	}
-	eg.Wait()
-
-	if n := failed.Load(); n > 0 {
-		return fmt.Errorf("failed to average %d of %d atmos grids", n, len(missing))
-	}
-	LogInfo("Averaged %d atmos grids", len(missing))
-	return nil
-}
-
-func storeAtmosAvgForGrid(path string, sb StorageBackend) error {
-	facilityID, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
-	if err != nil {
-		return err
-	}
-
-	var soa wx.AtmosByPointSOA
-	if err := sb.ReadObject(path, &soa); err != nil {
-		return err
-	}
-
-	_, err = storeAtmosAvg(soa, facilityID, time.Unix(ts, 0).UTC(), sb)
-	return err
 }
 
 func listIngestedAtmos(sb StorageBackend, intervals map[string][]util.TimeInterval) (map[time.Time][]string, error) {
@@ -499,32 +425,72 @@ func listIngestedAtmos(sb StorageBackend, intervals map[string][]util.TimeInterv
 	var eg errgroup.Group
 	eg.SetLimit(16)
 	for facility, ivs := range intervals {
-		since := ivs[0].Start()
+		since := ivs[0].Start().UTC()
 		eg.Go(func() error {
-			prefix := "atmos/" + facility + "/"
-			atmosPaths, err := listFrom(sb, prefix, since)
-			if err != nil {
-				return fmt.Errorf("listing %s: %w", prefix, err)
+			prefix := "atmos-avg/" + facility + "/"
+			times := make(map[time.Time]struct{})
+
+			addListed := func(paths map[string]int64) {
+				for p := range paths {
+					_, ts, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(p, "atmos-avg/"))
+					if err != nil {
+						LogError("%s: %v", p, err)
+						continue
+					}
+					tm := time.Unix(ts, 0).UTC()
+					if !tm.Before(since) {
+						times[tm] = struct{}{}
+					}
+				}
 			}
 
-			var times []time.Time
-			for path := range atmosPaths {
-				_, timestamp, err := wx.ParseWeatherObjectPath(strings.TrimPrefix(path, "atmos/"))
+			seriesPath := wx.AtmosSeriesPath(facility)
+			var seriesSOA wx.AtmosByTimeSOA
+			err := sb.ReadObject(seriesPath, &seriesSOA)
+			if err != nil && !errors.Is(err, storage.ErrObjectNotExist) {
+				return fmt.Errorf("reading %s: %w", seriesPath, err)
+			}
+
+			if err != nil || len(seriesSOA.Times) == 0 {
+				paths, err := listFrom(sb, prefix, since)
 				if err != nil {
-					LogError("%s: %v", path, err)
-					continue
+					return fmt.Errorf("listing %s: %w", prefix, err)
 				}
-				tm := time.Unix(timestamp, 0).UTC()
-				if tm.Before(since) {
-					continue
+				addListed(paths)
+			} else {
+				seriesTimes := util.DeltaDecodeTimes(seriesSOA.Times)
+				for _, tm := range seriesTimes {
+					tm = tm.UTC()
+					if !tm.Before(since) {
+						times[tm] = struct{}{}
+					}
 				}
-				times = append(times, tm)
+				seriesFirst := seriesTimes[0].UTC()
+				seriesLast := seriesTimes[len(seriesTimes)-1].UTC()
+
+				if seriesFirst.After(since) {
+					paths, err := listRange(sb, prefix, since, seriesFirst)
+					if err != nil {
+						return fmt.Errorf("listing %s: %w", prefix, err)
+					}
+					addListed(paths)
+				}
+
+				tailStart := seriesLast
+				if since.After(tailStart) {
+					tailStart = since
+				}
+				paths, err := listFrom(sb, prefix, tailStart)
+				if err != nil {
+					return fmt.Errorf("listing %s: %w", prefix, err)
+				}
+				addListed(paths)
 			}
 
 			totalObjects.Add(int64(len(times)))
 			if len(times) > 0 {
 				mu.Lock()
-				for _, tm := range times {
+				for tm := range times {
 					ingested[tm] = append(ingested[tm], facility)
 				}
 				mu.Unlock()
@@ -961,9 +927,10 @@ func uploadWeatherAtmos(at *wx.AtmosByPoint, facilityID string, t time.Time, st 
 		return n, err
 	}
 
-	// The average goes after the grid: "wxingest atmosavg" recreates an
-	// average that's missing for a grid, but an average with no grid behind
-	// it would be packaged for an hour that the server can't serve.
+	// The average goes after the grid: ingest checks for the average, so a
+	// grid whose average did not get written is ingested again on the next run,
+	// whereas an average with no grid behind it would be packaged for an hour
+	// that the server can't serve.
 	na, err := storeAtmosAvg(soa, facilityID, t, st)
 	return n + na, err
 }

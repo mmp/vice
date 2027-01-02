@@ -1,0 +1,26 @@
+{
+  "rule": [
+    {
+      "action": {
+        "type": "SetStorageClass",
+        "storageClass": "COLDLINE"
+      },
+      "condition": {
+        "age": 1,
+        "matchesPrefix": ["atmos/"],
+        "matchesStorageClass": ["STANDARD"]
+      }
+    },
+    {
+      "action": {
+        "type": "SetStorageClass",
+        "storageClass": "ARCHIVE"
+      },
+      "condition": {
+        "age": 1,
+        "matchesPrefix": ["archive/radar/"],
+        "matchesStorageClass": ["STANDARD"]
+      }
+    }
+  ]
+}

@@ -6,8 +6,7 @@
 #   3. precip manifest (atmos needs it to know which hours have precip for
 #      each facility)
 #   4. atmos, fanned out across tasks that shard the missing hours
-#   5. atmos-avg repair, for any grid whose average didn't get written
-#   6. atmos-series rollup, which is what packaging reads
+#   5. atmos-series rollup, which is what packaging reads
 # and then package resources/wx locally from the results. The atmos manifest
 # that vice uses is the one packaging writes from the series: its times are
 # the grids' times, since each average is of one grid.
@@ -21,9 +20,6 @@ IMAGE=$REGION-docker.pkg.dev/$PROJECT/vice/wxingest:latest
 SA=ingest-wx@$PROJECT.iam.gserviceaccount.com
 PRECIP_TASKS=${PRECIP_TASKS:-20}
 ATMOS_TASKS=${ATMOS_TASKS:-64} # 4 vCPU each; requires regional Cloud Run CPU quota
-# A no-op unless grids are missing their average; raise it well above this to
-# backfill a large gap, since each missing average costs a grid download.
-AVG_TASKS=${AVG_TASKS:-8}
 # One year before this run started (UTC date), shared across every ingest
 # stage and packaging so they agree even if the run crosses midnight.
 SINCE=${SINCE:-$(date -u -v-1y +%Y-%m-%d 2>/dev/null || date -u -d '1 year ago' +%Y-%m-%d)}
@@ -65,9 +61,6 @@ gcloud run jobs execute wxingest-precip --region=$REGION --project=$PROJECT --wa
 
 gcloud run jobs execute wxingest-atmos --region=$REGION --project=$PROJECT --wait \
     --tasks=$ATMOS_TASKS --args=-since=$SINCE,atmos
-
-gcloud run jobs execute wxingest-atmos --region=$REGION --project=$PROJECT --wait \
-    --tasks=$AVG_TASKS --args=-since=$SINCE,atmosavg
 
 # Gather each facility's hourly averages into one object. Reading the hourly
 # objects individually is fine in-region and hopeless from outside it: there

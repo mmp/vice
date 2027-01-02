@@ -9,6 +9,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"hash/crc32"
 	"io"
 	"io/fs"
 	"maps"
@@ -28,6 +29,15 @@ import (
 	"google.golang.org/api/option"
 )
 
+// ListedObject holds the size and GCS CRC32C checksum returned by a bucket
+// listing.
+type ListedObject struct {
+	Size   int64
+	CRC32C uint32
+}
+
+var crc32cTable = crc32.MakeTable(crc32.Castagnoli)
+
 // StorageBackend abstracts the object store. List and ChanList match their
 // path against object names as a literal prefix, so callers should include a
 // trailing slash to enumerate a single "directory": "atmos/" then does not
@@ -35,8 +45,12 @@ import (
 type StorageBackend interface {
 	List(path string) (map[string]int64, error)
 	ListFrom(path, startOffset string) (map[string]int64, error)
+	ListRange(path, startOffset, endOffset string) (map[string]int64, error)
+	ListWithCRC(path string) (map[string]ListedObject, error)
+	ListPrefixes(prefix string) ([]string, error)
 	ChanList(ctx context.Context, path string, ch chan<- string) error
 	OpenRead(path string) (io.ReadCloser, error)
+	OpenRange(path string, offset, length int64) (io.ReadCloser, error)
 	ReadObject(path string, result any) error
 	Store(path string, r io.Reader) (int64, error)
 	StoreObject(path string, object any) (int64, error)
@@ -96,12 +110,28 @@ func (d DryRunBackend) ListFrom(path, startOffset string) (map[string]int64, err
 	return d.g.ListFrom(path, startOffset)
 }
 
+func (d DryRunBackend) ListRange(path, startOffset, endOffset string) (map[string]int64, error) {
+	return d.g.ListRange(path, startOffset, endOffset)
+}
+
+func (d DryRunBackend) ListWithCRC(path string) (map[string]ListedObject, error) {
+	return d.g.ListWithCRC(path)
+}
+
+func (d DryRunBackend) ListPrefixes(prefix string) ([]string, error) {
+	return d.g.ListPrefixes(prefix)
+}
+
 func (d DryRunBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
 	return d.g.ChanList(ctx, path, ch)
 }
 
 func (d DryRunBackend) OpenRead(path string) (io.ReadCloser, error) {
 	return d.g.OpenRead(path)
+}
+
+func (d DryRunBackend) OpenRange(path string, offset, length int64) (io.ReadCloser, error) {
+	return d.g.OpenRange(path, offset, length)
 }
 
 func (d DryRunBackend) ReadObject(path string, result any) error {
@@ -161,14 +191,19 @@ func MakeGCSBackend(bucketName string) (StorageBackend, error) {
 }
 
 func (g *GCSBackend) List(path string) (map[string]int64, error) {
-	return g.ListFrom(path, "")
+	return g.ListRange(path, "", "")
 }
 
 func (g *GCSBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
+	return g.ListRange(path, startOffset, "")
+}
+
+func (g *GCSBackend) ListRange(path, startOffset, endOffset string) (map[string]int64, error) {
 	query := storage.Query{
 		Projection:  storage.ProjectionNoACL,
 		Prefix:      path,
 		StartOffset: startOffset,
+		EndOffset:   endOffset,
 	}
 
 	it := g.bucket.Objects(g.ctx, &query)
@@ -196,6 +231,74 @@ func (g *GCSBackend) ListFrom(path, startOffset string) (map[string]int64, error
 	}
 
 	return m, nil
+}
+
+func (g *GCSBackend) ListWithCRC(path string) (map[string]ListedObject, error) {
+	query := storage.Query{
+		Projection: storage.ProjectionNoACL,
+		Prefix:     path,
+	}
+
+	it := g.bucket.Objects(g.ctx, &query)
+	pager := iterator.NewPager(it, 1000, "")
+
+	m := make(map[string]ListedObject)
+	for {
+		var objects []*storage.ObjectAttrs
+		pageToken, err := pager.NextPage(&objects)
+		if err != nil {
+			return nil, err
+		}
+
+		g.listOps.Add(1)
+
+		for _, obj := range objects {
+			if obj.Name != path {
+				m[obj.Name] = ListedObject{Size: obj.Size, CRC32C: obj.CRC32C}
+			}
+		}
+
+		if pageToken == "" {
+			break
+		}
+	}
+
+	return m, nil
+}
+
+func (g *GCSBackend) ListPrefixes(prefix string) ([]string, error) {
+	query := storage.Query{
+		Projection: storage.ProjectionNoACL,
+		Prefix:     prefix,
+		Delimiter:  "/",
+	}
+
+	it := g.bucket.Objects(g.ctx, &query)
+	pager := iterator.NewPager(it, 1000, "")
+
+	var prefixes []string
+	for {
+		var objects []*storage.ObjectAttrs
+		pageToken, err := pager.NextPage(&objects)
+		if err != nil {
+			return nil, err
+		}
+
+		g.listOps.Add(1)
+
+		for _, obj := range objects {
+			if obj.Prefix != "" {
+				prefixes = append(prefixes, obj.Prefix)
+			}
+		}
+
+		if pageToken == "" {
+			break
+		}
+	}
+
+	slices.Sort(prefixes)
+	return prefixes, nil
 }
 
 func (g *GCSBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
@@ -236,6 +339,10 @@ func (g *GCSBackend) OpenRead(path string) (io.ReadCloser, error) {
 	return g.bucket.Object(path).NewReader(g.ctx)
 }
 
+func (g *GCSBackend) OpenRange(path string, offset, length int64) (io.ReadCloser, error) {
+	return g.bucket.Object(path).NewRangeReader(g.ctx, offset, length)
+}
+
 func (g *GCSBackend) ReadObject(path string, result any) error {
 	r, err := g.OpenRead(path)
 	if err != nil {
@@ -255,7 +362,10 @@ func (g *GCSBackend) ReadObject(path string, result any) error {
 func (g *GCSBackend) Store(path string, r io.Reader) (int64, error) {
 	g.insertOps.Add(1)
 
-	objw := g.bucket.Object(path).NewWriter(g.ctx)
+	wCtx, cancel := context.WithCancel(g.ctx)
+	defer cancel()
+
+	objw := g.bucket.Object(path).NewWriter(wCtx)
 	n, err := io.Copy(objw, r)
 	if err != nil {
 		return n, err
@@ -291,8 +401,9 @@ func (g *GCSBackend) ReportClassAOperations() {
 	list := g.listOps.Load()
 	insert := g.insertOps.Load()
 	del := g.deleteOps.Load()
-	cost := float32(list+insert+del) / 1000 * 0.005
-	LogInfo("GCS Class A operations: %d list, %d insert, %d delete, %d total (~$%.02f)", list, insert, del, list+insert+del, cost)
+	total := list + insert
+	cost := float32(total) / 1000 * 0.005
+	LogInfo("GCS Class A operations: %d list, %d insert, %d total (~$%.02f); %d delete (free)", list, insert, total, cost, del)
 }
 
 ///////////////////////////////////////////////////////////////////////////
@@ -316,6 +427,18 @@ func (t *TrackingBackend) ListFrom(path, startOffset string) (map[string]int64, 
 	return t.sb.ListFrom(path, startOffset)
 }
 
+func (t *TrackingBackend) ListRange(path, startOffset, endOffset string) (map[string]int64, error) {
+	return t.sb.ListRange(path, startOffset, endOffset)
+}
+
+func (t *TrackingBackend) ListWithCRC(path string) (map[string]ListedObject, error) {
+	return t.sb.ListWithCRC(path)
+}
+
+func (t *TrackingBackend) ListPrefixes(prefix string) ([]string, error) {
+	return t.sb.ListPrefixes(prefix)
+}
+
 func (t *TrackingBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
 	return t.sb.ChanList(ctx, path, ch)
 }
@@ -326,6 +449,17 @@ func (t *TrackingBackend) OpenRead(path string) (io.ReadCloser, error) {
 		return nil, err
 	}
 	// Wrap the reader to count bytes
+	return &countingReadCloser{
+		ReadCloser: rc,
+		n:          &t.down,
+	}, nil
+}
+
+func (t *TrackingBackend) OpenRange(path string, offset, length int64) (io.ReadCloser, error) {
+	rc, err := t.sb.OpenRange(path, offset, length)
+	if err != nil {
+		return nil, err
+	}
 	return &countingReadCloser{
 		ReadCloser: rc,
 		n:          &t.down,
@@ -431,22 +565,43 @@ func MakeLocalBackend(dir string, gcsForReads StorageBackend) (*LocalBackend, er
 }
 
 func (l *LocalBackend) List(path string) (map[string]int64, error) {
-	return l.ListFrom(path, "")
+	return l.ListRange(path, "", "")
 }
 
 func (l *LocalBackend) ListFrom(path, startOffset string) (map[string]int64, error) {
-	m, err := l.gcsForReads.ListFrom(path, startOffset)
+	return l.ListRange(path, startOffset, "")
+}
+
+func (l *LocalBackend) ListRange(path, startOffset, endOffset string) (map[string]int64, error) {
+	m, err := l.gcsForReads.ListRange(path, startOffset, endOffset)
 	if err != nil {
 		return nil, err
 	}
-	maps.Copy(m, l.listLocal(path, startOffset))
+	maps.Copy(m, l.listLocal(path, startOffset, endOffset))
 	return m, nil
 }
 
+func (l *LocalBackend) ListWithCRC(path string) (map[string]ListedObject, error) {
+	m, err := l.gcsForReads.ListWithCRC(path)
+	if err != nil {
+		return nil, err
+	}
+	for rel := range l.listLocal(path, "", "") {
+		if b, err := os.ReadFile(fpath.Join(l.dir, rel)); err == nil {
+			m[rel] = ListedObject{Size: int64(len(b)), CRC32C: crc32.Checksum(b, crc32cTable)}
+		}
+	}
+	return m, nil
+}
+
+func (l *LocalBackend) ListPrefixes(prefix string) ([]string, error) {
+	return l.gcsForReads.ListPrefixes(prefix)
+}
+
 // listLocal returns the files written under path, which may be a prefix of
-// their names, with their sizes, starting at startOffset. Like GCS's listing,
-// it leaves out a file named the path itself.
-func (l *LocalBackend) listLocal(path, startOffset string) map[string]int64 {
+// their names, with their sizes, in [startOffset, endOffset). Like GCS's
+// listing, it leaves out a file named the path itself.
+func (l *LocalBackend) listLocal(path, startOffset, endOffset string) map[string]int64 {
 	m := make(map[string]int64)
 	fpath.WalkDir(l.dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
@@ -456,7 +611,8 @@ func (l *LocalBackend) listLocal(path, startOffset string) map[string]int64 {
 		if err != nil {
 			return nil
 		}
-		if rel = fpath.ToSlash(rel); strings.HasPrefix(rel, path) && rel != path && rel >= startOffset {
+		if rel = fpath.ToSlash(rel); strings.HasPrefix(rel, path) && rel != path && rel >= startOffset &&
+			(endOffset == "" || rel < endOffset) {
 			if info, err := d.Info(); err == nil {
 				m[rel] = info.Size()
 			}
@@ -467,7 +623,7 @@ func (l *LocalBackend) listLocal(path, startOffset string) map[string]int64 {
 }
 
 func (l *LocalBackend) ChanList(ctx context.Context, path string, ch chan<- string) error {
-	local := l.listLocal(path, "")
+	local := l.listLocal(path, "", "")
 	for p := range local {
 		ch <- p
 	}
@@ -491,6 +647,23 @@ func (l *LocalBackend) OpenRead(path string) (io.ReadCloser, error) {
 		return f, nil
 	}
 	return l.gcsForReads.OpenRead(path)
+}
+
+func (l *LocalBackend) OpenRange(path string, offset, length int64) (io.ReadCloser, error) {
+	if f, err := os.Open(fpath.Join(l.dir, path)); err == nil {
+		if _, err := f.Seek(offset, io.SeekStart); err != nil {
+			f.Close()
+			return nil, err
+		}
+		if length < 0 {
+			return f, nil
+		}
+		return struct {
+			io.Reader
+			io.Closer
+		}{io.LimitReader(f, length), f}, nil
+	}
+	return l.gcsForReads.OpenRange(path, offset, length)
 }
 
 func (l *LocalBackend) ReadObject(path string, result any) error {
